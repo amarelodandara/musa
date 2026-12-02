@@ -46,27 +46,39 @@ for (let volta = 0; volta < 2; volta++) {   // a 1ª volta só aquece as molas
   }
 }
 
+// Fundo transparente. GIF só tem transparência de 1 bit, então a borda suavizada é misturada com a cor
+// do slide onde o GIF vai ficar (matte): o carmim é para slide branco, o branco é para slide carmim.
 const VARIANTES = {
-  "carmim-no-papel": { tinta: "#930031", fundo: "#FFFBFB" },
-  "papel-no-carmim": { tinta: "#FFFBFB", fundo: "#930031" }
+  "carmim-transparente": { tinta: "#930031", matte: "#FFFBFB" },
+  "branco-transparente": { tinta: "#FFFBFB", matte: "#930031" }
 };
 const tmp = fs.mkdtempSync("/tmp/musa-gif-");
-for (const [nome, { tinta, fundo }] of Object.entries(VARIANTES)) {
-  const dir = `${tmp}/${nome}`; fs.mkdirSync(dir);
-  await Promise.all(quadros.map(async (q, i) => {
-    const s = `<svg width="${PX}" height="${PX}" viewBox="-48 -48 96 96" xmlns="http://www.w3.org/2000/svg"><rect x="-48" y="-48" width="96" height="96" fill="${fundo}"/><g transform="${q.o}"><g transform="${q.n}"><path d="${q.d}" fill="${tinta}"/></g></g></svg>`;
-    await sharp(Buffer.from(s)).png().toFile(`${dir}/${String(i).padStart(4, "0")}.png`);
-  }));
+await Promise.all(quadros.map(async (q, i) => {
+  const s = `<svg width="${PX}" height="${PX}" viewBox="-48 -48 96 96" xmlns="http://www.w3.org/2000/svg"><g transform="${q.o}"><g transform="${q.n}"><path d="${q.d}" fill="#000"/></g></g></svg>`;
+  await sharp(Buffer.from(s)).ensureAlpha().extractChannel(3).png().toFile(`${tmp}/${String(i).padStart(4, "0")}.png`);
+}));
+for (const [nome, { tinta, matte }] of Object.entries(VARIANTES)) {
   const saida = new URL(`avatar-olhar/musa-avatar-olhando-${nome}.gif`, import.meta.url).pathname;
   execFileSync("python3", ["-c", `
 import sys, glob
 from PIL import Image
-fs = sorted(glob.glob(sys.argv[1] + "/*.png"))
-im = [Image.open(f).convert("RGB") for f in fs]
-pal = im[0].quantize(colors=32, method=Image.Quantize.MEDIANCUT)
-q = [f.quantize(palette=pal, dither=Image.Dither.NONE) for f in im]
-q[0].save(sys.argv[2], save_all=True, append_images=q[1:], duration=int(sys.argv[3]), loop=0, optimize=True, disposal=1)
-`, dir, saida, String(1000 / FPS)]);
+dir, saida, dur, tinta, matte = sys.argv[1:]
+hx = lambda h: [int(h[i:i+2], 16) for i in (1, 3, 5)]
+t, m = hx(tinta), hx(matte)
+N = 32  # tons de borda
+pal = [0, 0, 0]  # índice 0 = transparente
+for k in range(1, N + 1):
+    a = k / N
+    pal += [round(m[c] + (t[c] - m[c]) * a) for c in range(3)]
+pal += [0] * (768 - len(pal))
+lut = [0 if v <= 6 else max(1, round(v / 255 * N)) for v in range(256)]
+q = []
+for f in sorted(glob.glob(dir + "/*.png")):
+    im = Image.open(f).convert("L").point(lut)
+    im = im.convert("P"); im.putpalette(pal)
+    q.append(im)
+q[0].save(saida, save_all=True, append_images=q[1:], duration=int(dur), loop=0, transparency=0, disposal=2, optimize=False)
+`, tmp, saida, String(1000 / FPS), tinta, matte]);
   console.log(saida, (fs.statSync(saida).size / 1e6).toFixed(1) + " MB");
 }
 fs.rmSync(tmp, { recursive: true });
