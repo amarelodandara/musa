@@ -1,29 +1,13 @@
 ---
 // Sobre (decisões Q10, Q31, Q35), redesenhada em 22/11/2026 na linguagem da página inicial: cada seção em duas colunas,
 // como "A ferramenta" (Ferramenta.astro): à esquerda o título em carmim e uma frase de abertura, à direita o conteúdo.
-// As listas da direita copiam a estrutura de uma Etapa do mapa (rótulo pequeno em cima, nome, linha, texto), só com as
-// linhas e a hierarquia de texto. Seções separadas só por espaço (--secao-espaco), sem linhas entre elas.
+// Seções separadas só por espaço (--secao-espaco), sem linhas entre elas.
+// 03/12/2026: saíram "O que o mapa é, e o que não é" (foi para a página inicial, Ferramenta.astro), os próximos passos
+// (desenho dos caminhos e contato) e a chamada final; "De onde vem o conteúdo" ficou genérico. Versões anteriores no git.
 // A versão anterior (texto corrido numa coluna) está no git.
 import Base from "../layouts/Base.astro";
 import TracoGiz from "../components/TracoGiz.astro";
-import { conteudo } from "../lib/conteudo";
-const { fontes } = conteudo;
 
-const E_NAO_E = [
-  { rotulo: "É", nome: "Um ponto de partida", texto: "Para conversar em equipe sobre a visita escolar: o que já funciona, o que falta e por onde começar." },
-  { rotulo: "Não é", nome: "Uma nota nem um ranking", texto: "O mapa não avalia nem compara museus." },
-  { rotulo: "Não é", nome: "Uma lista de regras", texto: "Nenhuma prática funciona igual em todo lugar. Adapte ao seu time, ao seu público e ao seu acervo." },
-  { rotulo: "Não é", nome: "Uma verificação legal", texto: "O mapa parte do princípio de que o museu já funciona regularmente." }
-];
-const ORIGENS = [
-  { nome: "Documento", texto: "Dito de forma direta em um documento oficial." },
-  { nome: "Adaptado de documento", texto: "Nossa leitura a partir de um documento oficial." },
-  { nome: "Pesquisa de campo", texto: "Vem das entrevistas com equipes de museus e com professores." }
-];
-// Próximos caminhos (depois de "O time"): o desenho em giz dos caminhos possíveis e o convite por e-mail.
-// e-mail profissional da Nicoly (decidido em 23/11/2026)
-const EMAIL_CONTATO = "nicoly@gmail.com";
-const ASSUNTO_CONTATO = "Próximos passos do musà"; // já com a grafia da marca: o assunto vai codificado no link e o middleware não o alcança
 const PESSOAS = [
   // fotos do site anterior (servico-museu.vercel.app), cortadas em quadrado; o preto e branco é do CSS (filter)
   // linkedin: sem o link, a pessoa aparece sem o "LinkedIn"
@@ -62,13 +46,13 @@ const PESSOAS = [
   </div>
   <header class="sobre-topo">
     <h1>Uma ferramenta para cuidar do serviço que o museu oferece</h1>
-    <p class="sobre-abertura">O <span translate="no">musá</span> é gratuito, aberto a qualquer equipe e não pede cadastro. Ele começa pela visita escolar: do primeiro contato da escola até depois que a turma volta para a sala de aula.</p>
+    <p class="sobre-abertura">O <span translate="no">musá</span> é gratuito, aberto a qualquer equipe e não pede cadastro.</p>
   </header>
 
   <section class="secao" aria-labelledby="sobre-escola">
-    <div class="secao-ideia">
+    {/* sem frase de abertura e com o título um passo menor (03/12/2026): o título e o texto bastam */}
+    <div class="secao-ideia secao-ideia-curta">
       <h2 id="sobre-escola">Por que a visita escolar</h2>
-      <p class="secao-abertura">É o primeiro contato de muita gente com um museu, e às vezes o único.</p>
     </div>
     <div class="secao-texto">
       <p>A excursão da escola é também o tipo de visita que os museus mais recebem e melhor conhecem. Por isso o <span translate="no">musá</span> começa por ela.</p>
@@ -76,40 +60,14 @@ const PESSOAS = [
     </div>
   </section>
 
-  <section class="secao" aria-labelledby="sobre-mapa">
-    <div class="secao-ideia">
-      <h2 id="sobre-mapa">O que o mapa é, e o que não é</h2>
-      <p class="secao-abertura">Use o mapa para abrir conversas, não para fechar uma nota.</p>
-    </div>
-    <ol class="lista">
-      {E_NAO_E.map((i) => (
-        <li class="sobre-item">
-          <div class="sobre-item-topo">
-            <span class:list={["sobre-item-rotulo", { "sobre-item-rotulo-sim": i.rotulo === "É" }]}>{i.rotulo}</span>
-            <h3 class="sobre-item-nome">{i.nome}</h3>
-          </div>
-          <p class="sobre-item-corpo">{i.texto}</p>
-        </li>
-      ))}
-    </ol>
-  </section>
-
+  {/* de propósito genérico (03/12/2026): sem listar fontes nem método, que ainda estão em revisão nesta fase do projeto */}
   <section class="secao" aria-labelledby="sobre-conteudo">
-    <div class="secao-ideia">
+    <div class="secao-ideia secao-ideia-curta">
       <h2 id="sobre-conteudo">De onde vem o conteúdo</h2>
-      <p class="secao-abertura">Cada prática mostra a sua origem quando você abre o detalhe de uma etapa.</p>
     </div>
-    <div>
-      <ol class="lista">
-        {ORIGENS.map((o) => (
-          <li class="sobre-item">
-            <div class="sobre-item-topo"><h3 class="sobre-item-nome">{o.nome}</h3></div>
-            <p class="sobre-item-corpo">{o.texto}</p>
-          </li>
-        ))}
-      </ol>
-      <h3 class="fontes-titulo">Fontes</h3>
-      <ul class="fontes">{fontes.map((f) => <li>{f.referencia}</li>)}</ul>
+    <div class="secao-texto">
+      <p>O conteúdo do mapa reúne referências da museologia e da educação em museus, conversas com quem trabalha na área e a nossa experiência com design de serviço.</p>
+      <p>É um ponto de partida, não uma palavra final: o mapa segue em construção e muda conforme o projeto avança.</p>
     </div>
   </section>
 
@@ -134,64 +92,11 @@ const PESSOAS = [
     </div>
   </section>
 
-  {/* Próximos passos: continua "O time" (o que o time quer fazer daqui em diante), sem título de seção próprio.
-      À esquerda o desenho (um ponto de partida e três caminhos em giz: pesquisa, prática e um aberto, pontilhado); à direita
-      o subtítulo, o texto e o convite por e-mail. O desenho se traça quando entra na tela (script no fim); com movimento
-      reduzido, já aparece pronto. */}
-  <section class="secao secao-caminhos caminhos" aria-labelledby="sobre-caminhos">
-      <svg class="caminhos-desenho" viewBox="0 0 520 300" role="img" aria-labelledby="caminhos-titulo caminhos-descricao">
-        <title id="caminhos-titulo">Os caminhos do musá</title>
-        <desc id="caminhos-descricao">Um ponto de partida, o projeto de graduação de 2026, de onde saem três caminhos: a pesquisa, num mestrado; a prática, no design de serviço; e um caminho ainda aberto.</desc>
-        <defs>
-          <filter id="caminhos-giz" filterUnits="userSpaceOnUse" x="-20" y="-20" width="560" height="340" color-interpolation-filters="sRGB">
-            <feTurbulence type="fractalNoise" baseFrequency="0.3" numOctaves="2" seed="3" result="ondula"/>
-            <feDisplacementMap in="SourceGraphic" in2="ondula" scale="2.5" xChannelSelector="R" yChannelSelector="G" result="borda"/>
-            <feTurbulence type="fractalNoise" baseFrequency="1.35" numOctaves="2" seed="11" result="grao"/>
-            <feColorMatrix in="grao" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 3.2 -0.82" result="mascara"/>
-            <feComposite in="borda" in2="mascara" operator="in"/>
-          </filter>
-        </defs>
-        <g filter="url(#caminhos-giz)">
-          {/* o começo: um ponto cheio e o tronco, à mão */}
-          <circle class="caminho-ponto" cx="28" cy="150" r="7" />
-          <path class="caminho" style="--ordem:0" pathLength="1" d="M36 150 C70 144 96 158 126 150 C150 144 166 150 180 150" />
-          {/* pesquisa: sobe */}
-          <path class="caminho" style="--ordem:1" pathLength="1" d="M180 150 C214 150 220 66 262 58 C288 53 306 60 322 56" />
-          <circle class="caminho-fim" style="--ordem:1" cx="330" cy="56" r="5" />
-          {/* prática: segue em frente */}
-          <path class="caminho" style="--ordem:2" pathLength="1" d="M180 150 C220 146 250 156 286 150 C302 147 312 150 322 150" />
-          <circle class="caminho-fim" style="--ordem:2" cx="330" cy="150" r="5" />
-          {/* o aberto: desce, pontilhado, e se perde */}
-          <path class="caminho caminho-aberto" style="--ordem:3" pathLength="1" d="M180 150 C214 152 222 232 262 242 C286 248 300 240 316 244" />
-        </g>
-        <g class="caminhos-rotulos">
-          <text class="rotulo-nome" x="22" y="186">Onde começou</text>
-          <text class="rotulo-sub" x="22" y="204">projeto de graduação, 2026</text>
-          <g class="rotulo-grupo" style="--ordem:1"><text class="rotulo-nome" x="346" y="52">Pesquisa</text><text class="rotulo-sub" x="346" y="70">um mestrado, mais fundo</text><text class="rotulo-sub" x="346" y="86">e mais amplo</text></g>
-          <g class="rotulo-grupo" style="--ordem:2"><text class="rotulo-nome" x="346" y="146">Prática</text><text class="rotulo-sub" x="346" y="164">design de serviço com</text><text class="rotulo-sub" x="346" y="180">museus e empresas</text></g>
-          <g class="rotulo-grupo" style="--ordem:3"><text class="rotulo-nome" x="332" y="240">E o que vier</text><text class="rotulo-sub" x="332" y="258">caminhos ainda abertos</text></g>
-        </g>
-      </svg>
-    <div class="caminhos-lado">
-      <h3 id="sobre-caminhos" class="caminhos-titulo">Próximos passos</h3>
-      <div class="secao-texto">
-        <p>O <span translate="no">musà</span> começou como um trabalho de conclusão de curso para a Universidade do Estado de Minas Gerais. Nós enxergamos no campo da museologia um potencial enorme quando colocado em contato com as práticas do Design de Serviço.</p>
-        <p>Cobrimos aqui apenas uma pequena parte do que é o universo gigante de serviço museológico e sabemos que há muitos desdobramentos possíveis na academia e também dentro de empresas. Assim como caminhos que ainda não imaginamos.</p>
-        <p>Estamos abertas a todos eles. Se você é um trabalhador museal ou acadêmico interessado em ignitar a próxima fase desse projeto, não hesite em entrar em contato.</p>
-      </div>
-      <p class="caminhos-acao"><a class="botao" href={`mailto:${EMAIL_CONTATO}?subject=${encodeURIComponent(ASSUNTO_CONTATO)}`}>Entrar em contato</a></p>
-    </div>
-  </section>
-
   <div class="faixa" aria-hidden="true">
     <svg class="rabisco faixa-rabisco"><rect width="100%" height="100%" fill="url(#sobre-hachura)" filter="url(#sobre-giz-rabisco)" /></svg>
     <TracoGiz class="guia faixa-linha faixa-linha-cima" />
     <TracoGiz class="guia faixa-linha faixa-linha-baixo" />
   </div>
-  <section class="sobre-fim" aria-labelledby="sobre-fim">
-    <h2 id="sobre-fim">Leve o mapa para a próxima reunião do seu time</h2>
-    <p class="acoes-hero"><a class="botao secundario" href="/baixar">Baixar mapa</a> <a class="botao" href="/mapa">Usar mapa</a></p>
-  </section>
 </main>
 
 <Fragment slot="scripts">
@@ -205,51 +110,11 @@ const PESSOAS = [
       const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.dataset.vista = ""; io.unobserve(e.target); } }), { threshold: 0.5 });
       sobre.querySelectorAll(".faixa").forEach((f) => io.observe(f));
     })();
-    // Próximos caminhos: o desenho se traça uma vez, quando entra na tela (com movimento reduzido, já aparece pronto)
-    (() => {
-      const c = document.querySelector(".caminhos");
-      if (!c) return;
-      if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-      c.dataset.desenhar = "";
-      const io = new IntersectionObserver((e) => {
-        if (!e[0].isIntersecting) return;
-        io.disconnect(); requestAnimationFrame(() => { c.dataset.desenhado = ""; });
-      }, { threshold: 0.4 });
-      io.observe(c.querySelector(".caminhos-desenho"));
-    })();
   </script>
 </Fragment>
 </Base>
 
 <style>
-  /* Próximos passos: o desenho na coluna da esquerda (no lugar do título das outras seções), o subtítulo, o texto e o
-     convite na da direita */
-  /* o desenho centrado na altura do texto ao lado */
-  .secao.secao-caminhos { align-items: center; }
-  .caminhos-desenho { width: 100%; max-width: 560px; height: auto; overflow: visible; }
-  .caminhos-lado { display: flex; flex-direction: column; gap: 16px; }
-  .caminhos-titulo { margin: 0; font-family: var(--fonte-dm-sans); font-size: var(--tamanho-xl); font-weight: 600; color: var(--texto-950); }
-  .caminhos-lado .caminhos-acao { margin-top: 16px; }
-  /* linhas mais curtas que as das outras seções (56ch): o texto fica ao lado do desenho, em leitura mais solta */
-  .caminhos-lado .secao-texto { max-width: 46ch; }
-  /* as outras seções usam pretty (só evita a última linha curta); aqui balance, linhas de comprimento parecido */
-  .caminhos-lado .secao-texto p { text-wrap: balance; }
-  .caminho { fill: none; stroke: var(--carmim-600); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
-  .caminho-aberto { stroke-dasharray: 0.012 0.03; stroke: var(--carmim-400); }
-  .caminho-ponto, .caminho-fim { fill: var(--carmim-600); }
-  .rotulo-nome { font: 600 15px/1 var(--fonte-dm-sans); fill: var(--texto-950); }
-  .rotulo-sub { font: 400 13px/1 var(--fonte-inter); fill: var(--texto-700); }
-  .caminhos-acao { margin: 0; }
-  /* estreito: o desenho encolhe junto com a tela; a letra dele cresce para continuar legível (~13 px e ~10 px na tela) */
-  @media (max-width: 600px) { .rotulo-nome { font-size: 19px; } .rotulo-sub { font-size: 16px; } }
-  /* traçado ao entrar na tela: o tronco, depois cada caminho, e os rótulos de cada um quando ele chega */
-  .caminhos[data-desenhar] .caminho:not(.caminho-aberto) { stroke-dasharray: 1 2; stroke-dashoffset: 1.05; }
-  .caminhos[data-desenhar] .caminho-aberto, .caminhos[data-desenhar] .caminho-fim, .caminhos[data-desenhar] .rotulo-grupo { opacity: 0; }
-  .caminhos[data-desenhado] .caminho:not(.caminho-aberto) { stroke-dashoffset: 0;
-    transition: stroke-dashoffset 900ms cubic-bezier(0.37, 0, 0.63, 1) calc(200ms + var(--ordem) * 650ms); }
-  .caminhos[data-desenhar][data-desenhado] .caminho-aberto, .caminhos[data-desenhar][data-desenhado] .caminho-fim,
-  .caminhos[data-desenhar][data-desenhado] .rotulo-grupo { opacity: 1; transition: opacity 500ms ease-out calc(900ms + var(--ordem) * 650ms); }
-  @media (prefers-reduced-motion: reduce) { .caminhos[data-desenhado] * { transition: none !important; } }
 
   .sobre {
     --secao-espaco: 96px; --borda: var(--carmim-300); --borda-interna: var(--carmim-200); --linha: 0.5px;
@@ -307,25 +172,11 @@ const PESSOAS = [
   .secao-ideia h2 { margin: 0 0 12px; max-width: 22ch; font-size: var(--tamanho-2xl); font-weight: 600; color: var(--carmim-800); text-wrap: balance; }
   .secao-abertura { margin: 0; max-width: 36ch; font-size: var(--tamanho-lg); line-height: 1.45; color: var(--texto-700); text-wrap: pretty;
     -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+  /* seções só com título e texto: o título um passo menor (xl) */
+  .secao-ideia-curta h2 { font-size: var(--tamanho-xl); }
   .secao-texto { max-width: 56ch; font-size: var(--tamanho-md); line-height: 1.6; color: var(--texto-900); }
   .secao-texto p { margin: 0; text-wrap: pretty; }
   .secao-texto p + p { margin-top: 16px; }
-
-  /* listas com a estrutura de uma Etapa do mapa: rótulo pequeno em cima, nome, linha, texto; laterais que esfumam */
-  .lista { --linha-v: linear-gradient(to bottom, transparent, var(--borda) 24%, var(--borda) 76%, transparent);
-    list-style: none; margin: 0; padding: 0; max-width: 520px;
-    border-style: solid; border-width: 0 var(--linha); border-image: var(--linha-v) 1; }
-  .sobre-item + .sobre-item { border-top: var(--linha) solid var(--borda); }
-  .sobre-item-topo { display: flex; flex-direction: column; gap: 4px; padding: 12px 24px 10px; }
-  .sobre-item-rotulo { font-family: var(--fonte-inter-tight); font-size: var(--tamanho-xs); line-height: 1.45; color: var(--texto-600); }
-  .sobre-item-rotulo-sim { color: var(--carmim-800); font-weight: 600; }
-  .sobre-item-nome { margin: 0; font-family: var(--fonte-dm-sans); font-size: var(--tamanho-md); font-weight: 500; line-height: 1.2; color: var(--neutro-800); text-wrap: balance; }
-  .sobre-item-corpo { margin: 0; padding: 12px 24px 16px; border-top: var(--linha) solid var(--borda-interna);
-    font-size: var(--tamanho-sm); line-height: 1.45; color: var(--texto-900); text-wrap: pretty; }
-
-  .fontes-titulo { margin: 40px 0 8px; font-family: var(--fonte-inter-tight); font-size: var(--tamanho-xs); font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--texto-600); }
-  .fontes { list-style: none; margin: 0; padding: 0; max-width: 520px; display: grid; gap: 6px;
-    font-size: var(--tamanho-xs); line-height: 1.5; color: var(--texto-700); }
 
   .pessoas { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; max-width: 600px; }
   .pessoas li { display: grid; gap: 2px; align-content: start; }
@@ -340,7 +191,6 @@ const PESSOAS = [
   @media (hover: hover) { .pessoa-link:hover { text-decoration-color: currentColor; } }
   .pessoa-link:focus-visible { outline: 2px solid var(--carmim-800); outline-offset: 2px; border-radius: 2px; }
 
-  /* fim: a frase e os botões, centrados, como a chamada final da página inicial (em menor escala) */
   /* faixas em volta de "Quem faz": só na área do conteúdo, de uma guia lateral à outra, com uma linha em cima e outra
      embaixo e a hachura no meio */
   .sobre > .faixa { position: relative; height: var(--faixa-altura, 40px); margin: var(--secao-espaco) 0 0; padding: 0; }
@@ -351,15 +201,11 @@ const PESSOAS = [
   /* "Quem faz" respira por igual entre as duas faixas */
   .secao-quem { padding-top: var(--faixa-respiro, 64px); padding-bottom: var(--faixa-respiro, 64px); }
   .secao-quem + .faixa { margin-top: 0; }
-  .sobre-fim { display: grid; justify-items: center; gap: 32px; padding: calc(var(--secao-espaco) * 1.5) 0 0; text-align: center; }
-  .sobre-fim h2 { margin: 0; max-width: 24ch; font-size: var(--tamanho-3xl); font-weight: 600; line-height: 1.15; color: var(--texto-950); text-wrap: balance; }
-  .sobre-fim .acoes-hero { justify-content: center; margin: 0; }
 
   @media (max-width: 720px) {
     .sobre { --secao-espaco: 56px; --respiro: 20px; }
     .sobre-topo h1 { font-size: var(--tamanho-3xl); }
     .secao { grid-template-columns: 1fr; gap: 20px; }
-    .sobre-fim h2 { font-size: var(--tamanho-2xl); }
     .pessoas { gap: 16px; }
     .pessoa-nome { font-size: var(--tamanho-md); }
     .pessoa-papel { font-size: var(--tamanho-xs); }

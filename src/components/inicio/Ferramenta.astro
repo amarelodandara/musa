@@ -1,17 +1,37 @@
 ---
 // Página inicial, logo abaixo da abertura: a ferramenta em uma seção, em duas colunas. À esquerda a ideia (título e
-// abertura) e o botão "Ler mais"; a da direita ficou vazia. Separada das vizinhas só por espaço (--secao-espaco, de index.astro).
+// abertura) e o botão "Ler mais"; à direita, o que o mapa é e o que não é. Separada das vizinhas só por espaço (--secao-espaco, de index.astro).
 // Os ajustes ficam em variáveis --fe-* no .ferramenta; o playground /dev/inicio-ferramenta muda tudo ao vivo
 // (valores de lá em 21/11/2026).
 // 03/12/2026: as três razões numeradas saíram (pedido da usuária); fica só a ideia, com o "Ler mais" embaixo do texto.
 // A versão com as razões está no git. O playground /dev/inicio-ferramenta ainda tem os controles delas, sem efeito.
+// 03/12/2026: a coluna da direita recebe o "o que o mapa é, e o que não é" (vindo da Sobre), sem a lista em caixas:
+// o que ele é em destaque e, embaixo, o que ele não é, com o nome riscado em giz.
+const NAO_E = [
+  { nome: "Uma nota nem um ranking", texto: "O mapa não avalia nem compara museus." },
+  { nome: "Uma lista de regras", texto: "Nenhuma prática funciona igual em todo lugar. Adapte ao seu time, ao seu público e ao seu acervo." },
+  { nome: "Uma verificação legal", texto: "O mapa parte do princípio de que o museu já funciona regularmente." }
+];
 ---
 <section class="ferramenta">
   <div class="ferramenta-ideia">
     <h2>Nem só de exposição vive o museu, por isso criamos o <span translate="no">musá</span></h2>
     <p class="ferramenta-abertura">Não é só do tema que seus visitantes vão lembrar. Entenda tudo que importa para uma visita memorável e positiva.</p>
-    {/* único caminho do meio do conteúdo para a página Sobre: direto para os próximos passos (depois do time) */}
-    <a class="botao secundario botao-pequeno ferramenta-link" href="/sobre#sobre-caminhos">Ler mais</a>
+    {/* único caminho do meio do conteúdo para a página Sobre: a página inteira */}
+    <a class="botao secundario botao-pequeno ferramenta-link" href="/sobre">Ler mais</a>
+  </div>
+  <div class="ferramenta-e-nao">
+    <div class="fe-e">
+      <p class="fe-rotulo fe-rotulo-sim">O <span translate="no">musá</span> é</p>
+      <p class="fe-e-nome">Um ponto de partida</p>
+      <p class="fe-e-texto">Para conversar em equipe sobre a visita escolar: o que já funciona, o que falta e por onde começar.</p>
+    </div>
+    <div class="fe-nao">
+      <p class="fe-rotulo">E não é</p>
+      <ul class="fe-nao-lista">
+        {NAO_E.map((n) => <li><span class="fe-nao-nome">{n.nome}</span><span class="fe-nao-texto">{n.texto}</span></li>)}
+      </ul>
+    </div>
   </div>
 </section>
 
@@ -40,6 +60,17 @@
   /* texto grande em Inter 400 pesa demais: peso mais leve e suavização de fonte em tons de cinza (macOS) */
   .ferramenta-abertura { margin: 0; max-width: var(--fe-abertura-largura); font-size: var(--fe-abertura-tamanho); font-weight: var(--fe-abertura-peso); -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; color: var(--fe-abertura-cor); text-wrap: pretty; }
   .ferramenta-link { margin-top: 24px; }
+  /* o que é e o que não é: rótulo pequeno, o "é" grande, os "não é" menores com o nome riscado (giz carmim-300) */
+  .ferramenta-e-nao { display: grid; gap: 40px; max-width: 520px; }
+  .fe-rotulo { margin: 0 0 8px; font-family: var(--fonte-inter-tight); font-size: var(--tamanho-xs); color: var(--texto-600); }
+  .fe-rotulo-sim { color: var(--carmim-800); font-weight: 600; }
+  .fe-e-nome { margin: 0 0 8px; font-family: var(--fonte-dm-sans); font-size: var(--tamanho-xl); font-weight: 600; line-height: 1.2; color: var(--texto-950); }
+  .fe-e-texto { margin: 0; font-size: var(--tamanho-md); line-height: 1.55; color: var(--texto-900); text-wrap: pretty; }
+  .fe-nao-lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
+  .fe-nao-lista li { display: grid; gap: 2px; }
+  .fe-nao-nome { justify-self: start; font-family: var(--fonte-dm-sans); font-size: var(--tamanho-md); font-weight: 500; color: var(--neutro-700);
+    text-decoration: line-through; text-decoration-color: var(--carmim-300); text-decoration-thickness: 2px; }
+  .fe-nao-texto { font-size: var(--tamanho-sm); line-height: 1.5; color: var(--texto-700); text-wrap: pretty; }
   @media (max-width: 720px) {
     .ferramenta { grid-template-columns: 1fr; }
     .ferramenta-ideia h2 { --fe-titulo-tamanho: var(--tamanho-2xl); }
