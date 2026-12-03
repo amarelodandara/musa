@@ -296,12 +296,11 @@ const grupos = FASES.map((f) => ({ ...f, n: etapas.filter((e) => e.fase === f.no
   .mapa[data-modo="etapa"] .fase[data-ativa] + .fase { padding-left: 36px; }
   /* a cor da Fase ativa desce para o topo da Etapa aberta; as outras Etapas (da mesma Fase e das demais) ficam no tom claro */
   .mapa[data-modo="etapa"] .etapa[data-aberta] .etapa-topo { background: var(--fase-ativa); transition: background-color 200ms ease; }
-  /* número da Etapa aberta junto com o nome, como um título só ("1. Descoberta do museu", 03/12/2026): mesma fonte, tamanho,
-     peso, espaço entre letras e cor do nome, com ponto; alinhado pela linha de base. As fechadas seguem com o número cinza pequeno. */
-  .mapa[data-modo="etapa"] .etapa[data-aberta] .etapa-titulo { align-items: baseline; gap: 0.3em; }
+  /* número da Etapa aberta junto com o nome, como um título só ("1 Descoberta do museu", 03/12/2026): mesma fonte, tamanho,
+     peso e espaço entre letras do nome, sem ponto; alinhado pela linha de base. As fechadas seguem com o número cinza pequeno. */
+  .mapa[data-modo="etapa"] .etapa[data-aberta] .etapa-titulo { align-items: baseline; gap: 0.5em; }
   .mapa[data-modo="etapa"] .etapa[data-aberta] .etapa-n { font-family: var(--fonte-inter-tight); font-size: var(--tamanho-lg); font-weight: 400; line-height: 1.2;
-    letter-spacing: 0.025em; font-variant-numeric: normal; color: var(--coral-500); }
-  .mapa[data-modo="etapa"] .etapa[data-aberta] .etapa-n::after { content: "."; }
+    letter-spacing: 0.025em; font-variant-numeric: normal; color: var(--coral-400); } /* um passo mais claro que o nome: o algarismo, mais denso, parecia mais escuro na mesma cor */
   /* borda da Etapa aberta em coral-200 (a mesma da coluna dos rótulos): a direita dela e a direita da vizinha da esquerda */
   .mapa[data-modo="etapa"] .etapa[data-aberta],
   .mapa[data-modo="etapa"] .etapa:has(+ .etapa[data-aberta]) { border-right-color: var(--coral-200); }
