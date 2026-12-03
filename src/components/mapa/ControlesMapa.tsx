@@ -163,21 +163,26 @@ export default function ControlesMapa({ funcoes, etapas, totalEtapas, filtroInic
             <Drawer.Viewport className="fixed inset-x-0 bottom-0 top-(--altura-topo) z-20 flex pointer-events-none">
               {/* introdução (redesenhada em 24/11/2026): a mesma linguagem do site (título em carmim, DM Sans, abertura grande)
                   e uma legenda feita com as peças do próprio mapa (rostos, avatares, etiqueta, botões e teclas) */}
-              <Drawer.Popup className="pointer-events-auto h-full w-[480px] max-w-full box-border overflow-y-auto overscroll-contain bg-neutro-50 border-r border-neutro-300 shadow-lg font-inter text-sm text-texto-900 outline-none [transform:translateX(var(--drawer-swipe-movement-x))] transition-[translate] duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] data-starting-style:-translate-x-full data-ending-style:-translate-x-full data-swiping:select-none motion-reduce:transition-none max-[760px]:w-full max-[760px]:border-r-0">
-                <Drawer.Content className="relative px-6 pt-4 pb-5">
-                  {/* 03/12/2026: sem o rótulo "Introdução" em cima; a frase de abertura vem antes do título, e o título tem o peso
-                      do título de um cartão do bento (DM Sans lg 600, texto-900), não mais o carmim grande */}
-                  {/* × no canto, por cima (sem linha própria): a introdução inteira cabe numa tela, sem rolar (03/12/2026) */}
-                  <Drawer.Close className={`${botao} absolute right-5 top-4 w-9 px-0`} aria-label="Fechar a introdução"><Xmark {...ic} /></Drawer.Close>
-                  <Drawer.Description className="m-0 pr-12 text-sm leading-normal text-texto-700 text-pretty">
+              {/* 03/12/2026: janela em três partes. Em cima, o título e o × na mesma linha, e a frase de abertura embaixo do título;
+                  no meio, o que rola (cartões e o bloco de imprimir); embaixo, o "Entendi", sempre colado no fim da janela */}
+              <Drawer.Popup className="pointer-events-auto h-full w-[480px] max-w-full box-border flex flex-col bg-neutro-50 border-r border-neutro-300 shadow-lg font-inter text-sm text-texto-900 outline-none [transform:translateX(var(--drawer-swipe-movement-x))] transition-[translate] duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] data-starting-style:-translate-x-full data-ending-style:-translate-x-full data-swiping:select-none motion-reduce:transition-none max-[760px]:w-full max-[760px]:border-r-0">
+                <Drawer.Content className="flex-1 min-h-0 overflow-y-auto overscroll-contain px-6 pt-5 pb-6">
+                  <div className="flex items-center justify-between gap-4">
+                    <Drawer.Title className="m-0 font-dm-sans text-lg font-semibold leading-tight tracking-[-0.01em] text-texto-900 text-balance">Como ler o mapa</Drawer.Title>
+                    <Drawer.Close className={`${botao} w-9 px-0 shrink-0`} aria-label="Fechar a introdução"><Xmark {...ic} /></Drawer.Close>
+                  </div>
+                  <Drawer.Description className="m-0 mt-1 text-sm leading-normal text-texto-700 text-pretty">
                     A visita escolar do ponto de vista da escola, do primeiro contato até depois da volta para a sala de aula.
                   </Drawer.Description>
-                  <Drawer.Title className="m-0 mt-3 font-dm-sans text-lg font-semibold leading-tight tracking-[-0.01em] text-texto-900 text-balance">Como ler o mapa</Drawer.Title>
                   <Guia totalEtapas={totalEtapas} />
-                  {/* "Entendi": fecha e guarda no navegador; daí em diante a introdução não abre mais sozinha */}
-                  <button type="button" className="botao mt-3 w-full" /* o botão principal do site (coral) */
-                    onClick={() => { guardar("guia-entendido", "sim"); setGuia(false); }}>Entendi</button>
                 </Drawer.Content>
+                {/* "Entendi": fecha e guarda no navegador; daí em diante a introdução não abre mais sozinha */}
+                {/* sem linha divisória: o conteúdo que rola some num degradê para o fundo logo acima do botão */}
+                <div className="relative shrink-0 bg-neutro-50 px-6 pb-5 pt-2">
+                  <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-full h-8 bg-linear-to-t from-neutro-50 to-transparent" />
+                  <button type="button" className="botao w-full" /* o botão principal do site (coral) */
+                    onClick={() => { guardar("guia-entendido", "sim"); setGuia(false); }}>Entendi</button>
+                </div>
               </Drawer.Popup>
             </Drawer.Viewport>
           </Drawer.Portal>
@@ -257,7 +262,7 @@ export default function ControlesMapa({ funcoes, etapas, totalEtapas, filtroInic
 // Como ler o mapa (03/12/2026): só a estrutura, em quatro cartões (colunas, as duas linhas do professor, pontos de contato,
 // práticas), com a borda em degradê e o fundo do bloco inativo do bento (Funcionalidades.astro), sem estados nem animação.
 // À esquerda um desenho da parte do mapa de que o cartão fala, solto no cartão (sem moldura), que esmaece para o fundo nas
-// bordas; à direita a explicação. Depois, o bloco para imprimir.
+// bordas; à direita a explicação. Depois, o bloco para imprimir (com a prévia e o texto do bento Imprimir).
 const cartaoBento = {
   border: "1px solid transparent", borderRadius: "0.375rem",
   background: "linear-gradient(var(--neutro-50), var(--neutro-50)) padding-box, linear-gradient(to bottom, var(--neutro-200), var(--neutro-50)) border-box"
@@ -327,7 +332,7 @@ function Cartao({ desenho, titulo, children }: { desenho: React.ReactNode; titul
 function Guia({ totalEtapas }: { totalEtapas: number }) {
   return (
     <>
-      <ul className="m-0 mt-3 p-0 list-none flex flex-col gap-2">
+      <ul className="m-0 mt-5 p-0 list-none flex flex-col gap-2">
         <Cartao desenho={<DesenhoColunas />} titulo="Colunas: as etapas">
           Cada coluna é uma das {totalEtapas} etapas da visita, agrupadas em antes, durante e depois.
         </Cartao>
@@ -342,13 +347,18 @@ function Guia({ totalEtapas }: { totalEtapas: number }) {
         </Cartao>
       </ul>
       {/* imprimir: o bloco à parte, com o botão (voltou em 03/12/2026) */}
-      {/* título e texto à esquerda, o botão à direita: o bloco cabe na altura de três linhas */}
-      <section className="mt-3 flex items-center gap-4 px-4 py-2.5 rounded-sm bg-neutro-100">
-        <div className="min-w-0">
-          <h3 className="m-0 font-dm-sans text-md font-medium text-neutro-800">Imprima para a reunião</h3>
-          <p className="m-0 mt-0.5 leading-snug text-texto-700 text-pretty">O mapa em A1, A2 ou A4, com espaço para a equipe escrever.</p>
+      {/* imprimir: o bloco à parte, maior, com a prévia do pôster em cima (esmaece para o fundo do bloco) e o texto do bento
+          Imprimir da página inicial (03/12/2026) */}
+      <section className="mt-4 overflow-hidden rounded-sm bg-neutro-100">
+        <div className="h-36 px-4 pt-4" style={esmaece("linear-gradient(to bottom, black 55%, transparent)")}>
+          <img src="/arquivos/previa-a2.png" alt="" width="2041" height="1443" loading="lazy" decoding="async"
+            className="block w-full h-auto rounded-xs shadow-sm" />
         </div>
-        <a className={`${botao} shrink-0 px-3.5 no-underline`} href="/baixar">Baixar mapa</a>
+        <div className="px-4 pb-4">
+          <h3 className="m-0 font-dm-sans text-md font-semibold tracking-[-0.01em] text-texto-900">Imprima o <span translate="no">musà</span> e leve para a sala de reunião</h3>
+          <p className="m-0 mt-1 mb-3 leading-snug text-texto-700 text-pretty">Versão impressa do mapa completo em grande formato ou seleções da jornada em pequenos formatos para criar a sua jornada personalizada.</p>
+          <a className={`${botao} px-3.5 no-underline`} href="/baixar">Baixar mapa</a>
+        </div>
       </section>
     </>
   );
