@@ -89,7 +89,8 @@
   </div>
   <div class="hero col-start-1 row-start-2 self-start justify-self-center max-w-3xl px-4 pt-4 pb-16 text-center max-md:justify-self-start max-md:px-0 max-md:pt-6 max-md:pb-0 max-md:text-left">
     <h1>A musa da sua visita escolar</h1>
-    <p class="lead" data-original={"Tudo que acontece antes, durante e depois dos visitantes pisarem no seu museu,\nmapeado para o setor educativo"}>Tudo que acontece antes, durante e depois dos visitantes pisarem no seu museu,<br>mapeado para o setor educativo</p>
+    {/* data-grifo: o trecho que ganha o grifo de giz e fica carmim no fim da abertura (abertura-mapa.js) */}
+    <p class="lead" data-grifo="setor educativo" data-original="Tudo que acontece antes, durante e depois dos visitantes pisarem no seu museu, mapeado para o setor educativo">Tudo que acontece antes, durante e depois dos visitantes pisarem no seu museu, mapeado para o <span class="grifo-hero">setor educativo</span></p>
   </div>
 </section>
 
@@ -115,6 +116,12 @@
     line-height: 1.45; color: var(--texto-900); text-wrap: balance; }
   /* no celular o texto alinha à esquerda (classes do .hero), então os blocos também */
   @media (max-width: 767px) { .abertura-mapa h1, .abertura-mapa .lead { margin-left: 0; } }
+  /* subtítulo maior (03/12/2026): xl no desktop, em duas linhas (sem largura em ch, ocupa o .hero, max-w-3xl) */
+  @media (min-width: 768px) { .abertura-mapa .lead { max-width: none; font-size: var(--tamanho-xl); line-height: 1.4; } }
+  /* grifo de giz sob "setor educativo": svg montado por abertura-mapa.js dentro do trecho, mesmo traço e filtro do caminho */
+  /* :global porque o span e o svg são recriados pelo script (sem o atributo do escopo do Astro) */
+  .hero :global(.grifo-hero) { position: relative; white-space: nowrap; }
+  .hero :global(.grifo-hero svg) { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; }
   .abertura-mapa .palco { width: min(100%, calc(var(--palco-altura) * 1080 / 600)); justify-self: center; }
   /* o texto não depende da animação: fica à vista o tempo todo (a abertura antiga o escondia enquanto tocava) */
   .abertura-mapa[data-estado="tocando"] .hero { opacity: 1; visibility: visible; }

@@ -38,12 +38,12 @@
   // entravam em 0, junto com a animação, e disputavam a atenção com ela). Os botões saíram daqui: só na chamada final.
   const R = {
     planta: 0.8, busca: 2.2, digita: 2.6, caminho: 3.9, caminhoDur: 4, fraseB: 5.4, grifo: 6.4,
-    agenda: 8.1, esmaece: 9.6, reta: 9.9, retaDur: 1.4, quadro: 11.2, quadroDur: 1.5, revela: 12.4, texto: 12.2, fim: 13.6
+    agenda: 8.1, esmaece: 9.6, reta: 9.9, retaDur: 1.4, quadro: 11.2, quadroDur: 1.5, revela: 12.4, texto: 12.2, grifoHero: 13.0, fim: 13.8
   };
   const PASSOS = [
     ["1 · Planta e primeira frase", R.planta], ["2 · Busca digitando", R.busca], ["3 · Caminho nasce", R.caminho],
     ["3 · Segunda frase", R.fraseB], ["3 · Grifos", R.grifo], ["4 · Agenda", R.agenda],
-    ["5 · Tudo esmaece", R.esmaece], ["5 · Linha de desafio", R.reta], ["5 · Quadro do mapa", R.quadro], ["5 · Texto de entrada", R.texto], ["5 · O mapa assume", R.revela], ["Fim", R.fim]
+    ["5 · Tudo esmaece", R.esmaece], ["5 · Linha de desafio", R.reta], ["5 · Quadro do mapa", R.quadro], ["5 · Texto de entrada", R.texto], ["5 · Grifo no subtítulo", R.grifoHero], ["5 · O mapa assume", R.revela], ["Fim", R.fim]
   ];
   const DIGITO = 0.045;
   const reduzir = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -170,7 +170,32 @@
     const linhas = [];
     palavras.forEach((s) => { const y = s.offsetTop, ult = linhas[linhas.length - 1]; if (ult && Math.abs(ult.y - y) < 2) ult.p.push(s.textContent); else linhas.push({ y, p: [s.textContent] }); });
     bloco.textContent = "";
-    return linhas.map((l) => { const s = document.createElement("span"); s.className = "linha"; s.textContent = l.p.join(" "); bloco.append(s); return s; });
+    const grifo = bloco.dataset.grifo;
+    return linhas.map((l) => {
+      const s = document.createElement("span"), t = l.p.join(" "); s.className = "linha";
+      // o trecho de data-grifo volta a ser um span.grifo-hero (se couber numa linha só)
+      const k = grifo ? t.indexOf(grifo) : -1;
+      if (k < 0) s.textContent = t;
+      else { const g = document.createElement("span"); g.className = "grifo-hero"; g.textContent = grifo; s.append(t.slice(0, k), g, t.slice(k + grifo.length)); }
+      bloco.append(s); return s;
+    });
+  }
+  // Grifo do subtítulo: um traço de giz sob o trecho (svg dentro dele, em px), desenhado depois que o texto entra;
+  // o trecho passa da cor do texto para o carmim junto com o traço.
+  function grifoDoTexto() {
+    const classes = [...caminho.classList].filter((c) => /^(traco|stroke)-/.test(c));
+    const carmim = getComputedStyle(document.documentElement).getPropertyValue("--carmim-800").trim() || "#930031";
+    hero.querySelectorAll(".grifo-hero").forEach((w) => {
+      w.querySelector("svg")?.remove();
+      const W = w.offsetWidth, fs = parseFloat(getComputedStyle(w).fontSize), y = w.offsetHeight + fs * 0.02, h = W * 0.012;
+      const svg = document.createElementNS(NS, "svg"); svg.setAttribute("width", W); svg.setAttribute("height", w.offsetHeight); svg.setAttribute("aria-hidden", "true");
+      const g = document.createElementNS(NS, "path"); g.setAttribute("pathLength", "1"); g.setAttribute("class", ["grifo-traco", ...classes].join(" "));
+      g.setAttribute("d", `M0 ${(y + h).toFixed(1)} Q${(W / 2).toFixed(1)} ${(y - h).toFixed(1)} ${W} ${(y + h * 0.4).toFixed(1)}`);
+      g.style.strokeDasharray = "1 2";
+      svg.append(g); w.append(svg);
+      anima(g, [{ strokeDashoffset: 1.05 }, { strokeDashoffset: 0 }], R.grifoHero, 0.6);
+      anima(w, [{ color: getComputedStyle(w).color }, { color: carmim }], R.grifoHero, 0.6, SAIDA);
+    });
   }
   function entradaDoTexto() {
     const d = hero.dataset, n = (k, p) => (d[k] !== undefined && !isNaN(Number(d[k])) ? Number(d[k]) : p);
@@ -190,6 +215,7 @@
     anims = [];
     // 0
     entradaDoTexto();
+    grifoDoTexto();
     // 1
     // o contorno fecha primeiro e "Seu museu" aparece junto; depois o que há dentro (paredes, porta, quadros, pedestais)
     anima(contorno, [{ strokeDashoffset: contornoLen }, { strokeDashoffset: 0 }], R.planta, 1.0, MOVE);
