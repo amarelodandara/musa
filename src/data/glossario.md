@@ -65,27 +65,3 @@ Quem traz a turma e organiza a visita do lado da escola. As camadas *Ações do 
 
 #### Estudantes
 A turma que visita o museu. O que os estudantes fazem e sentem em cada etapa aparece junto das ações do professor.
-
-### Linha de frente
-As funções que a escola encontra: quem fala com ela, recebe a turma e a conduz pelo museu.
-
-#### Comunicação
-Quem cuida dos canais do museu: site, redes sociais, e-mail, materiais de divulgação. Pesa mais na *Descoberta do museu*, quando a escola ainda não sabe que o museu existe, e na *Criação de vínculo*, para a escola não perder o museu de vista.
-
-#### Atendimento e vigilância
-Quem recebe a escola no telefone, no e-mail e na porta, e quem cuida da segurança nas salas. Aparece do *Agendamento da visita* ao *Encerramento da visita*: responder, confirmar, receber o grupo e circular com ele pelo museu.
-
-#### Mediação
-Quem conduz a turma pela exposição e conversa com ela. Tem a maior parte das práticas na *Mediação no museu*, mas também prepara a visita com o professor antes e ajuda a retomá-la depois.
-
-### Bastidores
-As funções que a escola não vê, mas que decidem como a visita acontece.
-
-#### Espaço e exposição
-Quem cuida do prédio, do circuito e da montagem das exposições. Suas práticas tratam de acesso, sinalização, circulação de grupos e recursos para públicos diversos, sobretudo durante a visita.
-
-#### Coordenação do educativo
-Quem planeja as ações educativas do museu e acompanha os públicos escolares. Atravessa a visita inteira, com peso maior na *Criação de vínculo*: saber quais escolas vêm, quais não vêm e o que elas buscam.
-
-#### Gestão
-Quem decide prioridades, verbas e planos do museu. Suas práticas garantem as condições para as outras funções, como reservar verba para as atividades educativas e ouvir professores no Plano Museológico.
