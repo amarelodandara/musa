@@ -29,6 +29,14 @@ const PESSOAS = [
           <line class="hachura-a" x1="0" y1="-1" x2="0" y2="10" />
           <line class="hachura-b" x1="-1" y1="0" x2="10" y2="0" />
         </pattern>
+        {/* giz dos grifos nos tópicos (o mesmo do TracoGiz): userSpaceOnUse, região larga, para o traço não ser cortado */}
+        <filter id="sobre-giz-grifo" filterUnits="userSpaceOnUse" x="-40" y="-40" width="1200" height="200" color-interpolation-filters="sRGB">
+          <feTurbulence type="fractalNoise" baseFrequency="0.3" numOctaves="2" seed="3" result="ondula"/>
+          <feDisplacementMap in="SourceGraphic" in2="ondula" scale="2.5" xChannelSelector="R" yChannelSelector="G" result="borda"/>
+          <feTurbulence type="fractalNoise" baseFrequency="1.35" numOctaves="2" seed="11" result="grao"/>
+          <feColorMatrix in="grao" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 3.2 -0.82" result="mascara"/>
+          <feComposite in="borda" in2="mascara" operator="in"/>
+        </filter>
         <filter id="sobre-giz-rabisco" x="-5%" y="-1%" width="110%" height="102%" color-interpolation-filters="sRGB">
           <feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="2" seed="4" result="ondula"/>
           <feDisplacementMap in="SourceGraphic" in2="ondula" scale="5" xChannelSelector="R" yChannelSelector="G" result="borda"/>
@@ -54,26 +62,22 @@ const PESSOAS = [
       de propósito (sem listar fontes nem método, ainda em revisão nesta fase do projeto). */}
   <section class="topicos" aria-label="Sobre o musá">
     <div class="topico">
-      <span class="topico-n">Pra quem faz o museu todos os dias</span>
       <h2 id="sobre-quem-usa">Para o uso de quem?</h2>
       <p>O <span translate="no">musá</span> existe para quem cuida da visita escolar do museu todos os dias. O time educativo, a coordenação, a equipe de agendamento e também quem recebe os visitantes na porta.</p>
-      <p>Sem propostas de movimentações organizacionais ou discussões regulamentares, o <span translate="no">musá</span> é sobre boas práticas do dia a dia por quem atua direto com o público.</p>
+      <p>Sem propostas de movimentações organizacionais ou discussões regulamentares, o <span translate="no">musá</span> é sobre <span class="grifo" data-grifo="linha">boas práticas do dia a dia</span> pra quem atua direto com o público.</p>
     </div>
     <div class="topico">
-      <span class="topico-n">O melhor início de jornada</span>
       <h2 id="sobre-escola">Por que a visita escolar?</h2>
       <p>A visita escolar é a visitação mais frequente para os museus e também é onde a maior parte dos brasileiros tem seu primeiro contato com exposições.</p>
-      <p>Mais da metade das pessoas que têm esse primeiro contato nunca se tornam frequentadoras rotineiras dos museus e a gente imagina que a qualidade da experiência tem tudo a ver com isso.</p>
+      <p>Mais da metade das pessoas que têm esse primeiro contato nunca se tornam frequentadoras rotineiras dos museus e a gente imagina que a <span class="grifo" data-grifo="circulo">qualidade da experiência</span> tem tudo a ver com isso.</p>
     </div>
     <div class="topico">
-      <span class="topico-n">Uma parceria do design com a museologia</span>
       <h2 id="sobre-conteudo">De onde vem o conteúdo?</h2>
       <p>Nós alinhamos as documentações já em prática pelos museus com a bibliografia especializada de Design de Serviço trazendo pra museologia os benefícios de colocar o usuário no centro do pensamento.</p>
     </div>
     <div class="topico">
-      <span class="topico-n">Como muitos museus</span>
       <h2 id="sobre-aberto">É de graça?</h2>
-      <p>O <span translate="no">musá</span> é aberto e gratuito para qualquer equipe e nem é necessário fazer cadastro.</p>
+      <p>O <span translate="no">musá</span> é <span class="grifo" data-grifo="linha">aberto e gratuito</span> para qualquer equipe e nem é necessário fazer cadastro.</p>
       <p>Aproveite a versão digital ou impressa para trabalhar com o seu time e se baseie nesta ferramenta para construir uma que atenda ainda mais as suas necessidades.</p>
     </div>
   </section>
@@ -108,6 +112,43 @@ const PESSOAS = [
 
 <Fragment slot="scripts">
   <script is:inline>
+    // Grifos dos tópicos: mede cada palavra e desenha o traço (sublinhado ou contorno à mão) num svg por cima; desenha
+    // quando entra na tela. Com movimento reduzido, o traço já aparece pronto. Refaz o desenho se a largura mudar.
+    (() => {
+      const NS = "http://www.w3.org/2000/svg";
+      const reduzir = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const grifos = [...document.querySelectorAll(".sobre .grifo")];
+      const desenhar = (w) => {
+        w.querySelector("svg")?.remove();
+        const W = w.offsetWidth, H = w.offsetHeight;
+        const svg = document.createElementNS(NS, "svg"); svg.setAttribute("width", W); svg.setAttribute("height", H); svg.setAttribute("aria-hidden", "true");
+        const p = document.createElementNS(NS, "path"); p.setAttribute("pathLength", "1");
+        let d;
+        if (w.dataset.grifo === "circulo") {
+          // contorno à mão: uma volta e um pouco mais, começando em cima à esquerda; o raio cresce devagar, então as pontas não se encontram
+          const cx = W / 2, cy = H / 2, rx = W / 2 + 7, ry = H / 2 + 5, pts = [];
+          for (let i = 0; i <= 64; i++) {
+            const t = i / 64, a = (-2.2 + t * 2 * Math.PI * 1.12), k = 1 + t * 0.08;
+            pts.push(`${(cx + Math.cos(a) * rx * k).toFixed(1)} ${(cy + Math.sin(a) * ry * k + (1 - t) * -1.5).toFixed(1)}`);
+          }
+          d = "M" + pts.join(" L");
+        } else {
+          const y = H + 1, h = Math.max(1.5, W * 0.012);
+          d = `M-2 ${(y + h).toFixed(1)} Q${(W / 2).toFixed(1)} ${(y - h).toFixed(1)} ${W + 2} ${(y + h * 0.4).toFixed(1)}`;
+        }
+        p.setAttribute("d", d); svg.append(p); w.append(svg);
+      };
+      grifos.forEach(desenhar);
+      let largura = innerWidth;
+      addEventListener("resize", () => { if (innerWidth !== largura) { largura = innerWidth; grifos.forEach(desenhar); } });
+      if (reduzir) return;
+      grifos.forEach((w) => { w.dataset.desenhar = ""; });
+      const io = new IntersectionObserver((es) => es.forEach((e) => {
+        if (!e.isIntersecting) return;
+        io.unobserve(e.target); requestAnimationFrame(() => { e.target.dataset.visto = ""; });
+      }), { threshold: 1, rootMargin: "0px 0px -15% 0px" });
+      grifos.forEach((w) => io.observe(w));
+    })();
     // Linhas das faixas de "Quem faz": se desenham quando entram na tela (o CSS segura a animação até data-vista)
     (() => {
       if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -180,16 +221,24 @@ const PESSOAS = [
   .secao-abertura { margin: 0; max-width: 36ch; font-size: var(--tamanho-lg); line-height: 1.45; color: var(--texto-700); text-wrap: pretty;
     -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
   /* tópicos: grade 2×2, sem bordas, título carmim (xl) e texto em cada célula */
-  .topicos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--tp-entre-linhas, 72px) var(--tp-entre-colunas, 128px); padding: var(--secao-espaco) 0 0; }
-  /* cada tópico: rótulo pequeno em cima, título, texto. Os valores ficam em variáveis --tp-* (com a partida como reserva):
+  .topicos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--tp-entre-linhas, 72px) var(--tp-entre-colunas, 120px); padding: var(--secao-espaco) 0 0; }
+  /* cada tópico: título e texto (os rótulos em cima saíram em 03/12/2026; valores do playground na mesma data). Os valores ficam em variáveis --tp-* (com a partida como reserva):
      o playground /dev/sobre-topicos muda tudo ao vivo. */
-  .topico-n { display: block; margin-bottom: var(--tp-n-depois, 6px); font-family: var(--tp-n-fonte, var(--fonte-inter)); font-size: var(--tp-n-tamanho, var(--tamanho-xs));
-    font-weight: var(--tp-n-peso, 300); color: var(--tp-n-cor, var(--texto-400)); letter-spacing: var(--tp-n-tracking, normal); line-height: var(--tp-n-entrelinha, 1);
-    text-transform: var(--tp-n-caixa, none); }
   .topico h2 { margin: 0 0 var(--tp-h-depois, 12px); font-family: var(--tp-h-fonte, var(--fonte-inter)); font-size: var(--tp-h-tamanho, var(--tamanho-md));
     font-weight: var(--tp-h-peso, 500); color: var(--tp-h-cor, var(--texto-950)); letter-spacing: var(--tp-h-tracking, normal); line-height: var(--tp-h-entrelinha, 1.2); text-wrap: balance; }
-  .topico p { margin: 0; max-width: var(--tp-p-largura, 44ch); font-family: var(--tp-p-fonte, var(--fonte-inter)); font-size: var(--tp-p-tamanho, var(--tamanho-md));
-    font-weight: var(--tp-p-peso, 400); color: var(--tp-p-cor, var(--texto-900)); letter-spacing: var(--tp-p-tracking, normal); line-height: var(--tp-p-entrelinha, 1.6); text-wrap: pretty; }
+  .topico p { margin: 0; max-width: var(--tp-p-largura, 39ch); font-family: var(--tp-p-fonte, var(--fonte-inter)); font-size: var(--tp-p-tamanho, var(--tamanho-md));
+    font-weight: var(--tp-p-peso, 400); color: var(--tp-p-cor, var(--texto-900)); letter-spacing: var(--tp-p-tracking, normal); line-height: var(--tp-p-entrelinha, 1.625); text-wrap: pretty; }
+  /* grifos em giz (03/12/2026): sublinhado (linha) ou contorno (circulo), desenhados quando o tópico entra na tela;
+     a palavra vai para o carmim junto. O svg é montado pelo script (medido na palavra). Alternam linha, círculo, linha. */
+  .grifo { position: relative; white-space: nowrap; transition: color 600ms cubic-bezier(0.23, 1, 0.32, 1) 150ms; }
+  .grifo :global(svg) { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; }
+  .grifo :global(path) { fill: none; stroke: var(--carmim-600); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; filter: url(#sobre-giz-grifo);
+    stroke-dasharray: 1 2; stroke-dashoffset: 0; }
+  .grifo[data-desenhar] :global(path) { stroke-dashoffset: 1.05; }
+  .grifo[data-desenhar][data-visto] { color: var(--carmim-800); }
+  .grifo[data-desenhar][data-visto] :global(path) { stroke-dashoffset: 0; transition: stroke-dashoffset 700ms cubic-bezier(0.65, 0, 0.35, 1) 150ms; }
+  .grifo[data-grifo="circulo"][data-desenhar][data-visto] :global(path) { transition-duration: 900ms; }
+  @media (prefers-reduced-motion: reduce) { .grifo { color: var(--carmim-800); } }
   .topico p + p { margin-top: var(--tp-p-entre, 16px); }
   .secao-texto { max-width: 56ch; font-size: var(--tamanho-md); line-height: 1.6; color: var(--texto-900); }
   .secao-texto p { margin: 0; text-wrap: pretty; }
