@@ -164,20 +164,23 @@ export default function ControlesMapa({ funcoes, etapas, totalEtapas, filtroInic
               {/* introdução (redesenhada em 24/11/2026): a mesma linguagem do site (título em carmim, DM Sans, abertura grande)
                   e uma legenda feita com as peças do próprio mapa (rostos, avatares, etiqueta, botões e teclas) */}
               <Drawer.Popup className="pointer-events-auto h-full w-[480px] max-w-full box-border overflow-y-auto overscroll-contain bg-neutro-50 border-r border-neutro-300 shadow-lg font-inter text-sm text-texto-900 outline-none [transform:translateX(var(--drawer-swipe-movement-x))] transition-[translate] duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] data-starting-style:-translate-x-full data-ending-style:-translate-x-full data-swiping:select-none motion-reduce:transition-none max-[760px]:w-full max-[760px]:border-r-0">
-                <Drawer.Content className="px-6 pt-5 pb-8">
+                <Drawer.Content className="relative px-6 pt-4 pb-5">
                   {/* 03/12/2026: sem o rótulo "Introdução" em cima; a frase de abertura vem antes do título, e o título tem o peso
                       do título de um cartão do bento (DM Sans lg 600, texto-900), não mais o carmim grande */}
-                  <div className="flex items-start justify-end gap-3">
-                    <Drawer.Close className={`${botao} w-9 px-0 shrink-0`} aria-label="Fechar a introdução"><Xmark {...ic} /></Drawer.Close>
-                  </div>
-                  <Drawer.Description className="m-0 mt-1 text-md leading-normal text-texto-700 text-pretty">
+                  {/* × no canto, por cima (sem linha própria): a introdução inteira cabe numa tela, sem rolar (03/12/2026) */}
+                  <Drawer.Close className={`${botao} absolute right-5 top-4 w-9 px-0`} aria-label="Fechar a introdução"><Xmark {...ic} /></Drawer.Close>
+                  <Drawer.Description className="m-0 pr-12 text-sm leading-normal text-texto-700 text-pretty">
                     A visita escolar do ponto de vista da escola, do primeiro contato até depois da volta para a sala de aula.
                   </Drawer.Description>
-                  <Drawer.Title className="m-0 mt-6 font-dm-sans text-lg font-semibold leading-tight tracking-[-0.01em] text-texto-900 text-balance">Como usar o mapa</Drawer.Title>
+                  <Drawer.Title className="m-0 mt-4 font-dm-sans text-lg font-semibold leading-tight tracking-[-0.01em] text-texto-900 text-balance">Como ler o mapa</Drawer.Title>
                   <Guia totalEtapas={totalEtapas} />
                   {/* "Entendi": fecha e guarda no navegador; daí em diante a introdução não abre mais sozinha */}
-                  <button type="button" className="botao mt-8 w-full" /* o botão principal do site (coral) */
-                    onClick={() => { guardar("guia-entendido", "sim"); setGuia(false); }}>Entendi</button>
+                  {/* embaixo, lado a lado: o atalho para imprimir e o "Entendi" (o botão principal do site, coral) */}
+                  <div className="mt-4 flex gap-2">
+                    <a className={`${botao.replace("h-9 ", "")} shrink-0 px-3.5 no-underline`} href="/baixar">Baixar mapa</a> {/* sem h-9: estica até a altura do "Entendi" */}
+                    <button type="button" className="botao flex-1"
+                      onClick={() => { guardar("guia-entendido", "sim"); setGuia(false); }}>Entendi</button>
+                  </div>
                 </Drawer.Content>
               </Drawer.Popup>
             </Drawer.Viewport>
@@ -255,60 +258,86 @@ export default function ControlesMapa({ funcoes, etapas, totalEtapas, filtroInic
   );
 }
 
-// Peças da legenda: cópias paradas das peças do mapa (mesmas cores e formas), só para mostrar.
-const rosto = (tipo: "feliz" | "triste") => (
-  <span aria-hidden="true" className={`block size-4 shrink-0 ${tipo === "feliz" ? "bg-coral-300" : "bg-neutro-300"}`}
-    style={{ mask: `url(/brand/musa-avatar-${tipo === "feliz" ? "happy" : "sad"}.svg) center / contain no-repeat` }} />
+// Como ler o mapa (03/12/2026): só a estrutura, em quatro cartões (colunas, as duas linhas do professor, pontos de contato,
+// práticas). À esquerda um desenho simplificado da parte do mapa de que o cartão fala (mesmas cores e formas, sem texto), à
+// direita a explicação. Tudo numa tela, sem rolar (o atalho para imprimir fica embaixo, ao lado do "Entendi").
+const rosto = (arquivo: string, tamanho = 12) => (
+  <img src={`/brand/${arquivo}.svg`} alt="" width={tamanho} height={tamanho} className="block shrink-0" />
 );
-const amostra = "flex items-center gap-2 min-h-8";
+const barra = (largura: string, cor = "bg-neutro-300") => <span className={`block h-1 rounded-full ${cor}`} style={{ width: largura }} />;
 
-// Um item da legenda: à esquerda a amostra (como aparece no mapa), à direita o que ela quer dizer
-function Item({ amostra: a, children }: { amostra: React.ReactNode; children: React.ReactNode }) {
+// desenhos: 96 × 64, num fundo neutro claro
+function DesenhoColunas() {
   return (
-    <li className="grid grid-cols-[112px_minmax(0,1fr)] gap-4 items-start py-3">
-      <div className="flex flex-wrap items-center gap-1.5 min-h-6">{a}</div>
-      <div className="leading-normal text-texto-700 text-pretty">{children}</div>
-    </li>
+    <div className="flex h-full flex-col gap-1">
+      <div className="flex gap-0.5"><span className="h-1.5 flex-[2] rounded-[1px] bg-coral-100" /><span className="h-1.5 flex-[2] rounded-[1px] bg-neutro-200" /></div>
+      <div className="flex flex-1 gap-0.5">
+        {[0, 1, 2, 3].map((i) => (
+          <span key={i} className={`flex-1 rounded-[2px] ${i === 1 ? "bg-coral-50 outline outline-1 outline-coral-300" : "bg-neutro-50 outline outline-1 outline-neutro-200"} flex flex-col gap-1 p-1`}>
+            {barra("80%", i === 1 ? "bg-coral-300" : "bg-neutro-300")}{barra("55%", "bg-neutro-200")}{barra("70%", "bg-neutro-200")}
+          </span>
+        ))}
+      </div>
+    </div>
   );
 }
-function Secao({ titulo, children }: { titulo: string; children: React.ReactNode }) {
+function DesenhoProfessor() {
   return (
-    <section className="mt-8">
-      <h3 className="m-0 mb-1 font-dm-sans text-md font-medium text-neutro-800">{titulo}</h3>
-      {children}
-    </section>
+    <div className="relative flex h-full flex-col justify-between">
+      <div className="flex flex-col gap-1">{barra("88%")}{barra("64%")}</div>
+      {/* a linha do desafio com os rostos; um balão em cima do rosto do meio (o pensamento, ao passar o mouse) */}
+      <svg viewBox="0 0 96 28" className="block w-full overflow-visible" aria-hidden="true">
+        <path d="M8 22 C30 22 34 14 48 14 C62 14 70 6 88 6" fill="none" stroke="var(--carmim-600)" strokeWidth="1.5" strokeLinecap="round" />
+      </svg>
+      <span className="absolute left-[2px] bottom-[1px]">{rosto("musa-avatar-happy", 11)}</span>
+      <span className="absolute left-[43px] bottom-[9px]">{rosto("musa-mark-avatar", 11)}</span>
+      <span className="absolute right-[2px] bottom-[17px]">{rosto("musa-avatar-sad", 11)}</span>
+      <span className="absolute left-[30px] bottom-[23px] rounded-[3px] border border-neutro-300 bg-neutro-50 px-1 py-[3px] shadow-xs">{barra("26px", "bg-neutro-400")}</span>
+    </div>
+  );
+}
+function DesenhoContato() {
+  const pill = (l: string) => <span className="flex items-center gap-1 rounded-full border border-coral-200 bg-neutro-50 px-1.5 py-1"><span className="size-1.5 rounded-full bg-coral-400" />{barra(l, "bg-neutro-300")}</span>;
+  return <div className="flex h-full flex-wrap content-center gap-1">{pill("22px")}{pill("14px")}{pill("30px")}</div>;
+}
+function DesenhoPraticas() {
+  // rostos como no mapa: máscara pintada (coral-300 o feliz, neutro-300 o triste)
+  const face = (a: string, cor: string) => <span className={`block size-2.5 shrink-0 ${cor}`} style={{ mask: `url(/brand/${a}.svg) center / contain no-repeat` }} />;
+  const linha = (a: string, fundo: string, l1: string, l2: string) => (
+    <div className={`flex items-start gap-1.5 px-1.5 py-1.5 ${fundo}`}>{face(a, a.endsWith("happy") ? "bg-coral-300" : "bg-neutro-300")}<div className="flex flex-1 flex-col gap-1 pt-0.5">{barra(l1, "bg-neutro-400")}{barra(l2, "bg-neutro-300")}</div></div>
+  );
+  return <div className="flex h-full flex-col justify-center">{linha("musa-avatar-happy", "bg-coral-50", "85%", "60%")}{linha("musa-avatar-sad", "", "70%", "50%")}</div>;
+}
+
+function Cartao({ desenho, titulo, children }: { desenho: React.ReactNode; titulo: string; children: React.ReactNode }) {
+  return (
+    <li className="grid grid-cols-[112px_minmax(0,1fr)] gap-4 items-center rounded-sm border border-neutro-200 bg-neutro-50 p-2.5">
+      <div aria-hidden="true" className="h-16 rounded-xs bg-neutro-100 p-2 box-border">{desenho}</div>
+      <div>
+        <h3 className="m-0 font-inter text-sm font-medium text-texto-950">{titulo}</h3>
+        <p className="m-0 mt-0.5 text-sm leading-snug text-texto-700 text-pretty">{children}</p>
+      </div>
+    </li>
   );
 }
 
 function Guia({ totalEtapas }: { totalEtapas: number }) {
-  const desafios = [["happy", "Baixo"], ["mark-avatar", "Médio"], ["sad", "Alto"]] as const;
   return (
     <>
-      <Secao titulo="Como ler">
-        <ul className="m-0 p-0 list-none">
-          <Item amostra={<span className="font-inter-tight text-xs font-medium text-texto-950 px-2 py-1 bg-coral-50 rounded-xs">Antes da visita</span>}>
-            Cada coluna é uma das {totalEtapas} etapas da visita, agrupadas em antes, durante e depois.
-          </Item>
-          <Item amostra={<span className="font-dm-sans text-sm font-medium text-neutro-700">Ações do professor</span>}>
-            Cada linha é uma camada: Ações do professor, Nível de desafio, Pontos de contato e Práticas.
-          </Item>
-          <Item amostra={desafios.map(([a, n]) => <img key={n} src={`/brand/musa-${a === "mark-avatar" ? "mark-avatar" : "avatar-" + a}.svg`} alt="" width="20" height="20" className="opacity-80" title={n} />)}>
-            A linha entre os rostos mostra o quanto cada etapa desafia o professor: baixo, médio ou alto. Passe o mouse num rosto para ler o que ele pensa ali.
-          </Item>
-          <Item amostra={<span className="inline-flex items-center px-2.5 py-1 rounded-[14px] border border-coral-200 text-xs leading-tight text-texto-700">E-mail</span>}>
-            Os pontos de contato são os canais por onde a escola fala com o museu naquela etapa.
-          </Item>
-          <Item amostra={<>{rosto("feliz")}{rosto("triste")}</>}>
-            Nas práticas, o rosto feliz marca o que tende a ajudar; o triste, o que tende a atrapalhar.
-          </Item>
-        </ul>
-      </Secao>
-      {/* imprimir: um bloco à parte, com o botão */}
-      <section className="mt-8 p-4 rounded-sm bg-neutro-100">
-        <h3 className="m-0 font-dm-sans text-md font-medium text-neutro-800">Imprima para a reunião</h3>
-        <p className="m-0 mt-1 mb-3 leading-normal text-texto-700 text-pretty">O mapa em A1, A2 ou A4, com espaço para a equipe escrever.</p>
-        <a className={`${botao} px-3.5 no-underline`} href="/baixar">Baixar mapa</a>
-      </section>
+      <ul className="m-0 mt-3 p-0 list-none flex flex-col gap-2">
+        <Cartao desenho={<DesenhoColunas />} titulo="Colunas: as etapas">
+          Cada coluna é uma das {totalEtapas} etapas da visita, agrupadas em antes, durante e depois.
+        </Cartao>
+        <Cartao desenho={<DesenhoProfessor />} titulo="Ações e desafio do professor">
+          O que o professor faz em cada etapa e o quanto ela o desafia. Passe o mouse num rosto para ler o que ele pensa.
+        </Cartao>
+        <Cartao desenho={<DesenhoContato />} titulo="Pontos de contato">
+          Os canais por onde a escola fala com o museu naquela etapa.
+        </Cartao>
+        <Cartao desenho={<DesenhoPraticas />} titulo="Práticas">
+          O que o museu pode fazer: o rosto feliz marca o que ajuda; o triste, o que atrapalha.
+        </Cartao>
+      </ul>
     </>
   );
 }
