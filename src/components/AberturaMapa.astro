@@ -116,8 +116,8 @@
     line-height: 1.45; color: var(--texto-900); text-wrap: balance; }
   /* no celular o texto alinha à esquerda (classes do .hero), então os blocos também */
   @media (max-width: 767px) { .abertura-mapa h1, .abertura-mapa .lead { margin-left: 0; } }
-  /* subtítulo maior (03/12/2026): xl no desktop, em duas linhas (sem largura em ch, ocupa o .hero, max-w-3xl) */
-  @media (min-width: 768px) { .abertura-mapa .lead { max-width: none; font-size: var(--tamanho-xl); line-height: 1.4; } }
+  /* subtítulo mais largo (03/12/2026): no desktop ocupa o .hero inteiro (max-w-3xl), sem o limite em ch, para quebrar em duas linhas */
+  @media (min-width: 768px) { .abertura-mapa .lead { max-width: none; } }
   /* grifo de giz sob "setor educativo": svg montado por abertura-mapa.js dentro do trecho, mesmo traço e filtro do caminho */
   /* :global porque o span e o svg são recriados pelo script (sem o atributo do escopo do Astro) */
   .hero :global(.grifo-hero) { position: relative; white-space: nowrap; }
