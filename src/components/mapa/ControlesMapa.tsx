@@ -172,9 +172,9 @@ export default function ControlesMapa({ funcoes, etapas, totalEtapas, filtroInic
                     <Drawer.Close className={`${botao} w-9 px-0 shrink-0`} aria-label="Fechar a introdução"><Xmark {...ic} /></Drawer.Close>
                   </div>
                   <Drawer.Description className="m-0 mt-1 text-sm leading-normal text-texto-700 text-pretty">
-                    A visita escolar do ponto de vista da escola, do primeiro contato até depois da volta para a sala de aula.
+                    O mapa te ajuda a entender a visita escolar desde o primeiro contato até a próxima visita.
                   </Drawer.Description>
-                  <Guia totalEtapas={totalEtapas} />
+                  <Guia />
                 </Drawer.Content>
                 {/* "Entendi": fecha e guarda no navegador; daí em diante a introdução não abre mais sozinha */}
                 {/* sem linha divisória: o conteúdo que rola some num degradê para o fundo logo acima do botão */}
@@ -329,15 +329,15 @@ function Cartao({ desenho, titulo, children }: { desenho: React.ReactNode; titul
   );
 }
 
-function Guia({ totalEtapas }: { totalEtapas: number }) {
+function Guia() {
   return (
     <>
       <ul className="m-0 mt-5 p-0 list-none flex flex-col gap-2">
-        <Cartao desenho={<DesenhoColunas />} titulo="Colunas: as etapas">
-          Cada coluna é uma das {totalEtapas} etapas da visita, agrupadas em antes, durante e depois.
+        <Cartao desenho={<DesenhoColunas />} titulo="As colunas são as etapas">
+          A experiência importa antes, durante e depois da visita. Veja todas as etapas.
         </Cartao>
-        <Cartao desenho={<DesenhoProfessor />} titulo="Ações e desafio do professor">
-          O que o professor faz em cada etapa e o quanto ela o desafia. Passe o mouse num rosto para ler o que ele pensa.
+        <Cartao desenho={<DesenhoProfessor />} titulo="Ações e desafios do professor">
+          Entenda os pontos de desafio do professor. Saiba mais sobre o que preocupa ele, passando o mouse sobre o ícone.
         </Cartao>
         <Cartao desenho={<DesenhoContato />} titulo="Pontos de contato">
           Os canais por onde a escola fala com o museu naquela etapa.
