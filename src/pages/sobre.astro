@@ -46,28 +46,32 @@ const PESSOAS = [
   </div>
   <header class="sobre-topo">
     <h1>Uma ferramenta para cuidar do serviço que o museu oferece</h1>
-    <p class="sobre-abertura">O <span translate="no">musá</span> é gratuito, aberto a qualquer equipe e não pede cadastro.</p>
+    <p class="sobre-abertura">Nos perguntamos: “o que o design de serviço pode oferecer à prática museológica?”. O <span translate="no">musá</span> é a resposta.</p>
   </header>
 
-  <section class="secao" aria-labelledby="sobre-escola">
-    {/* sem frase de abertura e com o título um passo menor (03/12/2026): o título e o texto bastam */}
-    <div class="secao-ideia secao-ideia-curta">
+  {/* quatro tópicos em grade 2×2 (03/12/2026), sem bordas: título e texto em cada um. A frase "gratuito e aberto",
+      que era a abertura da página, virou o quarto tópico; "Para quem é" é novo. "De onde vem o conteúdo" segue genérico
+      de propósito (sem listar fontes nem método, ainda em revisão nesta fase do projeto). */}
+  <section class="topicos" aria-label="Sobre o musá">
+    <div class="topico">
       <h2 id="sobre-escola">Por que a visita escolar</h2>
-    </div>
-    <div class="secao-texto">
       <p>A excursão da escola é também o tipo de visita que os museus mais recebem e melhor conhecem. Por isso o <span translate="no">musá</span> começa por ela.</p>
       <p>Do ponto de vista da escola, a visita não começa na porta. Começa quando o professor procura um museu e termina, quando termina, depois que a turma volta para a sala de aula. É nesse antes e nesse depois que muitas visitas se perdem.</p>
     </div>
-  </section>
-
-  {/* de propósito genérico (03/12/2026): sem listar fontes nem método, que ainda estão em revisão nesta fase do projeto */}
-  <section class="secao" aria-labelledby="sobre-conteudo">
-    <div class="secao-ideia secao-ideia-curta">
-      <h2 id="sobre-conteudo">De onde vem o conteúdo</h2>
+    <div class="topico">
+      <h2 id="sobre-quem-usa">Para quem é</h2>
+      <p>Para quem cuida da visita escolar no museu: o educativo, a coordenação, o agendamento e quem recebe a turma na porta.</p>
+      <p>Cada equipe encontra no mapa as etapas que envolvem a sua função e pode levar só esse recorte para a reunião.</p>
     </div>
-    <div class="secao-texto">
+    <div class="topico">
+      <h2 id="sobre-conteudo">De onde vem o conteúdo</h2>
       <p>O conteúdo do mapa reúne referências da museologia e da educação em museus, conversas com quem trabalha na área e a nossa experiência com design de serviço.</p>
       <p>É um ponto de partida, não uma palavra final: o mapa segue em construção e muda conforme o projeto avança.</p>
+    </div>
+    <div class="topico">
+      <h2 id="sobre-aberto">Gratuito e aberto</h2>
+      <p>O <span translate="no">musá</span> é gratuito, aberto a qualquer equipe e não pede cadastro.</p>
+      <p>Use o mapa no navegador ou imprima para a parede da sala. O código e o conteúdo são abertos para quem quiser adaptar.</p>
     </div>
   </section>
 
@@ -172,8 +176,11 @@ const PESSOAS = [
   .secao-ideia h2 { margin: 0 0 12px; max-width: 22ch; font-size: var(--tamanho-2xl); font-weight: 600; color: var(--carmim-800); text-wrap: balance; }
   .secao-abertura { margin: 0; max-width: 36ch; font-size: var(--tamanho-lg); line-height: 1.45; color: var(--texto-700); text-wrap: pretty;
     -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
-  /* seções só com título e texto: o título um passo menor (xl) */
-  .secao-ideia-curta h2 { font-size: var(--tamanho-xl); }
+  /* tópicos: grade 2×2, sem bordas, título carmim (xl) e texto em cada célula */
+  .topicos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 72px 128px; padding: var(--secao-espaco) 0 0; }
+  .topico h2 { margin: 0 0 16px; font-size: var(--tamanho-xl); font-weight: 600; color: var(--carmim-800); text-wrap: balance; }
+  .topico p { margin: 0; max-width: 52ch; font-size: var(--tamanho-md); line-height: 1.6; color: var(--texto-900); text-wrap: pretty; }
+  .topico p + p { margin-top: 16px; }
   .secao-texto { max-width: 56ch; font-size: var(--tamanho-md); line-height: 1.6; color: var(--texto-900); }
   .secao-texto p { margin: 0; text-wrap: pretty; }
   .secao-texto p + p { margin-top: 16px; }
@@ -206,6 +213,7 @@ const PESSOAS = [
     .sobre { --secao-espaco: 56px; --respiro: 20px; }
     .sobre-topo h1 { font-size: var(--tamanho-3xl); }
     .secao { grid-template-columns: 1fr; gap: 20px; }
+    .topicos { grid-template-columns: 1fr; gap: 48px; }
     .pessoas { gap: 16px; }
     .pessoa-nome { font-size: var(--tamanho-md); }
     .pessoa-papel { font-size: var(--tamanho-xs); }
