@@ -347,16 +347,16 @@ function Guia({ totalEtapas }: { totalEtapas: number }) {
         </Cartao>
       </ul>
       {/* imprimir: o bloco à parte, com o botão (voltou em 03/12/2026) */}
-      {/* imprimir: o bloco à parte, maior, com a prévia do pôster em cima (esmaece para o fundo do bloco) e o texto do bento
-          Imprimir da página inicial (03/12/2026) */}
+      {/* imprimir: o bloco à parte, maior, com a prévia da folha A4 em cima (esmaece para o fundo do bloco), o título do bento
+          Imprimir da página inicial e a frase curta (03/12/2026) */}
       <section className="mt-4 overflow-hidden rounded-sm bg-neutro-100">
         <div className="h-36 px-4 pt-4" style={esmaece("linear-gradient(to bottom, black 55%, transparent)")}>
-          <img src="/arquivos/previa-a2.png" alt="" width="2041" height="1443" loading="lazy" decoding="async"
+          <img src="/arquivos/previa-a4.png" alt="" width="1403" height="992" loading="lazy" decoding="async"
             className="block w-full h-auto rounded-xs shadow-sm" />
         </div>
         <div className="px-4 pb-4">
           <h3 className="m-0 font-dm-sans text-md font-semibold tracking-[-0.01em] text-texto-900">Imprima o <span translate="no">musà</span> e leve para a sala de reunião</h3>
-          <p className="m-0 mt-1 mb-3 leading-snug text-texto-700 text-pretty">Versão impressa do mapa completo em grande formato ou seleções da jornada em pequenos formatos para criar a sua jornada personalizada.</p>
+          <p className="m-0 mt-1 mb-3 leading-snug text-texto-700 text-pretty">O mapa em A1, A2 ou A4, com espaço para a equipe escrever.</p>
           <a className={`${botao} px-3.5 no-underline`} href="/baixar">Baixar mapa</a>
         </div>
       </section>
