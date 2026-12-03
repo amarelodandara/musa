@@ -92,20 +92,3 @@ Quem planeja as ações educativas do museu e acompanha os públicos escolares. 
 
 #### Gestão
 Quem decide prioridades, verbas e planos do museu. Suas práticas garantem as condições para as outras funções, como reservar verba para as atividades educativas e ouvir professores no Plano Museológico.
-
-## De onde vem o conteúdo
-
-### Origem
-De onde vem uma prática. É sempre uma destas três.
-
-#### Documento
-Quando a prática está dita de forma direta num documento oficial.
-
-#### Adaptado de documento
-Quando a prática é a nossa leitura de um documento oficial.
-
-#### Pesquisa de campo
-Quando a prática vem das entrevistas com equipes de museus e com professores.
-
-### Fonte
-A referência específica por trás de uma prática, como um documento oficial ou as entrevistas que fizemos.

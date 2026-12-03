@@ -30,13 +30,14 @@ const migalhas = migalhasProprias ?? [{ rotulo: "musá", href: "/" }, { rotulo: 
 <Base titulo={titulo}>
 <div class="guia">
   <aside class="guia-lado">
-    <nav class="migalhas" aria-label="Você está em">
+    {/* migalhasProprias={[]} esconde as migalhas (o glossário, no lançamento, 03/12/2026) */}
+    {migalhas.length > 0 && <nav class="migalhas" aria-label="Você está em">
       <ol>
         {migalhas.map((m, i) => (
           <li>{i === migalhas.length - 1 ? <span aria-current="page">{m.rotulo}</span> : <a href={m.href}>{m.rotulo}</a>}</li>
         ))}
       </ol>
-    </nav>
+    </nav>}
     <nav class="guia-menu" aria-label={rotuloMenu}>
       {/* o filtro de giz dos dois traços (o das páginas e o do submenu), num svg à parte para valer mesmo com um dos traços escondido */}
       <svg class="giz-defs" width="0" height="0" aria-hidden="true" focusable="false">
