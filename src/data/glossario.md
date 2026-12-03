@@ -3,8 +3,7 @@ Glossário público do musá, publicado em /guia/glossario. Rascunho a partir do
 reescrito para quem trabalha em museus: sem as listas de "Evitar" e sem notas internas.
 Formato: "## Seção", parágrafos opcionais de abertura da seção, depois cada termo como "### Termo" seguido de um ou mais parágrafos. *itálico* funciona.
 "### Nome {#ancora}" fixa a âncora do termo (para os links antigos continuarem valendo quando o nome muda).
-Os termos "### " aparecem nos cartões da entrada do Guia, que são quadrados: até quatro por seção. O resto entra como
-subtermo ("#### Subtermo" e parágrafos) embaixo do termo a que pertence, e só aparece na página do glossário.
+Sem subtermos (03/12/2026): todo termo é "### ", no mesmo nível. ("#### " ainda funciona no código, mas não é usado.)
 -->
 
 ## O mapa
@@ -13,20 +12,21 @@ subtermo ("#### Subtermo" e parágrafos) embaixo do termo a que pertence, e só 
 Cada coluna é uma etapa: um passo da visita do ponto de vista da escola, como *Descoberta do museu* ou *Criação de vínculo*. Cada etapa pertence a uma fase.
 
 ### Linhas / Conteúdo {#camada}
+Cada linha do mapa mostra um tipo de conteúdo ao longo de todas as etapas: o que o professor faz, o quanto cada etapa o desafia, por onde a escola encontra o museu e o que o museu pode fazer. Leia uma linha de ponta a ponta para acompanhar um mesmo assunto do começo ao fim da visita.
 
-#### Célula
+### Célula
 O encontro de uma coluna com uma linha: o que uma linha diz sobre uma etapa.
 
-#### Ações do professor
+### Ações do professor
 O que o professor, com a turma, faz em cada etapa: pesquisar museus, agendar, preparar os estudantes, conduzir a turma no dia.
 
-#### Nível de desafio
+### Nível de desafio
 O quanto cada etapa desafia o professor: baixo, médio ou alto. No mapa, um avatar em cada etapa mostra o nível, e uma linha liga os avatares do começo ao fim da visita.
 
-#### Pensamento do professor
+### Pensamento do professor
 Uma frase curta, em primeira pessoa, com o que o professor está pensando numa etapa. Aparece ao passar o mouse no avatar do nível de desafio.
 
-#### Ponto de contato
+### Ponto de contato
 Um lugar onde a escola encontra o museu numa etapa: o site, o telefone, a recepção, o mediador. Cada ponto de contato descreve o que acontece ali, sem julgar. O que é bom ou ruim fica nas boas práticas e no que evitar.
 
 ### Prática
@@ -37,10 +37,10 @@ Algo que o museu faz e que tende a ajudar ou atrapalhar a visita numa etapa. As 
 ### Visita
 A jornada inteira da escola com o museu. Começa quando a escola descobre o museu e termina depois que a turma volta para a sala de aula, às vezes com uma nova visita. Não é só o tempo dentro do museu.
 
-#### Visita escolar
+### Visita escolar
 A visita feita por uma turma, com professores e estudantes. É a que o musá cobre hoje: a mais comum e a que os museus mais conhecem.
 
-#### Fase
+### Fase
 Um dos três grandes momentos da visita: antes, durante e depois.
 
 ### Antes da visita

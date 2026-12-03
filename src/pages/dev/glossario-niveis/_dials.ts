@@ -1,7 +1,7 @@
 // Painel DialKit do playground /dev/glossario-niveis (desenvolvimento): os níveis de conteúdo do glossário.
 // Cada nível: fonte, tamanho, peso, cor, espaço entre letras, entrelinha e os espaços dele.
 //   titulo (h1) · abertura (os parágrafos embaixo do título) · secao (O mapa, A visita, As funções) · introDaSecao
-//   (a abertura de As funções) · legenda (embaixo das figuras) · termo · texto · subtermo · textoDoSubtermo · espacos.
+//   (a abertura de As funções) · legenda (embaixo das figuras) · termo · texto · espacos. (Sem subtermos desde 03/12/2026.)
 // Tudo vira variável --gn-* no .glossario de dentro do quadro (o glossário de verdade). Opções em classes do Tailwind.
 // Para levar ao código: Copy parameters, colar na conversa com o Claude.
 import { createDialKit, createDialRoot } from "dialkit/vanilla";
@@ -31,7 +31,7 @@ const tipo = (d: Tipo) => ({
   cor: sel(TEXTO, d.cor), espacoEntreLetras: sel(Object.keys(TRACKING), d.tracking), entrelinha: sel(Object.keys(LEADING), d.entrelinha)
 });
 
-// partida: os valores do playground levados a src/pages/guia/glossario.astro em 03/12/2026 (espaço entre seções: 96 px)
+// partida: os valores do playground levados a src/pages/guia/glossario.astro em 03/12/2026 (e os da segunda rodada, sem subtermos)
 const config: Record<string, any> = {
   titulo: { _collapsed: false, ...tipo({ fonte: "font-dm-sans", tamanho: "text-2xl", peso: "font-semibold", cor: "text-texto-950", tracking: "tracking-tight", entrelinha: "leading-none" }),
     espacoEmbaixo: sel(esp("mb"), "mb-4") },
@@ -41,24 +41,20 @@ const config: Record<string, any> = {
     espacoEmbaixo: sel(esp("mb"), "mb-6") },
   introDaSecao: { _collapsed: true, ...tipo({ fonte: "font-inter-tight", tamanho: "text-lg", peso: "font-normal", cor: "text-texto-700", tracking: "tracking-normal", entrelinha: "leading-relaxed" }),
     larguraCh: [60, 30, 90, 1], entreParagrafos: sel(esp("mb"), "mb-2"), espacoEmbaixo: sel(esp("mb"), "mb-12") },
-  legenda: { _collapsed: true, ...tipo({ fonte: "font-inter", tamanho: "text-sm", peso: "font-normal", cor: "text-texto-600", tracking: "tracking-normal", entrelinha: "leading-[1.4]" }) },
-  termo: { _collapsed: true, ...tipo({ fonte: "font-dm-sans", tamanho: "text-md", peso: "font-semibold", cor: "text-carmim-800", tracking: "tracking-normal", entrelinha: "leading-[1.3]" }),
-    espacoAteOTexto: sel(esp("mb"), "mb-1.5") },
-  texto: { _collapsed: true, ...tipo({ fonte: "font-inter", tamanho: "text-md", peso: "font-normal", cor: "text-texto-700", tracking: "tracking-normal", entrelinha: "leading-normal" }),
+  legenda: { _collapsed: true, ...tipo({ fonte: "font-inter-tight", tamanho: "text-sm", peso: "font-normal", cor: "text-texto-400", tracking: "tracking-wide", entrelinha: "leading-normal" }) },
+  termo: { _collapsed: true, ...tipo({ fonte: "font-dm-sans", tamanho: "text-lg", peso: "font-semibold", cor: "text-carmim-800", tracking: "tracking-normal", entrelinha: "leading-normal" }),
+    espacoAteOTexto: sel(esp("mb"), "mb-2") },
+  texto: { _collapsed: true, ...tipo({ fonte: "font-inter-tight", tamanho: "text-lg", peso: "font-normal", cor: "text-texto-700", tracking: "tracking-normal", entrelinha: "leading-relaxed" }),
     entreParagrafos: sel(esp("mb"), "mb-2") },
-  subtermo: { _collapsed: true, ...tipo({ fonte: "font-dm-sans", tamanho: "text-sm", peso: "font-semibold", cor: "text-carmim-800", tracking: "tracking-normal", entrelinha: "leading-[1.3]" }),
-    espacoAteOTexto: sel(esp("mb"), "mb-1.5") },
-  textoDoSubtermo: { _collapsed: true, ...tipo({ fonte: "font-inter", tamanho: "text-md", peso: "font-normal", cor: "text-texto-700", tracking: "tracking-normal", entrelinha: "leading-normal" }) },
   espacos: { _collapsed: true,
-    entreSecoes: sel(esp("gap"), "gap-24"), entreTermos: sel(esp("gap"), "gap-8"), ateOsSubtermos: sel(esp("mt"), "mt-3"), entreSubtermos: sel(esp("gap"), "gap-4"),
-    recuoDoSubtermo: sel(esp("pl"), "pl-4"), linhaDoSubtermo: sel(BORDA, "border-neutro-200"), espessuraDaLinha: [1, 0, 3, 0.5] }
+    entreSecoes: sel(esp("gap"), "gap-12"), entreTermos: sel(esp("gap"), "gap-8") }
 };
 
 createDialRoot({ position: "bottom-right", theme: "light", defaultOpen: true });
-const kit = createDialKit("Glossário: níveis", config, { id: "musa-glossario-niveis-v2", persist: true } as any);
+const kit = createDialKit("Glossário: níveis", config, { id: "musa-glossario-niveis-v3", persist: true } as any);
 
 const NIVEIS: [string, string][] = [["titulo", "titulo"], ["abertura", "abertura"], ["secao", "secao"], ["introDaSecao", "intro"], ["legenda", "legenda"],
-  ["termo", "termo"], ["texto", "texto"], ["subtermo", "subtermo"], ["textoDoSubtermo", "subtexto"]];
+  ["termo", "termo"], ["texto", "texto"]];
 let ultimo: any = kit.getValues();
 function aplicar(v: any) {
   ultimo = v;
@@ -70,15 +66,14 @@ function aplicar(v: any) {
     vars[`--gn-${k}-fonte`] = FONTES[n.fonte]; vars[`--gn-${k}-tamanho`] = tamanho(n.tamanho); vars[`--gn-${k}-peso`] = PESOS[n.peso];
     vars[`--gn-${k}-cor`] = cor(n.cor); vars[`--gn-${k}-tracking`] = TRACKING[n.espacoEntreLetras]; vars[`--gn-${k}-entrelinha`] = LEADING[n.entrelinha];
   }
-  const { titulo: T, abertura: A, secao: S, introDaSecao: I, termo: Te, subtermo: St, texto: Tx, espacos: E } = v;
+  const { titulo: T, abertura: A, secao: S, introDaSecao: I, termo: Te, texto: Tx, espacos: E } = v;
   Object.assign(vars, {
     "--gn-titulo-depois": px(T.espacoEmbaixo),
     "--gn-abertura-largura": `${A.larguraCh}ch`, "--gn-abertura-entre": px(A.entreParagrafos), "--gn-abertura-depois": px(A.espacoEmbaixo),
     "--gn-entre-secoes": px(E.entreSecoes), "--gn-secao-depois": px(S.espacoEmbaixo),
     "--gn-intro-largura": `${I.larguraCh}ch`, "--gn-intro-entre": px(I.entreParagrafos), "--gn-intro-depois": px(I.espacoEmbaixo),
-    "--gn-termo-depois": px(Te.espacoAteOTexto), "--gn-subtermo-depois": px(St.espacoAteOTexto), "--gn-texto-entre": px(Tx.entreParagrafos),
-    "--gn-entre-termos": px(E.entreTermos), "--gn-ate-subtermos": px(E.ateOsSubtermos), "--gn-entre-subtermos": px(E.entreSubtermos),
-    "--gn-subtermo-recuo": px(E.recuoDoSubtermo), "--gn-subtermo-linha": cor(E.linhaDoSubtermo), "--gn-subtermo-linha-espessura": `${E.espessuraDaLinha}px`
+    "--gn-termo-depois": px(Te.espacoAteOTexto), "--gn-texto-entre": px(Tx.entreParagrafos),
+    "--gn-entre-termos": px(E.entreTermos)
   });
   for (const [k, val] of Object.entries(vars)) g.style.setProperty(k, val);
 }
