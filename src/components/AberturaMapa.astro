@@ -138,8 +138,13 @@
   /* Largura do palco: a da altura (--palco-altura) e, no máximo, a que deixa a composição inteira dentro da tela (03/12/2026).
      O que está no palco passa dele para os lados: a busca até 168 unidades (de 1080) à esquerda, a frase final até 296 à
      direita. Com o palco centrado, a ponta direita é a que sai primeiro: metade do palco + 296/1080 dele tem que caber
-     em metade da tela menos 24 px de margem, ou seja, palco ≤ (100vw − 48px) × 1080 / 1672. */
-  .abertura-mapa .palco { width: min(100%, calc(var(--palco-altura) * 1080 / 600), calc((100vw - 48px) * 1080 / 1672)); justify-self: center; }
+     direita. Para a composição ficar equilibrada (margens iguais dos dois lados), o palco anda 64 unidades para a esquerda
+     (o meio de −168…1376 é 604, e não 540) e tem no máximo a largura que deixa 48 px de cada lado:
+     1544 unidades ≤ 100vw − 96px, ou seja, palco ≤ (100vw − 96px) × 1080 / 1544.
+     O quadro do mapa (o final) volta as 64 unidades, para continuar centrado na página. */
+  .abertura-mapa .palco { width: min(100%, calc(var(--palco-altura) * 1080 / 600), calc((100vw - 96px) * 1080 / 1544)); justify-self: center;
+    translate: calc(-64 / 1080 * 100%) 0; }
+  .abertura-mapa .palco-quadro { translate: calc(64 / 1080 * 100cqw) 0; }
   /* o texto não depende da animação: fica à vista o tempo todo (a abertura antiga o escondia enquanto tocava) */
   .abertura-mapa[data-estado="tocando"] .hero { opacity: 1; visibility: visible; }
   /* quadro do mapa (o quadro final da abertura). Centrado no palco, pode passar dele para os lados (até a largura da

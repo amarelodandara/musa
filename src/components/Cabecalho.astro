@@ -5,7 +5,7 @@
 // (public/scripts/navegacao.js). A camada invertida fica fora do teclado e do leitor de tela.
 // variante: "lockup" (nome sempre à vista, a escolhida) ou "olho" (ícone que vira olho e só então mostra o nome). Ver /dev/barra.
 // Tamanhos ajustados em /dev/cabecalho (22/11/2026): barra h-18 (72 px), ícone size-7, nome h-5, botões com gap-3.
-// Links de página (guia, glossário, sobre) antes dos botões, em minúsculas como o nome musá, em DM Sans 14 px com tracking-wide, peso normal
+// Links de página (glossário, sobre) antes dos botões, em minúsculas como o nome musá, em DM Sans 14 px com tracking-wide, peso normal
 // e texto-600 (23/11/2026; antes Inter 13 px, que ficava fina demais); a página atual fica em carmim e semibold.
 // No celular os links somem e ficam só os botões.
 import MarcaNav from "./MarcaNav.astro";
@@ -14,7 +14,7 @@ const { variante = "lockup", fixa = true } = Astro.props;
 const atual = Astro.url.pathname.replace(/\.html$/, "").replace(/\/$/, "") || "/";
 // o Glossário fica dentro do Guia, mas tem link próprio: em /guia/glossario só ele fica marcado
 const PAGINAS = [
-  { chave: "guia", rotulo: "guia", href: "/guia", atual: atual === "/guia" || (atual.startsWith("/guia/") && atual !== "/guia/glossario") },
+  // 03/12/2026: o guia sai da barra no lançamento (fica só o glossário); a página /guia segue no ar
   { chave: "glossario", rotulo: "glossário", href: "/guia/glossario", atual: atual === "/guia/glossario" },
   { chave: "sobre", rotulo: "sobre", href: "/sobre", atual: atual === "/sobre" }
 ];
