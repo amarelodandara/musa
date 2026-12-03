@@ -97,8 +97,8 @@ const grupos = FASES.map((f) => ({ ...f, n: etapas.filter((e) => e.fase === f.no
                 (25/11/2026; antes o número ia em cima, com os controles). Tudo encostado embaixo: os nomes ficam em sequência. */}
             <header class="etapa-topo">
               <div class="etapa-controles">
-                  {/* Etapas fechadas: "Veja mais" aparece ao passar o mouse na coluna (ou com o foco nela) e abre a Etapa (25/11/2026) */}
-                  <button type="button" class="etapa-acao etapa-ver" data-ir={i} aria-label={`Abrir ${e.nome}`}>Veja mais</button>
+                  {/* Etapas fechadas: "Ver mais" aparece ao passar o mouse na coluna (ou com o foco nela) e abre a Etapa (25/11/2026) */}
+                  <button type="button" class="etapa-acao etapa-ver" data-ir={i} aria-label={`Ver mais: ${e.nome}`}>Ver mais</button>
                   {/* Etapa aberta: setas para a anterior e a próxima (ícones Iconoir nav-arrow) e × para fechar (xmark), que deixa
                       todas lado a lado */}
                   <div class="etapa-setas">
@@ -334,7 +334,7 @@ const grupos = FASES.map((f) => ({ ...f, n: etapas.filter((e) => e.fase === f.no
   .etapa-topo, .rotulos .rotulo-etapas { border-bottom: var(--linha); }
   .mapa[data-modo="etapa"] .etapa[data-aberta] .etapa-topo { border-bottom-color: var(--coral-200); }
   .etapa-controles { display: flex; align-items: center; gap: 8px; margin: 0 0 auto auto; }
-  /* "Veja mais" das fechadas: escondido até o mouse (ou o foco) entrar na coluna; some na aberta */
+  /* "Ver mais" das fechadas: escondido até o mouse (ou o foco) entrar na coluna; some na aberta */
   .etapa-ver { padding: 0 8px; visibility: hidden; opacity: 0; transition: opacity 150ms ease, visibility 0s 150ms, background-color 150ms ease, transform 150ms cubic-bezier(0.23, 1, 0.32, 1); }
   .etapa:not([data-aberta]):is(:hover, :focus-within) .etapa-ver { visibility: visible; opacity: 1; transition-delay: 0s; }
   .etapa[data-aberta] .etapa-ver { display: none; }

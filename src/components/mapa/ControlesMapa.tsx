@@ -184,19 +184,15 @@ export default function ControlesMapa({ funcoes, etapas, totalEtapas, filtroInic
         </Drawer.Root>
 
         <div className="ml-auto flex items-center gap-2">
-          {/* atalho para o glossário (03/12/2026): só texto; no celular, só o ícone (livro), como os outros botões da barra */}
-          <a className={`${botao} px-3 no-underline max-[640px]:w-9 max-[640px]:px-0`} href="/guia/glossario" aria-label="Glossário">
-            <span className="max-[640px]:hidden">Glossário</span><Book {...ic} className="hidden max-[640px]:block" />
-          </a>
           {/* filtros: um menu com duas seções, Etapas e Funções, cada uma com "todas" e a lista */}
           {/* na bancada (menuFiltroAberto) o menu fica sempre aberto e não modal: a lista de estados e o painel de ajuste ao lado recebem clique */}
           <Menu.Root open={menuFiltroAberto ? true : undefined} modal={!menuFiltroAberto}>
             {/* com filtro ligado o botão fica colorido (coral, a cor principal), no lugar de um ponto */}
-            <Menu.Trigger aria-label={semFiltro ? "Filtre o mapa" : "Filtre o mapa (há filtros ligados)"}
+            <Menu.Trigger aria-label={semFiltro ? "Filtrar mapa" : "Filtrar mapa (há filtros ligados)"}
               className={semFiltro ? `${botaoQueAbre} touch-manipulation data-popup-open:bg-neutro-200` : `${filtroLigado(botaoQueAbre)} touch-manipulation`}>
               <Filter {...ic} />
               {/* rótulo sempre à vista (03/12/2026): o ícone sozinho não dizia o que o botão faz */}
-              <Rotulo sempre texto="Filtre o mapa" />
+              <Rotulo sempre texto="Filtrar mapa" />
             </Menu.Trigger>
             <Menu.Portal>
               <Menu.Positioner sideOffset={14} align="end" className="z-30 outline-none">
@@ -243,6 +239,10 @@ export default function ControlesMapa({ funcoes, etapas, totalEtapas, filtroInic
               </Menu.Positioner>
             </Menu.Portal>
           </Menu.Root>
+          {/* atalho para o glossário (03/12/2026): à direita do filtro, "Ver glossário"; no celular, só o ícone (livro), como os outros botões da barra */}
+          <a className={`${botao} px-3 no-underline max-[640px]:w-9 max-[640px]:px-0`} href="/guia/glossario" aria-label="Ver glossário">
+            <span className="max-[640px]:hidden">Ver glossário</span><Book {...ic} className="hidden max-[640px]:block" />
+          </a>
 
 
         </div>
