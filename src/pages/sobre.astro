@@ -180,12 +180,17 @@ const PESSOAS = [
   .secao-abertura { margin: 0; max-width: 36ch; font-size: var(--tamanho-lg); line-height: 1.45; color: var(--texto-700); text-wrap: pretty;
     -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
   /* tópicos: grade 2×2, sem bordas, título carmim (xl) e texto em cada célula */
-  .topicos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 72px 128px; padding: var(--secao-espaco) 0 0; }
-  /* título de cada tópico como o de uma Etapa do mapa (03/12/2026): rótulo pequeno e claro em cima (eram números; viraram frases, 03/12/2026), nome em Inter 500, sem carmim */
-  .topico-n { display: block; margin-bottom: 6px; color: var(--texto-400); font-family: var(--fonte-inter); font-size: var(--tamanho-xs); font-weight: 300; line-height: 1; }
-  .topico h2 { margin: 0 0 12px; font-family: var(--fonte-inter); font-size: var(--tamanho-md); font-weight: 500; line-height: 1.2; color: var(--texto-950); text-wrap: balance; }
-  .topico p { margin: 0; max-width: 44ch; font-size: var(--tamanho-md); line-height: 1.6; color: var(--texto-900); text-wrap: pretty; }
-  .topico p + p { margin-top: 16px; }
+  .topicos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--tp-entre-linhas, 72px) var(--tp-entre-colunas, 128px); padding: var(--secao-espaco) 0 0; }
+  /* cada tópico: rótulo pequeno em cima, título, texto. Os valores ficam em variáveis --tp-* (com a partida como reserva):
+     o playground /dev/sobre-topicos muda tudo ao vivo. */
+  .topico-n { display: block; margin-bottom: var(--tp-n-depois, 6px); font-family: var(--tp-n-fonte, var(--fonte-inter)); font-size: var(--tp-n-tamanho, var(--tamanho-xs));
+    font-weight: var(--tp-n-peso, 300); color: var(--tp-n-cor, var(--texto-400)); letter-spacing: var(--tp-n-tracking, normal); line-height: var(--tp-n-entrelinha, 1);
+    text-transform: var(--tp-n-caixa, none); }
+  .topico h2 { margin: 0 0 var(--tp-h-depois, 12px); font-family: var(--tp-h-fonte, var(--fonte-inter)); font-size: var(--tp-h-tamanho, var(--tamanho-md));
+    font-weight: var(--tp-h-peso, 500); color: var(--tp-h-cor, var(--texto-950)); letter-spacing: var(--tp-h-tracking, normal); line-height: var(--tp-h-entrelinha, 1.2); text-wrap: balance; }
+  .topico p { margin: 0; max-width: var(--tp-p-largura, 44ch); font-family: var(--tp-p-fonte, var(--fonte-inter)); font-size: var(--tp-p-tamanho, var(--tamanho-md));
+    font-weight: var(--tp-p-peso, 400); color: var(--tp-p-cor, var(--texto-900)); letter-spacing: var(--tp-p-tracking, normal); line-height: var(--tp-p-entrelinha, 1.6); text-wrap: pretty; }
+  .topico p + p { margin-top: var(--tp-p-entre, 16px); }
   .secao-texto { max-width: 56ch; font-size: var(--tamanho-md); line-height: 1.6; color: var(--texto-900); }
   .secao-texto p { margin: 0; text-wrap: pretty; }
   .secao-texto p + p { margin-top: 16px; }
@@ -218,7 +223,7 @@ const PESSOAS = [
     .sobre { --secao-espaco: 56px; --respiro: 20px; }
     .sobre-topo h1 { font-size: var(--tamanho-3xl); }
     .secao { grid-template-columns: 1fr; gap: 20px; }
-    .topicos { grid-template-columns: 1fr; gap: 48px; }
+    .topicos { grid-template-columns: 1fr; gap: var(--tp-entre-linhas-celular, 48px); }
     .pessoas { gap: 16px; }
     .pessoa-nome { font-size: var(--tamanho-md); }
     .pessoa-papel { font-size: var(--tamanho-xs); }
