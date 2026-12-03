@@ -19,6 +19,17 @@ else if (vitrine) {
   document.documentElement.dataset.vitrine = "";
   document.querySelectorAll<HTMLAnchorElement>("a[href]").forEach((a) => { a.target = "_top"; });
 }
+// Esqueleto (?esqueleto, junto com ?vitrine): o mapa da abertura da página inicial em baixa fidelidade (03/12/2026).
+// Quem chega tentava ler o mapa; o ponto ali é a forma dele. Todo texto da grade vira uma barra na cor do próprio texto
+// (CSS em mapa.astro, .esq); a barra do topo, com "Mapa da Visita", continua legível. Ícones, marcadores e avatares ficam.
+if (new URLSearchParams(location.search).has("esqueleto")) {
+  document.documentElement.dataset.esqueleto = "";
+  const grade = raiz.querySelector(".mapa-grade")!;
+  const andar = document.createTreeWalker(grade, NodeFilter.SHOW_TEXT, { acceptNode: (n) => n.nodeValue!.trim() ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT });
+  const textos: Text[] = [];
+  while (andar.nextNode()) textos.push(andar.currentNode as Text);
+  for (const t of textos) { const s = document.createElement("span"); s.className = "esq"; t.replaceWith(s); s.append(t); }
+}
 
 let atual = 0;
 // há uma Etapa aberta? (atual guarda a última, para as setas e para reabrir)

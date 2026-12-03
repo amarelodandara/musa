@@ -227,6 +227,14 @@ const grupos = FASES.map((f) => ({ ...f, n: etapas.filter((e) => e.fase === f.no
   .mapa-rolagem { flex: 1; min-width: 0; overflow-x: auto; padding: 0; }
   :root[data-vitrine], :root[data-vitrine] body { overflow: hidden; }
   :root[data-vitrine] .mapa-rolagem { overflow-x: hidden; }
+  /* esqueleto (?esqueleto, mapa da abertura): cada linha de texto vira uma barra arredondada na cor do texto, mais clara.
+     A letra some (text-fill transparente) mas a cor continua valendo para a barra; box-decoration-break dá uma barra por linha. */
+  :root[data-esqueleto] .esq { -webkit-text-fill-color: transparent; border-radius: 999px;
+    --esq-forca: 45%;
+    background: linear-gradient(color-mix(in oklab, currentColor var(--esq-forca), transparent), color-mix(in oklab, currentColor var(--esq-forca), transparent)) 0 55% / 100% 0.5em no-repeat;
+    -webkit-box-decoration-break: clone; box-decoration-break: clone; user-select: none; }
+  /* os nomes das Etapas ficam quase na tinta toda, como títulos */
+  :root[data-esqueleto] .etapa-nome .esq { --esq-forca: 85%; }
   .mapa-grade { position: relative; display: grid; column-gap: 0;
     grid-template-columns: var(--rotulos) var(--colunas, repeat(var(--n), var(--col-compacta)));
     grid-template-rows: auto auto auto auto auto auto auto; } /* Fases, Etapas, Ações do professor, Nível de desafio, Pontos de contato, Práticas, Anotações (só na impressão) */
