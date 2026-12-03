@@ -108,7 +108,7 @@ const pensamentos = etapas.flatMap(frasesDe); // uma frase por cartão, como no 
         <h3>Entenda o que é um mapa de serviço</h3>
         <p>Aproveite o glossário e os pontos de partida do <span translate="no">musà</span> para elevar o serviço oferecido pelo educativo do seu museu.</p>
         {/* o bloco inteiro já é o link: o botão é só desenho (span), com o hover do bloco */}
-        <span class="botao secundario botao-pequeno b-botao">Abrir glossário</span>
+        <span class="botao secundario botao-pequeno b-botao">Abrir glossário<span class="b-brilho" aria-hidden="true"></span></span>
       </div>
       {modoGlossario === "celula" ? (
       /* a célula de Práticas do mapa como na visão geral (03/12/2026; antes a Etapa fechada, que tinha ficado para trás do mapa),
@@ -845,14 +845,16 @@ const pensamentos = etapas.flatMap(frasesDe); // uma frase por cartão, como no 
   /* apertar em qualquer parte do bloco aperta o botão (o bloco é o link) */
   .b-glossario:active .b-botao, .b-imprimir:active .b-botao { scale: 0.97; }
   @media (min-width: 641px) { .b-glossario[data-glossario="celula"] .b-botao { position: absolute; left: 28px; bottom: 28px; margin: 0; } }
-  /* brilho (03/12/2026): enquanto o bloco está ativo, uma faixa de luz passa de um lado ao outro, de tempos em tempos,
-     para dizer que o bloco inteiro é clicável. Só no ativo (os inativos ficam parados); some com o estado. */
-  .b-glossario::before { content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none; opacity: 0;
-    background: linear-gradient(105deg, transparent 40%, color-mix(in oklab, white 38%, transparent) 50%, transparent 60%) no-repeat;
-    background-size: 250% 100%; background-position: 150% 0; transition: opacity var(--estado-ms, 500ms) ease; }
-  .bento[data-regendo]:not([data-unico]) > .b-glossario[data-ativo]::before { opacity: 1; animation: brilho 3.2s var(--ease-in-out) 0.6s infinite; }
-  @keyframes brilho { 0% { background-position: 150% 0; } 40%, 100% { background-position: -50% 0; } }
-  @media (prefers-reduced-motion: reduce) { .b-glossario::before { display: none; } }
+  /* brilho (03/12/2026): enquanto o bloco está ativo, uma faixa de luz atravessa devagar o botão "Abrir glossário", de tempos
+     em tempos, para dizer que dá para clicar. Num span próprio (o ::before e o ::after do botão já são o anel e o hover).
+     Só no bloco ativo (os inativos ficam parados); some com o estado. */
+  /* atrás do texto (z-index -1, dentro do isolation do botão): brilha a superfície, não as letras */
+  .b-brilho { position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none; opacity: 0;
+    background: linear-gradient(105deg, transparent 30%, white 50%, transparent 70%) no-repeat;
+    background-size: 300% 100%; background-position: 100% 0; transition: opacity var(--estado-ms, 500ms) ease; }
+  .bento[data-regendo]:not([data-unico]) > .b-glossario[data-ativo] .b-brilho { opacity: 1; animation: brilho 4s var(--ease-in-out) 0.8s infinite; }
+  @keyframes brilho { 0% { background-position: 100% 0; } 55%, 100% { background-position: 0% 0; } }
+  @media (prefers-reduced-motion: reduce) { .b-brilho { display: none; } }
   /* a célula vem de src/styles/mapa-celula.css (a mesma do mapa); aqui só o recorte (largura da coluna em repouso,
      fundo e linhas da Etapa fechada, degradê embaixo), o borrado e os termos que acendem */
   .celula-g { --celula-desfoque: 0px; --celula-altura: 264px; --celula-fade: 90%;
