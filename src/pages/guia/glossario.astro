@@ -59,41 +59,64 @@ const soGlossario = [{ slug: GLOSSARIO.slug, titulo: GLOSSARIO.titulo, icone: GL
     --glo-texto-tamanho: var(--tamanho-md); --glo-texto-cor: var(--texto-700); --glo-entre-paragrafos: 8px;
     --glo-destaque: var(--coral-100); }
   .glossario { max-width: var(--glo-largura); }
-  /* o mesmo título dos guias (src/styles/guia-texto.css) */
-  .glossario h1 { margin: 0 0 16px; font-size: var(--glo-titulo-tamanho); font-weight: 600; letter-spacing: -0.025em; line-height: 1; }
-  .glossario[data-sem-indice] .glossario-indice { display: none; }
-  .glossario-abertura { margin: 0 0 16px; max-width: 60ch; font-size: var(--tamanho-lg); line-height: 1.5; color: var(--texto-700); text-wrap: pretty; }
-  .glossario-abertura:last-of-type { margin-bottom: 40px; }
-  .glossario-indice ul { display: flex; flex-wrap: wrap; gap: 8px; margin: 24px 0 8px; padding: 0; list-style: none; }
-  .glossario-indice li { margin: 0; }
-  .glossario-indice a { display: inline-block; padding: 6px 12px; border-radius: var(--glo-indice-raio); border: 1px solid var(--glo-indice-borda); background: var(--glo-indice-fundo);
-    font-size: var(--glo-indice-tamanho); color: var(--glo-indice-cor); text-decoration: none; transition: border-color 150ms ease, color 150ms ease; }
-  .glossario-indice a:hover, .glossario-indice a[data-forcar-hover] { border-color: var(--glo-indice-hover-borda); color: var(--glo-indice-hover-cor); }
-  .glossario section { margin-top: var(--glo-secao-espaco); }
-  .glossario h2 { font-size: var(--glo-secao-tamanho); color: var(--glo-secao-cor); scroll-margin-top: 96px; }
-  /* abertura da seção (03/12/2026): por que as funções são assim, embaixo do título */
-  .secao-intro { margin: 8px 0 0; max-width: 60ch; font-size: var(--tamanho-md); line-height: 1.55; color: var(--texto-700); text-wrap: pretty; }
-  .secao-intro + .termos { margin-top: 24px; }
-  .glossario :global(.fm) + .termos { margin-top: 32px; }
+  /* Níveis de conteúdo (03/12/2026): cada nível em variáveis --gn-<nível>-* (fonte, tamanho, peso, cor, espaço entre
+     letras, entrelinha) e os espaços em --gn-*; ajuste em /dev/glossario-niveis. Sem divisores entre os termos:
+     a separação é só espaço. Valores de partida = os de antes. */
+  .glossario {
+    --gn-titulo-fonte: var(--fonte-dm-sans); --gn-titulo-tamanho: var(--tamanho-2xl); --gn-titulo-peso: 600; --gn-titulo-cor: var(--texto-950); --gn-titulo-tracking: -0.025em; --gn-titulo-entrelinha: 1; --gn-titulo-depois: 16px;
+    --gn-abertura-fonte: var(--fonte-inter); --gn-abertura-tamanho: var(--tamanho-lg); --gn-abertura-peso: 400; --gn-abertura-cor: var(--texto-700); --gn-abertura-tracking: 0em; --gn-abertura-entrelinha: 1.5; --gn-abertura-entre: 16px; --gn-abertura-depois: 40px; --gn-abertura-largura: 60ch;
+    --gn-secao-fonte: var(--fonte-dm-sans); --gn-secao-tamanho: var(--tamanho-xl); --gn-secao-peso: 700; --gn-secao-cor: var(--texto-950); --gn-secao-tracking: 0em; --gn-secao-entrelinha: 1.15; --gn-secao-antes: 0px; --gn-secao-depois: 12px;
+    --gn-intro-fonte: var(--fonte-inter); --gn-intro-tamanho: var(--tamanho-md); --gn-intro-peso: 400; --gn-intro-cor: var(--texto-700); --gn-intro-tracking: 0em; --gn-intro-entrelinha: 1.55; --gn-intro-entre: 8px; --gn-intro-depois: 24px; --gn-intro-largura: 60ch;
+    --gn-legenda-fonte: var(--fonte-inter); --gn-legenda-tamanho: var(--tamanho-sm); --gn-legenda-peso: 400; --gn-legenda-cor: var(--texto-600); --gn-legenda-tracking: 0em; --gn-legenda-entrelinha: 1.4;
+    --gn-termo-fonte: var(--fonte-dm-sans); --gn-termo-tamanho: var(--tamanho-md); --gn-termo-peso: 600; --gn-termo-cor: var(--carmim-800); --gn-termo-tracking: 0em; --gn-termo-entrelinha: 1.3; --gn-termo-depois: 6px;
+    --gn-texto-fonte: var(--fonte-inter); --gn-texto-tamanho: var(--tamanho-md); --gn-texto-peso: 400; --gn-texto-cor: var(--texto-700); --gn-texto-tracking: 0em; --gn-texto-entrelinha: 1.5; --gn-texto-entre: 8px;
+    --gn-subtermo-fonte: var(--fonte-dm-sans); --gn-subtermo-tamanho: var(--tamanho-sm); --gn-subtermo-peso: 600; --gn-subtermo-cor: var(--carmim-800); --gn-subtermo-tracking: 0em; --gn-subtermo-entrelinha: 1.3; --gn-subtermo-depois: 6px;
+    --gn-subtexto-fonte: var(--fonte-inter); --gn-subtexto-tamanho: var(--tamanho-md); --gn-subtexto-peso: 400; --gn-subtexto-cor: var(--texto-700); --gn-subtexto-tracking: 0em; --gn-subtexto-entrelinha: 1.5;
+    --gn-entre-termos: 32px; --gn-ate-subtermos: 12px; --gn-entre-subtermos: 16px; --gn-subtermo-recuo: 16px; --gn-subtermo-linha: var(--neutro-200); --gn-subtermo-linha-espessura: 1px;
+  }
+  .glossario h1 { margin: 0 0 var(--gn-titulo-depois); font-family: var(--gn-titulo-fonte); font-size: var(--gn-titulo-tamanho); font-weight: var(--gn-titulo-peso); color: var(--gn-titulo-cor);
+    letter-spacing: var(--gn-titulo-tracking); line-height: var(--gn-titulo-entrelinha); }
+  .glossario-abertura { margin: 0 0 var(--gn-abertura-entre); max-width: var(--gn-abertura-largura); font-family: var(--gn-abertura-fonte); font-size: var(--gn-abertura-tamanho); font-weight: var(--gn-abertura-peso);
+    color: var(--gn-abertura-cor); letter-spacing: var(--gn-abertura-tracking); line-height: var(--gn-abertura-entrelinha); text-wrap: pretty; }
+  .glossario-abertura:last-of-type { margin-bottom: var(--gn-abertura-depois); }
+  .glossario section { margin-top: var(--gn-secao-antes); }
+  .glossario section:first-of-type { margin-top: 0; }
+  .glossario h2 { margin: 0 0 var(--gn-secao-depois); font-family: var(--gn-secao-fonte); font-size: var(--gn-secao-tamanho); font-weight: var(--gn-secao-peso); color: var(--gn-secao-cor);
+    letter-spacing: var(--gn-secao-tracking); line-height: var(--gn-secao-entrelinha); scroll-margin-top: 96px; }
+  /* abertura da seção: por que as funções são assim, embaixo do título */
+  .secao-intro { margin: 0; max-width: var(--gn-intro-largura); font-family: var(--gn-intro-fonte); font-size: var(--gn-intro-tamanho); font-weight: var(--gn-intro-peso);
+    color: var(--gn-intro-cor); letter-spacing: var(--gn-intro-tracking); line-height: var(--gn-intro-entrelinha); text-wrap: pretty; }
+  .secao-intro + .secao-intro { margin-top: var(--gn-intro-entre); }
+  .secao-intro + .termos, .secao-intro + :global(.fm) { margin-top: var(--gn-intro-depois); }
+  .glossario :global(.fm) + .termos { margin-top: var(--gn-entre-termos); }
+  /* legendas das figuras (FuncoesNoMapa) */
+  .glossario :global(.fm-figura figcaption) { font-family: var(--gn-legenda-fonte); font-size: var(--gn-legenda-tamanho); font-weight: var(--gn-legenda-peso); color: var(--gn-legenda-cor);
+    letter-spacing: var(--gn-legenda-tracking); line-height: var(--gn-legenda-entrelinha); }
   /* as figuras das funções (FuncoesNoMapa) medem a coluna inteira do conteúdo, não os 40rem do texto */
   :global(.guia-conteudo:has(.fm)) { container-type: inline-size; }
-  .termos { margin: var(--glo-secao-ate-termos) 0 0; }
-  .termo { padding: var(--glo-termo-py) 0; border-top: var(--glo-divisor-espessura) solid var(--glo-divisor); scroll-margin-top: 96px; }
-  .termo dt { margin: 0 0 var(--glo-termo-ate-texto); font: var(--glo-termo-peso) var(--glo-termo-tamanho)/1.3 var(--fonte-dm-sans); }
-  .termo dt a { color: var(--glo-termo-cor); text-decoration: none; }
+  .termos { margin: 0; display: grid; gap: var(--gn-entre-termos); }
+  .termo { scroll-margin-top: 96px; }
+  .termo dt { margin: 0 0 var(--gn-termo-depois); font-family: var(--gn-termo-fonte); font-size: var(--gn-termo-tamanho); font-weight: var(--gn-termo-peso);
+    letter-spacing: var(--gn-termo-tracking); line-height: var(--gn-termo-entrelinha); }
+  .termo dt a { color: var(--gn-termo-cor); text-decoration: none; }
   .termo dt a:hover, .termo dt a[data-forcar-hover] { text-decoration: underline; text-underline-offset: 3px; }
-  .termo dd { margin: 0; font-size: var(--glo-texto-tamanho); color: var(--glo-texto-cor); text-wrap: pretty; }
-  .termo dd + dd { margin-top: var(--glo-entre-paragrafos); }
+  .termo dd { margin: 0; font-family: var(--gn-texto-fonte); font-size: var(--gn-texto-tamanho); font-weight: var(--gn-texto-peso); color: var(--gn-texto-cor);
+    letter-spacing: var(--gn-texto-tracking); line-height: var(--gn-texto-entrelinha); text-wrap: pretty; }
+  .termo dd + dd { margin-top: var(--gn-texto-entre); }
   /* lado a lado: o termo numa coluna à esquerda, a explicação à direita (no celular, volta a empilhar) */
   .glossario[data-lado-a-lado] .termo { display: grid; grid-template-columns: var(--glo-coluna-termo) minmax(0, 1fr); column-gap: var(--glo-colunas-gap); }
   .glossario[data-lado-a-lado] .termo dt { grid-row: 1 / span 20; margin: 0; }
   .glossario[data-lado-a-lado] .termo dd { grid-column: 2; }
-  @media (max-width: 640px) { .glossario[data-lado-a-lado] .termo { display: block; } .glossario[data-lado-a-lado] .termo dt { margin: 0 0 var(--glo-termo-ate-texto); } }
-  /* subtermos: recuados, com uma linha à esquerda no lugar do divisor, e o nome um passo menor */
-  .termo dd.subtermos { margin-top: 12px; }
-  .subtermos dl { margin: 0; }
-  .termo.subtermo { padding: 8px 0 8px 16px; border-top: 0; border-left: var(--glo-divisor-espessura) solid var(--glo-divisor); }
-  .termo.subtermo dt { font-size: var(--tamanho-sm); }
+  @media (max-width: 640px) { .glossario[data-lado-a-lado] .termo { display: block; } .glossario[data-lado-a-lado] .termo dt { margin: 0 0 var(--gn-termo-depois); } }
+  /* subtermos: recuados, com uma linha fina à esquerda (marca o nível, não separa), e o nome um passo menor */
+  .termo dd.subtermos { margin-top: var(--gn-ate-subtermos); }
+  .subtermos dl { margin: 0; display: grid; gap: var(--gn-entre-subtermos); }
+  .termo.subtermo { padding: 0 0 0 var(--gn-subtermo-recuo); border-left: var(--gn-subtermo-linha-espessura) solid var(--gn-subtermo-linha); }
+  .termo.subtermo dt { margin-bottom: var(--gn-subtermo-depois); font-family: var(--gn-subtermo-fonte); font-size: var(--gn-subtermo-tamanho); font-weight: var(--gn-subtermo-peso);
+    letter-spacing: var(--gn-subtermo-tracking); line-height: var(--gn-subtermo-entrelinha); }
+  .termo.subtermo dt a { color: var(--gn-subtermo-cor); }
+  .termo.subtermo dd { font-family: var(--gn-subtexto-fonte); font-size: var(--gn-subtexto-tamanho); font-weight: var(--gn-subtexto-peso); color: var(--gn-subtexto-cor);
+    letter-spacing: var(--gn-subtexto-tracking); line-height: var(--gn-subtexto-entrelinha); }
   /* o termo aberto por link (/glossario#etapa) ganha um fundo para achar no meio da lista */
   .termo:target, .termo[data-forcar-destaque] { background: var(--glo-destaque); box-shadow: -12px 0 0 var(--glo-destaque), 12px 0 0 var(--glo-destaque); }
 </style>

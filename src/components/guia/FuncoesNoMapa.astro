@@ -102,10 +102,10 @@ const LACO = ["Mediação", "Comunicação"];
 <style>
   /* mais largo que o texto do glossário (40rem): duas figuras quadradas lado a lado */
   /* largura: a da coluna de conteúdo do guia (container, em glossario.astro), até 56rem; sai do limite de 40rem do texto */
-  .fm { width: min(56rem, 100cqw); margin: 24px 0 8px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .fm { width: min(56rem, 100cqw); margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
   @media (max-width: 760px) { .fm { grid-template-columns: 1fr; } }
   .fm-figura { margin: 0; display: grid; gap: 10px; }
-  .fm-figura figcaption { font-size: var(--tamanho-sm); line-height: 1.4; color: var(--texto-600); }
+  .fm-figura figcaption { font-size: var(--tamanho-sm); line-height: 1.4; color: var(--texto-600); } /* no glossário: --gn-legenda-* */
   /* estado inativo dos blocos do bento, quadrado */
   .fm-cartao { position: relative; aspect-ratio: 1; display: grid; overflow: hidden; border: 1px solid transparent; border-radius: 0.375rem;
     background: linear-gradient(var(--neutro-50), var(--neutro-50)) padding-box, linear-gradient(to bottom, var(--neutro-200), var(--neutro-50)) border-box; }
