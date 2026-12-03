@@ -1,7 +1,7 @@
 <!--
 Glossário público do musá, publicado em /guia/glossario. Rascunho a partir do GLOSSARY.md (o glossário interno do projeto),
 reescrito para quem trabalha em museus: sem as listas de "Evitar" e sem notas internas.
-Formato: "## Seção", depois cada termo como "### Termo" seguido de um ou mais parágrafos. *itálico* funciona.
+Formato: "## Seção", parágrafos opcionais de abertura da seção, depois cada termo como "### Termo" seguido de um ou mais parágrafos. *itálico* funciona.
 "### Nome {#ancora}" fixa a âncora do termo (para os links antigos continuarem valendo quando o nome muda).
 Os termos "### " aparecem nos cartões da entrada do Guia, que são quadrados: até quatro por seção. O resto entra como
 subtermo ("#### Subtermo" e parágrafos) embaixo do termo a que pertence, e só aparece na página do glossário.
@@ -54,14 +54,10 @@ A terceira fase: o que fica quando a turma volta para a escola. Tem uma etapa, *
 
 ## As funções
 
-### Função
-Um papel que alguém cumpre na visita. Toda prática do mapa tem uma função, e você pode filtrar o mapa por ela para ver só o que cabe a você. Uma função não é um cargo: em museus pequenos, a mesma pessoa costuma cumprir várias.
+Uma função é um papel na visita, não um cargo. Em museus pequenos, a mesma pessoa costuma cumprir várias funções; em museus grandes, uma função pode ser um setor inteiro. Por isso os nomes são genéricos: encontre a sua pelo que ela faz, e não pelo nome do cargo.
 
-### A escola
-Quem vem ao museu. Não são funções do museu, mas estão no mapa porque a visita é vista do lado da escola.
+A escola e o visitante espontâneo também estão na lista. Eles não trabalham no museu, mas o mapa mostra a visita do lado de quem visita, e cada um tem um papel nela.
 
-#### Professor(a)
-Quem traz a turma e organiza a visita do lado da escola. As linhas *Ações do professor*, *Nível de desafio* e *Pensamento do professor* mostram a visita do ponto de vista dessa pessoa.
+Cada prática do mapa pertence a uma função. Filtre o mapa pela sua para ver só o que cabe a você.
 
-#### Estudantes
-A turma que visita o museu. O que os estudantes fazem e sentem em cada etapa aparece junto das ações do professor.
+<!-- os termos desta seção vêm da aba Funções da planilha (src/data/conteudo.json, funcoes), não deste arquivo -->
