@@ -15,6 +15,10 @@
 }
 * { box-sizing: border-box; }
 html, body { margin: 0; }
+/* nada passa da largura da tela (03/12/2026): a abertura deixa a frase final, a agenda e o caminho saírem do palco de
+   propósito, e em telas até ~1100px isso abria uma rolagem para o lado. clip (não hidden) não cria área de rolagem,
+   então o cabeçalho sticky continua funcionando. As rolagens de dentro (a grade do mapa) não mudam. */
+html, body { overflow-x: clip; } /* no html também: senão o do body passa para a janela (vira hidden) e o body não corta nada */
 body {
   font-family: var(--fonte-inter); /* páginas de apresentação: Inter; a ferramenta (mapa) usa Inter Tight */
   font-size: var(--tamanho-md);
