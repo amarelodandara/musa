@@ -6,7 +6,7 @@
 // 03/12/2026: as três razões numeradas saíram (pedido da usuária); fica só a ideia, com o "Ler mais" embaixo do texto.
 // A versão com as razões está no git. O playground /dev/inicio-ferramenta ainda tem os controles delas, sem efeito.
 // 03/12/2026: a coluna da direita recebe o "o que o mapa é, e o que não é" (vindo da Sobre), sem a lista em caixas:
-// o que ele é em destaque e, embaixo, o que ele não é, com o nome riscado em giz.
+// o que ele é em destaque e, embaixo, o que ele não é, com o nome riscado em giz (traço desenhado ao entrar na tela).
 const NAO_E = [
   { nome: "Uma nota ou ranking de museus", texto: "O mapa não vai dar uma nota de 0 a 10 para o seu museu ou compará-los com outras instituições." },
   { nome: "Uma lista de regras", texto: "Cada museu é especial e sabe o melhor jeito de expor seu conteúdo ao público. Adapte todas as práticas oferecidas ao seu público e ao seu acervo." }
@@ -31,7 +31,43 @@ const NAO_E = [
       </ul>
     </div>
   </div>
+  {/* giz do risco (o mesmo filtro do TracoGiz e dos grifos da Sobre): região larga em userSpaceOnUse, para não cortar o traço */}
+  <svg width="0" height="0" class="fe-defs" aria-hidden="true">
+    <filter id="fe-giz" filterUnits="userSpaceOnUse" x="-40" y="-40" width="1000" height="140" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.3" numOctaves="2" seed="3" result="ondula" />
+      <feDisplacementMap in="SourceGraphic" in2="ondula" scale="2.5" xChannelSelector="R" yChannelSelector="G" result="borda" />
+      <feTurbulence type="fractalNoise" baseFrequency="1.35" numOctaves="2" seed="11" result="grao" />
+      <feColorMatrix in="grao" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 3.2 -0.82" result="mascara" />
+      <feComposite in="borda" in2="mascara" operator="in" />
+    </filter>
+  </svg>
 </section>
+
+<script>
+  // Riscos em giz nos "não é" (03/12/2026): um traço à mão por cima de cada nome, desenhado quando ele entra na tela
+  // (um depois do outro), como os grifos da Sobre e o "setor educativo" da abertura. Com movimento reduzido, já riscado.
+  const NS = "http://www.w3.org/2000/svg";
+  const nomes = [...document.querySelectorAll<HTMLElement>(".fe-nao-nome")];
+  const riscar = (el: HTMLElement) => {
+    el.querySelector("svg")?.remove();
+    const W = el.offsetWidth, H = el.offsetHeight, y = H * 0.56;
+    const svg = document.createElementNS(NS, "svg"); svg.setAttribute("width", String(W)); svg.setAttribute("height", String(H)); svg.setAttribute("aria-hidden", "true");
+    const p = document.createElementNS(NS, "path"); p.setAttribute("pathLength", "1");
+    p.setAttribute("d", `M-3 ${(y + 1.5).toFixed(1)} Q${(W * 0.45).toFixed(1)} ${(y - 2).toFixed(1)} ${W + 3} ${(y - 0.5).toFixed(1)}`);
+    svg.append(p); el.append(svg);
+  };
+  nomes.forEach(riscar);
+  let largura = innerWidth;
+  addEventListener("resize", () => { if (innerWidth !== largura) { largura = innerWidth; nomes.forEach(riscar); } });
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    nomes.forEach((n, i) => { n.dataset.riscar = ""; n.style.setProperty("--atraso", `${i * 250}ms`); });
+    const io = new IntersectionObserver((es) => es.forEach((e) => {
+      if (!e.isIntersecting) return;
+      io.unobserve(e.target); requestAnimationFrame(() => { (e.target as HTMLElement).dataset.riscado = ""; });
+    }), { threshold: 1, rootMargin: "0px 0px -15% 0px" });
+    nomes.forEach((n) => io.observe(n));
+  }
+</script>
 
 <style>
   .ferramenta {
@@ -59,13 +95,18 @@ const NAO_E = [
   .ferramenta-abertura { margin: 0; max-width: var(--fe-abertura-largura); font-size: var(--fe-abertura-tamanho); font-weight: var(--fe-abertura-peso); -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; color: var(--fe-abertura-cor); text-wrap: pretty; }
   .ferramenta-link { margin-top: 24px; }
   /* o que é e o que não é: rótulo pequeno, o "é" grande, os "não é" menores com o nome riscado (giz carmim-300) */
-  .ferramenta-e-nao { display: grid; gap: 40px; max-width: 26rem; } /* 26rem (03/12/2026): linhas de ~60 caracteres, não mais */
+  .ferramenta-e-nao { display: grid; gap: 40px; max-width: 26rem; justify-self: end; } /* encostada à direita: mais espaço entre as colunas, as duas margens iguais */ /* 26rem (03/12/2026): linhas de ~60 caracteres, não mais */
   .fe-e-nome { margin: 0 0 8px; font-family: var(--fonte-dm-sans); font-size: var(--tamanho-lg); font-weight: 600; line-height: 1.2; color: var(--texto-950); }
   .fe-e-texto { margin: 0; font-size: var(--tamanho-md); line-height: 1.55; color: var(--texto-900); text-wrap: pretty; }
   .fe-nao-lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
   .fe-nao-lista li { display: grid; gap: 2px; }
-  .fe-nao-nome { justify-self: start; font-family: var(--fonte-dm-sans); font-size: var(--tamanho-md); font-weight: 500; color: var(--neutro-700);
-    text-decoration: line-through; text-decoration-color: var(--carmim-300); text-decoration-thickness: 2px; }
+  .fe-nao-nome { position: relative; justify-self: start; font-family: var(--fonte-dm-sans); font-size: var(--tamanho-md); font-weight: 500; color: var(--neutro-700); }
+  /* o risco em giz (svg montado pelo script): carmim, desenhado da esquerda para a direita ao entrar na tela */
+  .fe-defs { position: absolute; }
+  .fe-nao-nome :global(svg) { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; }
+  .fe-nao-nome :global(path) { fill: none; stroke: var(--carmim-600); stroke-width: 3; stroke-linecap: round; filter: url(#fe-giz); stroke-dasharray: 1 2; stroke-dashoffset: 0; }
+  .fe-nao-nome[data-riscar] :global(path) { stroke-dashoffset: 1.05; }
+  .fe-nao-nome[data-riscar][data-riscado] :global(path) { stroke-dashoffset: 0; transition: stroke-dashoffset 600ms cubic-bezier(0.65, 0, 0.35, 1) var(--atraso, 0ms); }
   .fe-nao-texto { font-size: var(--tamanho-sm); line-height: 1.5; color: var(--texto-700); text-wrap: pretty; }
   @media (max-width: 720px) {
     .ferramenta { grid-template-columns: 1fr; }
