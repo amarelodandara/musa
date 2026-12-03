@@ -61,7 +61,7 @@ Um papel que alguém cumpre na visita. Toda prática do mapa tem uma função, e
 Quem vem ao museu. Não são funções do museu, mas estão no mapa porque a visita é vista do lado da escola.
 
 #### Professor(a)
-Quem traz a turma e organiza a visita do lado da escola. As camadas *Ações do professor*, *Nível de desafio* e *Pensamento do professor* mostram a visita do ponto de vista dessa pessoa.
+Quem traz a turma e organiza a visita do lado da escola. As linhas *Ações do professor*, *Nível de desafio* e *Pensamento do professor* mostram a visita do ponto de vista dessa pessoa.
 
 #### Estudantes
 A turma que visita o museu. O que os estudantes fazem e sentem em cada etapa aparece junto das ações do professor.
