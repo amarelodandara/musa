@@ -8,7 +8,7 @@ import { GRUPOS, etapas, funcoes } from "./_estados";
 if (!import.meta.env.DEV) return Astro.redirect("/");
 ---
 <Base titulo="Estados · menu de filtro" cabecalho={false} rodape={false}>
-<script is:inline>try { localStorage.setItem("musa:guia-visto", "sim"); } catch (e) {}</script>
+<script is:inline>try { localStorage.setItem("musa:guia-entendido", "sim"); } catch (e) {}</script>
 <Bancada client:only="react" grupos={GRUPOS} etapas={etapas} funcoes={funcoes} />
 <script>import "./_dials.ts";</script>
 </Base>

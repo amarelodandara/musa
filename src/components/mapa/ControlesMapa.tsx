@@ -4,11 +4,12 @@
 // Quem desenha a grade é src/scripts/mapa.ts. A conversa é por eventos e pela API window.musaMapa:
 //   mapa.ts → "musa-mapa:estado" { modo, aberta, atual, total, celular }
 //   aqui    → window.musaMapa.modo(m) / .passo(±1) / .filtrar(funções) / .mostrarEtapas(etapas)
-// A introdução (o guia) abre sozinha só na primeira visita (localStorage "musa:guia-visto"); depois, só pelo botão.
+// A introdução (o guia) abre sempre que a pessoa chega ao mapa (03/12/2026), até ela apertar "Entendi" no fim da janela:
+// só aí fica guardado no navegador (localStorage "musa:guia-entendido") e ela passa a abrir só pelo botão. Fechar pelo × não guarda.
 import { useEffect, useState } from "react";
 import { Drawer } from "@base-ui/react/drawer";
 import { Menu } from "@base-ui/react/menu";
-import { Check, Filter, SidebarCollapse, SidebarExpand, Xmark } from "iconoir-react";
+import { Book, Check, Filter, SidebarCollapse, SidebarExpand, Xmark } from "iconoir-react";
 
 interface Funcao { id: string; nome: string }
 interface EtapaInfo { id: string; nome: string; fase: string }
@@ -32,7 +33,7 @@ const slug = (t: string) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").t
 // na vitrine da página inicial (?vitrine) nada é guardado e a introdução não abre sozinha
 const naVitrine = () => typeof location !== "undefined" && ["vitrine", "impressao"].some((k) => new URLSearchParams(location.search).has(k));
 const guardar = (k: string, v: string) => { if (naVitrine()) return; try { localStorage.setItem("musa:" + k, v); } catch {} };
-const ler = (k: string) => { if (naVitrine()) return k === "guia-visto" ? "sim" : null; try { return localStorage.getItem("musa:" + k); } catch { return null; } };
+const ler = (k: string) => { if (naVitrine()) return k === "guia-entendido" ? "sim" : null; try { return localStorage.getItem("musa:" + k); } catch { return null; } };
 
 // classes comuns: controles de 36px, texto de 14px e ícone de 18px (24/11/2026; antes 28px, 13px e 16px), cinza (é uma ferramenta de uso longo)
 const foco = "focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-texto-950";
@@ -64,7 +65,8 @@ const filtroLigado = (classes: string) => classes
 // do ícone (no lugar de uma dica flutuante). A largura cresce pela coluna do grid (0fr → 1fr), rápido e sem quicar.
 // sempre: o rótulo fica à vista o tempo todo (botão da introdução, que sozinho não diz o que é)
 function Rotulo({ texto, sempre = false }: { texto: string; sempre?: boolean }) {
-  if (sempre) return <span className="block pl-2 pr-1.5 whitespace-nowrap">{texto}</span>;
+  // no celular (até 640px) os rótulos somem e fica só o ícone (o nome segue no aria-label): os três botões não cabiam na barra
+  if (sempre) return <span className="block pl-2 pr-1.5 whitespace-nowrap max-[640px]:hidden">{texto}</span>;
   return (
     <span aria-hidden="true" className="grid grid-cols-[0fr] transition-[grid-template-columns] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover/abre:grid-cols-[1fr] group-focus-visible/abre:grid-cols-[1fr] group-data-popup-open/abre:grid-cols-[1fr] motion-reduce:transition-none">
       <span className="overflow-hidden whitespace-nowrap"><span className="block pl-2 pr-1">{texto}</span></span>
@@ -90,8 +92,8 @@ export default function ControlesMapa({ funcoes, etapas, totalEtapas, filtroInic
     const aoMudar = (ev: Event) => setEstado((ev as CustomEvent<Estado>).detail);
     document.addEventListener("musa-mapa:estado", aoMudar);
     if (window.musaMapa) setEstado(window.musaMapa.estado());
-    // primeira visita: o guia abre sozinho uma vez
-    if (ler("guia-visto") !== "sim") { setGuia(true); guardar("guia-visto", "sim"); }
+    // o guia abre ao chegar, até a pessoa apertar "Entendi"
+    if (ler("guia-entendido") !== "sim") setGuia(true);
     return () => {
       document.removeEventListener("musa-mapa:estado", aoMudar);
     };
@@ -151,10 +153,11 @@ export default function ControlesMapa({ funcoes, etapas, totalEtapas, filtroInic
       <div className="controles-mapa flex items-center gap-2 min-w-0 flex-1">
         {/* barra lateral da introdução (o guia) */}
         <Drawer.Root open={guia} onOpenChange={setGuia} modal={false} disablePointerDismissal swipeDirection="left">
-          <Drawer.Trigger className={`${botaoQueAbre} data-popup-open:bg-neutro-200`} aria-label={guia ? "Fechar a introdução" : "Introdução"}
+          <Drawer.Trigger className={`${botaoQueAbre} data-popup-open:bg-neutro-200`} aria-label="Introdução"
             onClick={(ev) => { if (guia) { ev.preventDefault(); setGuia(false); } }}>
             {guia ? <SidebarCollapse {...ic} /> : <SidebarExpand {...ic} />}
-            <Rotulo sempre texto={guia ? "Fechar a introdução" : "Introdução"} />
+            {/* o rótulo não muda com a janela aberta ou fechada (03/12/2026); o ícone, sim */}
+            <Rotulo sempre texto="Introdução" />
           </Drawer.Trigger>
           <Drawer.Portal>
             <Drawer.Viewport className="fixed inset-x-0 bottom-0 top-(--altura-topo) z-20 flex pointer-events-none">
@@ -171,6 +174,9 @@ export default function ControlesMapa({ funcoes, etapas, totalEtapas, filtroInic
                     A visita escolar do ponto de vista da escola, do primeiro contato até depois da volta para a sala de aula.
                   </Drawer.Description>
                   <Guia totalEtapas={totalEtapas} />
+                  {/* "Entendi": fecha e guarda no navegador; daí em diante a introdução não abre mais sozinha */}
+                  <button type="button" className="botao mt-8 w-full" /* o botão principal do site (coral) */
+                    onClick={() => { guardar("guia-entendido", "sim"); setGuia(false); }}>Entendi</button>
                 </Drawer.Content>
               </Drawer.Popup>
             </Drawer.Viewport>
@@ -178,14 +184,19 @@ export default function ControlesMapa({ funcoes, etapas, totalEtapas, filtroInic
         </Drawer.Root>
 
         <div className="ml-auto flex items-center gap-2">
+          {/* atalho para o glossário (03/12/2026): só texto; no celular, só o ícone (livro), como os outros botões da barra */}
+          <a className={`${botao} px-3 no-underline max-[640px]:w-9 max-[640px]:px-0`} href="/guia/glossario" aria-label="Glossário">
+            <span className="max-[640px]:hidden">Glossário</span><Book {...ic} className="hidden max-[640px]:block" />
+          </a>
           {/* filtros: um menu com duas seções, Etapas e Funções, cada uma com "todas" e a lista */}
           {/* na bancada (menuFiltroAberto) o menu fica sempre aberto e não modal: a lista de estados e o painel de ajuste ao lado recebem clique */}
           <Menu.Root open={menuFiltroAberto ? true : undefined} modal={!menuFiltroAberto}>
             {/* com filtro ligado o botão fica colorido (coral, a cor principal), no lugar de um ponto */}
-            <Menu.Trigger aria-label={semFiltro ? "Filtrar visualização" : "Filtrar visualização (há filtros ligados)"}
+            <Menu.Trigger aria-label={semFiltro ? "Filtre o mapa" : "Filtre o mapa (há filtros ligados)"}
               className={semFiltro ? `${botaoQueAbre} touch-manipulation data-popup-open:bg-neutro-200` : `${filtroLigado(botaoQueAbre)} touch-manipulation`}>
               <Filter {...ic} />
-              <Rotulo texto="Filtrar visualização" />
+              {/* rótulo sempre à vista (03/12/2026): o ícone sozinho não dizia o que o botão faz */}
+              <Rotulo sempre texto="Filtre o mapa" />
             </Menu.Trigger>
             <Menu.Portal>
               <Menu.Positioner sideOffset={14} align="end" className="z-30 outline-none">

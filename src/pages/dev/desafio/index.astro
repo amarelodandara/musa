@@ -98,7 +98,7 @@ const GRUPOS = [
     lista.querySelector("[aria-pressed='true']")?.scrollIntoView({ block: "nearest" });
     select.value = e.id;
     // memória do navegador que o mapa lê: primeira visita abre a introdução
-    try { e.primeiraVisita ? localStorage.removeItem("musa:guia-visto") : localStorage.setItem("musa:guia-visto", "sim"); } catch {}
+    try { e.primeiraVisita ? localStorage.removeItem("musa:guia-entendido") : localStorage.setItem("musa:guia-entendido", "sim"); } catch {}
     quadro.style.width = (e.largura || 1200) + "px";
     quadro.style.height = (e.altura || 820) + "px";
     quadro.onload = () => {
