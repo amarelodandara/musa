@@ -874,10 +874,15 @@ const pensamentos = etapas.flatMap(frasesDe); // uma frase por cartão, como no 
   /* Folhas: paradas, quase uma em cima da outra (a A4 na frente, um pouco menor); com o bloco ativo (a vez dele na
      sequência, ou o mouse/foco nele), abrem em leque e os rótulos em giz aparecem: primeiro a seta, depois o nome,
      escrito da esquerda para a direita. Sem sequência (movimento reduzido), ficam abertas, paradas. 23/11/2026. */
-  /* texto à esquerda, folhas à direita, inteiras (sem corte na borda do bloco), centradas na altura (23/11/2026) */
-  .b-imprimir { flex-direction: row; align-items: center; gap: 28px; }
-  .b-imprimir .b-texto { flex: 0 0 min(34%, 22rem); align-self: flex-start; }
-  .folhas { --folha-l: min(470px, 50cqw); --abre-ms: 700ms; --fecha-ms: 450ms; container-type: inline-size; position: relative; flex: 1; align-self: stretch; min-height: 480px; margin: -28px -28px -28px 0; }
+  /* uma coluna só (03/12/2026; antes texto à esquerda e folhas à direita): o texto e o botão centrados em cima, o título
+     um passo maior (xl), e as folhas embaixo, maiores, ocupando a largura do bloco */
+  .b-imprimir { flex-direction: column; align-items: stretch; gap: 8px; }
+  .b-imprimir .b-texto { flex: none; display: flex; flex-direction: column; align-items: center; text-align: center; }
+  .b-imprimir .b-texto h3 { font-size: var(--tamanho-xl); }
+  .b-imprimir .b-texto p { max-width: 28rem; }
+  .b-imprimir .b-botao { align-self: center; }
+  .folhas { --folha-l: min(640px, 50cqw); --abre-ms: 700ms; --fecha-ms: 450ms; container-type: inline-size; position: relative; flex: none;
+    min-height: calc(var(--folha-l) * 0.98 + 40px); margin: 0 -28px -28px; }
   .folha { --x: 0px; --r: 0deg; --tam: 1; --y: 0px;
     position: absolute; left: 50%; top: 56%; width: calc(var(--folha-l) * var(--tam)); aspect-ratio: 297 / 210;
     translate: calc(-50% + var(--x)) calc(-50% + var(--y)); rotate: var(--r); transform-origin: 50% 160%;
@@ -915,12 +920,7 @@ const pensamentos = etapas.flatMap(frasesDe); // uma frase por cartão, como no 
   :is(.b-imprimir[data-ativo], .bento:not([data-regendo]) .b-imprimir, .bento[data-unico] .b-imprimir) .folha-giz[data-formato="a2"] .ponta { transition-delay: 1020ms; }
   :is(.b-imprimir[data-ativo], .bento:not([data-regendo]) .b-imprimir, .bento[data-unico] .b-imprimir) .folha-giz[data-formato="a2"] text { transition-delay: 1120ms; }
   @media (prefers-reduced-motion: reduce) { .folha, .folha-giz text, .folha-giz path { transition: none !important; } }
-  /* estreito: texto em cima, folhas embaixo, ocupando a largura */
-  @media (max-width: 900px) {
-    .b-imprimir { flex-direction: column; align-items: stretch; }
-    .b-imprimir .b-texto { flex: none; }
-    .folhas { margin: 0 -28px -28px; min-height: 380px; --folha-l: min(440px, 52cqw); }
-  }
+  @media (max-width: 900px) { .folhas { --folha-l: 52cqw; } }
   @media (max-width: 640px) { .folhas { min-height: 240px; margin-inline: -24px; --folha-l: 60cqw; } .folha-giz { display: none; } }
 
   @media (max-width: 1080px) {
