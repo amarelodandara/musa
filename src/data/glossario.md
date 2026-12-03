@@ -54,10 +54,8 @@ A terceira fase: o que fica quando a turma volta para a escola. Tem uma etapa, *
 
 ## As funções
 
-Uma função é um papel na visita, não um cargo. Em museus pequenos, a mesma pessoa costuma cumprir várias funções; em museus grandes, uma função pode ser um setor inteiro. Por isso os nomes são genéricos: encontre a sua pelo que ela faz, e não pelo nome do cargo.
+No mapa você encontrará o nome de funções responsáveis por cada prática que levantamos.
 
-A escola e o visitante espontâneo também estão na lista. Eles não trabalham no museu, mas o mapa mostra a visita do lado de quem visita, e cada um tem um papel nela.
-
-Cada prática do mapa pertence a uma função. Filtre o mapa pela sua para ver só o que cabe a você.
+Nós entendemos que museus são organizados de diversas maneiras e em alguns uma pessoa exercerá várias funções e em outros uma função será um departamento inteiro. Pensando nisso, as funções aqui indicam o papel da pessoa na visita e não um cargo.
 
 <!-- os termos desta seção vêm da aba Funções da planilha (src/data/conteudo.json, funcoes), não deste arquivo -->
