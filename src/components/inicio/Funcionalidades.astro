@@ -102,6 +102,93 @@ const pensamentos = etapas.flatMap(frasesDe); // uma frase por cartão, como no 
 ---
 <section class="func" aria-label="Funcionalidades" data-so-primeiro={soOPrimeiro ? "" : undefined}>
   <div class="bento" data-tempo="4000" data-progresso="nao">
+    <!-- Ordem (03/12/2026): a fila do Glossário e dos Pontos de contato subiu para cima do mapa, com o Glossário primeiro.
+         O regente segue a ordem do HTML, então os blocos acendem nessa mesma ordem. -->
+    <!-- 5b. Glossário -->
+    <a class="bloco-b b-glossario" href="/guia/glossario" data-revelar data-glossario={modoGlossario}>
+      <div class="b-texto">
+        <h3>Entenda como pensar visitas</h3>
+        <p>Aproveite o glossário e uma lista como pontos de partida para o seu aprendizado de serviço.</p>
+        {/* o bloco inteiro já é o link: o botão é só desenho (span), com o hover do bloco */}
+        <span class="botao secundario botao-pequeno b-botao">Abrir glossário</span>
+      </div>
+      {modoGlossario === "celula" ? (
+      /* a célula de Práticas do mapa em repouso (Etapa fechada no modo etapa), com as mesmas classes e o mesmo CSS do mapa
+         (src/styles/mapa-celula.css): o que mudar lá muda aqui. Decorativa (o link já diz para onde vai) */
+      <div class="celula-g mapa" data-modo="etapa" aria-hidden="true" data-tracado="700" data-entre="450" data-pausa="2600" data-giz="sim" data-volta="28">
+        {/* giz: o mesmo filtro do caminho do Nível de desafio no mapa */}
+        <svg class="circulo-defs" width="0" height="0"><filter id="circulo-giz" color-interpolation-filters="sRGB">
+          <feTurbulence type="fractalNoise" baseFrequency="0.3" numOctaves="2" seed="3" result="ondula" />
+          <feDisplacementMap in="SourceGraphic" in2="ondula" scale="2" xChannelSelector="R" yChannelSelector="G" result="borda" />
+          <feTurbulence type="fractalNoise" baseFrequency="1.35" numOctaves="2" seed="11" result="grao" />
+          <feColorMatrix in="grao" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 3.2 -0.82" result="mascara" />
+          <feComposite in="borda" in2="mascara" operator="in" />
+        </filter></svg>
+        <div class="etapa">
+          <div class={`camada camada-${celula.tipo === "boa" ? "boas" : "evitar"}`}>
+            <ul class="praticas">
+              {celula.praticas.map((p) => (
+                <li class="pratica" data-tipo={celula.tipo}>
+                  <span class="marcador" aria-hidden="true"></span>
+                  <span class="pratica-titulo">{p.titulo.map((t) => t.termo ? <mark data-termo={t.termo}>{t.texto}<svg class="circulo"><path pathLength="1" /></svg></mark> : <span>{t.texto}</span>)}</span>
+                  <span class="pratica-funcao"><span>{p.funcao}</span></span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </div>
+      ) : (
+      <dl class="verbetes">
+        {termos.map((t, i) => (
+          <div class="verbete" data-aberto={i === 0 ? "" : undefined}>
+            <dt>{t.nome}</dt>
+            <dd>{t.def}</dd>
+          </div>
+        ))}
+      </dl>
+      )}
+    </a>
+
+    <!-- 5. Pontos de contato -->
+    <article class="bloco-b b-contato" data-revelar data-contato={modoContato}>
+      {modoContato === "marquee" && (
+        <div class="marquee">
+          {filasMarquee.map((fila, f) => (
+            <div class="marquee-fila" data-fila={f}>
+              <div class="marquee-trilho">
+                {/* duas cópias da fila: o trilho anda uma cópia e volta ao começo sem emenda */}
+                {[0, 1].map((copia) => (
+                  <ul class="marquee-grupo" aria-hidden={copia ? "true" : undefined}>
+                    {fila.map((p, i) => { const Icone = icone(p.icone); return (
+                      <li class="contato-chip" style={`--i:${i}`}><Icone width="1.15em" height="1.15em" strokeWidth={1.6} aria-hidden="true" />{p.rotulo}</li>
+                    ); })}
+                  </ul>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
+      <div class="b-texto">
+        <h3>Todos os encontros da escola com seu museu</h3>
+      </div>
+      {modoContato === "marquee" ? null : modoContato === "etapas" ? (
+        <ol class="contato-etapas">
+          {contatoPorEtapa.map(({ e, canais: cs }, i) => (
+            <li class="contato-passo" style={`--i:${i}`}>
+              <ul>{cs.map((k) => <li class="contato-chip">{k}</li>)}</ul>
+              <span class="contato-etapa-nome">{e.nome}</span>
+            </li>
+          ))}
+        </ol>
+      ) : (
+        <ul class="canais">
+          {canais.map((k, i) => <li class="contato-chip" style={`--i:${i}`}>{k}</li>)}
+        </ul>
+      )}
+    </article>
+
     <!-- 1. O próprio mapa -->
     <article class="bloco-b b-visoes" data-revelar data-disposicao="lado" data-tempo="8000">
       <div class="b-texto">
@@ -165,91 +252,6 @@ const pensamentos = etapas.flatMap(frasesDe); // uma frase por cartão, como no 
       </div>
       )}
     </article>
-
-    <!-- 5. Pontos de contato -->
-    <article class="bloco-b b-contato" data-revelar data-contato={modoContato}>
-      {modoContato === "marquee" && (
-        <div class="marquee">
-          {filasMarquee.map((fila, f) => (
-            <div class="marquee-fila" data-fila={f}>
-              <div class="marquee-trilho">
-                {/* duas cópias da fila: o trilho anda uma cópia e volta ao começo sem emenda */}
-                {[0, 1].map((copia) => (
-                  <ul class="marquee-grupo" aria-hidden={copia ? "true" : undefined}>
-                    {fila.map((p, i) => { const Icone = icone(p.icone); return (
-                      <li class="contato-chip" style={`--i:${i}`}><Icone width="1.15em" height="1.15em" strokeWidth={1.6} aria-hidden="true" />{p.rotulo}</li>
-                    ); })}
-                  </ul>
-                ))}
-              </div>
-            </div>
-          ))}
-        </div>
-      )}
-      <div class="b-texto">
-        <h3>Todos os encontros da escola com seu museu</h3>
-      </div>
-      {modoContato === "marquee" ? null : modoContato === "etapas" ? (
-        <ol class="contato-etapas">
-          {contatoPorEtapa.map(({ e, canais: cs }, i) => (
-            <li class="contato-passo" style={`--i:${i}`}>
-              <ul>{cs.map((k) => <li class="contato-chip">{k}</li>)}</ul>
-              <span class="contato-etapa-nome">{e.nome}</span>
-            </li>
-          ))}
-        </ol>
-      ) : (
-        <ul class="canais">
-          {canais.map((k, i) => <li class="contato-chip" style={`--i:${i}`}>{k}</li>)}
-        </ul>
-      )}
-    </article>
-
-    <!-- 5b. Glossário -->
-    <a class="bloco-b b-glossario" href="/guia/glossario" data-revelar data-glossario={modoGlossario}>
-      <div class="b-texto">
-        <h3>Entenda como pensar visitas</h3>
-        <p>Aproveite o glossário e uma lista como pontos de partida para o seu aprendizado de serviço.</p>
-        {/* o bloco inteiro já é o link: o botão é só desenho (span), com o hover do bloco */}
-        <span class="botao secundario botao-pequeno b-botao">Abrir glossário</span>
-      </div>
-      {modoGlossario === "celula" ? (
-      /* a célula de Práticas do mapa em repouso (Etapa fechada no modo etapa), com as mesmas classes e o mesmo CSS do mapa
-         (src/styles/mapa-celula.css): o que mudar lá muda aqui. Decorativa (o link já diz para onde vai) */
-      <div class="celula-g mapa" data-modo="etapa" aria-hidden="true" data-tracado="700" data-entre="450" data-pausa="2600" data-giz="sim" data-volta="28">
-        {/* giz: o mesmo filtro do caminho do Nível de desafio no mapa */}
-        <svg class="circulo-defs" width="0" height="0"><filter id="circulo-giz" color-interpolation-filters="sRGB">
-          <feTurbulence type="fractalNoise" baseFrequency="0.3" numOctaves="2" seed="3" result="ondula" />
-          <feDisplacementMap in="SourceGraphic" in2="ondula" scale="2" xChannelSelector="R" yChannelSelector="G" result="borda" />
-          <feTurbulence type="fractalNoise" baseFrequency="1.35" numOctaves="2" seed="11" result="grao" />
-          <feColorMatrix in="grao" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 3.2 -0.82" result="mascara" />
-          <feComposite in="borda" in2="mascara" operator="in" />
-        </filter></svg>
-        <div class="etapa">
-          <div class={`camada camada-${celula.tipo === "boa" ? "boas" : "evitar"}`}>
-            <ul class="praticas">
-              {celula.praticas.map((p) => (
-                <li class="pratica" data-tipo={celula.tipo}>
-                  <span class="marcador" aria-hidden="true"></span>
-                  <span class="pratica-titulo">{p.titulo.map((t) => t.termo ? <mark data-termo={t.termo}>{t.texto}<svg class="circulo"><path pathLength="1" /></svg></mark> : <span>{t.texto}</span>)}</span>
-                  <span class="pratica-funcao"><span>{p.funcao}</span></span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </div>
-      ) : (
-      <dl class="verbetes">
-        {termos.map((t, i) => (
-          <div class="verbete" data-aberto={i === 0 ? "" : undefined}>
-            <dt>{t.nome}</dt>
-            <dd>{t.def}</dd>
-          </div>
-        ))}
-      </dl>
-      )}
-    </a>
 
     <!-- 6. Imprimir -->
     <a class="bloco-b b-imprimir" href="/baixar" data-revelar>
