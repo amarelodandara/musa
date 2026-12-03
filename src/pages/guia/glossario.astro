@@ -72,7 +72,7 @@ const soGlossario = [{ slug: GLOSSARIO.slug, titulo: GLOSSARIO.titulo, icone: GL
     --gn-texto-fonte: var(--fonte-inter-tight); --gn-texto-tamanho: var(--tamanho-lg); --gn-texto-peso: 400; --gn-texto-cor: var(--texto-700); --gn-texto-tracking: 0em; --gn-texto-entrelinha: 1.625; --gn-texto-entre: 8px;
     --gn-subtermo-fonte: var(--fonte-dm-sans); --gn-subtermo-tamanho: var(--tamanho-md); --gn-subtermo-peso: 600; --gn-subtermo-cor: var(--carmim-800); --gn-subtermo-tracking: 0em; --gn-subtermo-entrelinha: 1.3; --gn-subtermo-depois: 6px;
     --gn-subtexto-fonte: var(--fonte-inter); --gn-subtexto-tamanho: var(--tamanho-md); --gn-subtexto-peso: 400; --gn-subtexto-cor: var(--texto-700); --gn-subtexto-tracking: 0em; --gn-subtexto-entrelinha: 1.5;
-    --gn-entre-secoes: 48px; --gn-entre-termos: 32px; --gn-ate-subtermos: 12px; --gn-entre-subtermos: 16px; --gn-subtermo-recuo: 16px; --gn-subtermo-linha: var(--neutro-200); --gn-subtermo-linha-espessura: 1px;
+    --gn-entre-secoes: 48px; --gn-figuras-respiro: 64px; --gn-entre-termos: 32px; --gn-ate-subtermos: 12px; --gn-entre-subtermos: 16px; --gn-subtermo-recuo: 16px; --gn-subtermo-linha: var(--neutro-200); --gn-subtermo-linha-espessura: 1px;
   }
   .glossario h1 { margin: 0 0 var(--gn-titulo-depois); font-family: var(--gn-titulo-fonte); font-size: var(--gn-titulo-tamanho); font-weight: var(--gn-titulo-peso); color: var(--gn-titulo-cor);
     letter-spacing: var(--gn-titulo-tracking); line-height: var(--gn-titulo-entrelinha); }
@@ -88,8 +88,10 @@ const soGlossario = [{ slug: GLOSSARIO.slug, titulo: GLOSSARIO.titulo, icone: GL
   .secao-intro { margin: 0; max-width: var(--gn-intro-largura); font-family: var(--gn-intro-fonte); font-size: var(--gn-intro-tamanho); font-weight: var(--gn-intro-peso);
     color: var(--gn-intro-cor); letter-spacing: var(--gn-intro-tracking); line-height: var(--gn-intro-entrelinha); text-wrap: pretty; }
   .secao-intro + .secao-intro { margin-top: var(--gn-intro-entre); }
-  .secao-intro + .termos, .secao-intro + :global(.fm) { margin-top: var(--gn-intro-depois); }
-  .glossario :global(.fm) + .termos { margin-top: var(--gn-entre-termos); }
+  .secao-intro + .termos { margin-top: var(--gn-intro-depois); }
+  /* figuras das funções: respiro igual antes e depois (~ e não +: o script do componente fica entre as figuras e os termos) */
+  .secao-intro + :global(.fm) { margin-top: var(--gn-figuras-respiro); }
+  .glossario :global(.fm) ~ .termos { margin-top: var(--gn-figuras-respiro); }
   /* legendas das figuras (FuncoesNoMapa) */
   .glossario :global(.fm-figura figcaption) { font-family: var(--gn-legenda-fonte); font-size: var(--gn-legenda-tamanho); font-weight: var(--gn-legenda-peso); color: var(--gn-legenda-cor);
     letter-spacing: var(--gn-legenda-tracking); line-height: var(--gn-legenda-entrelinha); }
