@@ -1,5 +1,6 @@
 // Página inicial: um traço de giz que acompanha a rolagem, do fim da abertura até a chamada final.
-// Sai do ícone da agenda (a ponta direita da linha em que a abertura termina), passa por cima da seção da ferramenta,
+// Sai do ícone da agenda (a ponta direita da linha em que a abertura termina), passa por cima da seção da ferramenta
+// (por cima da coluna da direita, .ferramenta-e-nao),
 // desce pelo vão entre as duas colunas, faz um laço no espaço vazio embaixo do texto da esquerda, desce pela margem
 // esquerda ao lado do bento (entrando por trás dos blocos de vez em quando) e chega pela esquerda na chamada final,
 // terminando encostado no grifo de "o serviço", que continua o traço.
@@ -42,7 +43,7 @@
   }
 
   function rota() {
-    const fer = $(".ferramenta"), ideia = $(".ferramenta-ideia"), razoes = $(".razoes"), bento = $(".bento"), cf = $("[data-chamada-final]"), trecho = $("[data-chamada-final] .grifo");
+    const fer = $(".ferramenta"), ideia = $(".ferramenta-ideia"), razoes = $(".ferramenta-e-nao") /* a coluna da direita (03/12/2026: as razões saíram; sem ela o traço sumia) */, bento = $(".bento"), cf = $("[data-chamada-final]"), trecho = $("[data-chamada-final] .grifo");
     if (!fer || !ideia || !razoes || !bento || !cf || !trecho) return null;
     const F = caixa(fer), I = caixa(ideia), Z = caixa(razoes), B = caixa(bento), C = caixa(cf);
     const g = trecho.getClientRects()[0], m = main.getBoundingClientRect();
