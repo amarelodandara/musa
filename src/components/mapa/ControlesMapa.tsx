@@ -172,7 +172,7 @@ export default function ControlesMapa({ funcoes, etapas, totalEtapas, filtroInic
                   <Drawer.Description className="m-0 pr-12 text-sm leading-normal text-texto-700 text-pretty">
                     A visita escolar do ponto de vista da escola, do primeiro contato até depois da volta para a sala de aula.
                   </Drawer.Description>
-                  <Drawer.Title className="m-0 mt-4 font-dm-sans text-lg font-semibold leading-tight tracking-[-0.01em] text-texto-900 text-balance">Como ler o mapa</Drawer.Title>
+                  <Drawer.Title className="m-0 mt-3 font-dm-sans text-lg font-semibold leading-tight tracking-[-0.01em] text-texto-900 text-balance">Como ler o mapa</Drawer.Title>
                   <Guia totalEtapas={totalEtapas} />
                   {/* "Entendi": fecha e guarda no navegador; daí em diante a introdução não abre mais sozinha */}
                   <button type="button" className="botao mt-3 w-full" /* o botão principal do site (coral) */
@@ -255,46 +255,46 @@ export default function ControlesMapa({ funcoes, etapas, totalEtapas, filtroInic
 }
 
 // Como ler o mapa (03/12/2026): só a estrutura, em quatro cartões (colunas, as duas linhas do professor, pontos de contato,
-// práticas), com a borda em degradê e o fundo do bloco ativo do bento (Funcionalidades.astro), sem estados nem animação.
-// À esquerda um recorte ampliado da parte do mapa de que o cartão fala (as mesmas peças, cortadas na borda); à direita a
-// explicação. Depois, o bloco para imprimir. Tudo numa tela, sem rolar.
+// práticas), com a borda em degradê e o fundo do bloco inativo do bento (Funcionalidades.astro), sem estados nem animação.
+// À esquerda um desenho da parte do mapa de que o cartão fala, solto no cartão (sem moldura), que esmaece para o fundo nas
+// bordas; à direita a explicação. Depois, o bloco para imprimir.
 const cartaoBento = {
   border: "1px solid transparent", borderRadius: "0.375rem",
-  background: "linear-gradient(var(--coral-50), var(--coral-50)) padding-box, linear-gradient(to bottom, var(--coral-200), var(--neutro-50)) border-box"
+  background: "linear-gradient(var(--neutro-50), var(--neutro-50)) padding-box, linear-gradient(to bottom, var(--neutro-200), var(--neutro-50)) border-box"
 } as const;
+// esmaece para o fundo: nas bordas indicadas, o desenho some num degradê
+const esmaece = (lados: string) => ({ maskImage: lados, WebkitMaskImage: lados });
+const SOME_DIREITA = "linear-gradient(to right, black 62%, transparent)";
+const SOME_EMBAIXO = "linear-gradient(to bottom, black 45%, transparent)";
+const SOME_LADOS = "linear-gradient(to right, transparent, black 22%, black 78%, transparent)";
 
-// recortes: 120 × 64, fundo da página, cortados na borda (overflow hidden)
 function DesenhoColunas() {
-  // o topo do mapa ampliado: a faixa da fase e três etapas, a primeira aberta (número e nome em coral, fundo claro)
-  const etapa = (n: number, nome: string, aberta = false) => (
-    <div className={`flex-none w-[84px] border-r border-neutro-200 px-2 pt-1.5 ${aberta ? "bg-coral-50" : ""}`}>
-      <span className={`whitespace-nowrap font-inter-tight text-sm ${aberta ? "text-coral-500" : "text-texto-950"}`}>
-        <span className={aberta ? "text-coral-400" : "text-texto-400 text-xs"}>{n}</span> {nome}
-      </span>
-    </div>
-  );
+  // a faixa da fase com a ponta de seta do mapa e, embaixo, colunas finas; a segunda é a etapa em destaque (faixa coral)
   return (
-    <div className="flex h-full flex-col">
-      <div className="flex-none h-5 flex items-center px-2 bg-coral-100 font-inter-tight text-2xs tracking-wide text-texto-700 whitespace-nowrap">Antes da visita</div>
-      <div className="flex flex-1">{etapa(1, "Descoberta", true)}{etapa(2, "Agendamento")}</div>
-    </div>
+    <svg viewBox="0 0 112 64" className="block size-full" style={esmaece(SOME_EMBAIXO)} aria-hidden="true">
+      <path d="M0 2 H70 a3 3 0 0 1 2.6 1.5 L77 10 L72.6 16.5 A3 3 0 0 1 70 18 H0 Z" fill="var(--coral-200)" />
+      <rect x="26" y="22" width="26" height="42" rx="2" fill="var(--coral-100)" />
+      {[26, 52, 78].map((x) => <line key={x} x1={x} x2={x} y1="22" y2="64" stroke="var(--neutro-300)" strokeWidth="1" />)}
+      <rect x="31" y="28" width="14" height="3" rx="1.5" fill="var(--coral-400)" />
+      {[5, 57, 83].map((x) => <rect key={x} x={x} y="28" width="12" height="3" rx="1.5" fill="var(--neutro-300)" />)}
+    </svg>
   );
 }
 function DesenhoProfessor() {
   // as três guias tracejadas do nível de desafio (alto, médio, baixo) e um rosto sobre a de baixo
   return (
-    <div className="relative h-full">
+    <div className="relative h-full" style={esmaece(SOME_LADOS)}>
       <svg className="absolute inset-0 block size-full" aria-hidden="true">
-        {[22, 50, 78].map((y) => <line key={y} x1="0" x2="100%" y1={`${y}%`} y2={`${y}%`} stroke="var(--coral-200)" strokeWidth="1" strokeDasharray="3 7" />)}
+        {[18, 50, 82].map((y) => <line key={y} x1="0" x2="100%" y1={`${y}%`} y2={`${y}%`} stroke="var(--coral-300)" strokeWidth="1" strokeDasharray="3 6" />)}
       </svg>
-      <img src="/brand/musa-avatar-happy.svg" alt="" width="22" height="22" className="absolute left-1/2 top-[78%] block -translate-x-1/2 -translate-y-1/2" />
+      <img src="/brand/musa-avatar-happy.svg" alt="" width="22" height="22" className="absolute left-1/2 top-[82%] block -translate-x-1/2 -translate-y-1/2" />
     </div>
   );
 }
 function DesenhoContato() {
   // um ponto de contato de verdade, ampliado
   return (
-    <div className="flex h-full items-center justify-center">
+    <div className="flex h-full items-center">
       <span className="inline-flex items-center gap-1.5 rounded-[14px] border border-coral-200 bg-neutro-50 px-3 py-1.5 font-inter text-sm text-texto-900">
         <Mail width={16} height={16} strokeWidth={1.5} className="text-coral-600" aria-hidden="true" />E-mail
       </span>
@@ -302,22 +302,20 @@ function DesenhoContato() {
   );
 }
 function DesenhoPraticas() {
-  // uma Boa prática ampliada: a função em cima, o rosto feliz e o começo do título, cortado na borda
+  // os dois rostos das práticas, grandes, cada um com o traço do título; a boa prática na faixa coral, que esmaece à direita
+  const face = (a: string, cor: string) => <span className={`block size-5 shrink-0 ${cor}`} style={{ mask: `url(/brand/${a}.svg) center / contain no-repeat` }} />;
   return (
-    <div className="h-full bg-coral-50 px-2.5 pt-2">
-      <span className="inline-block rounded-[2px] bg-neutro-50 px-1.5 font-inter text-xs leading-normal text-neutro-600 whitespace-nowrap">Comunicação</span>
-      <div className="mt-1 flex items-center gap-1.5 whitespace-nowrap">
-        <span className="block size-4 shrink-0 bg-coral-300" style={{ mask: "url(/brand/musa-avatar-happy.svg) center / contain no-repeat" }} />
-        <span className="font-inter text-md font-medium text-texto-950">Explicar as modalidades</span>
-      </div>
+    <div className="flex h-full flex-col justify-center gap-1" style={esmaece(SOME_DIREITA)}>
+      <div className="flex items-center gap-2 bg-coral-50 py-1.5 pl-1">{face("musa-avatar-happy", "bg-coral-300")}<span className="block h-1.5 w-20 rounded-full bg-coral-200" /></div>
+      <div className="flex items-center gap-2 py-1.5 pl-1">{face("musa-avatar-sad", "bg-neutro-300")}<span className="block h-1.5 w-16 rounded-full bg-neutro-200" /></div>
     </div>
   );
 }
 
 function Cartao({ desenho, titulo, children }: { desenho: React.ReactNode; titulo: string; children: React.ReactNode }) {
   return (
-    <li className="grid grid-cols-[120px_minmax(0,1fr)] gap-4 items-center p-2.5" style={cartaoBento}>
-      <div aria-hidden="true" className="h-16 overflow-hidden rounded-xs border border-coral-100 bg-neutro-50 box-border">{desenho}</div>
+    <li className="grid grid-cols-[112px_minmax(0,1fr)] gap-5 items-center px-4 py-3.5" style={cartaoBento}>
+      <div aria-hidden="true" className="h-16">{desenho}</div>
       <div>
         <h3 className="m-0 font-dm-sans text-md font-semibold tracking-[-0.01em] text-texto-900">{titulo}</h3>
         <p className="m-0 mt-0.5 text-sm leading-snug text-texto-700 text-pretty">{children}</p>
@@ -345,7 +343,7 @@ function Guia({ totalEtapas }: { totalEtapas: number }) {
       </ul>
       {/* imprimir: o bloco à parte, com o botão (voltou em 03/12/2026) */}
       {/* título e texto à esquerda, o botão à direita: o bloco cabe na altura de três linhas */}
-      <section className="mt-3 flex items-center gap-4 px-4 py-3 rounded-sm bg-neutro-100">
+      <section className="mt-3 flex items-center gap-4 px-4 py-2.5 rounded-sm bg-neutro-100">
         <div className="min-w-0">
           <h3 className="m-0 font-dm-sans text-md font-medium text-neutro-800">Imprima para a reunião</h3>
           <p className="m-0 mt-0.5 leading-snug text-texto-700 text-pretty">O mapa em A1, A2 ou A4, com espaço para a equipe escrever.</p>
