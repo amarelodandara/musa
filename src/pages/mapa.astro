@@ -194,7 +194,7 @@ const grupos = FASES.map((f) => ({ ...f, n: etapas.filter((e) => e.fase === f.no
     min-height: 100dvh; display: flex; flex-direction: column; font-family: var(--fonte-inter); color: var(--texto-900); }
 
   /* topo */
-  .mapa-marca { flex-shrink: 0; display: flex; align-items: center; height: 36px; margin-right: 8px; } /* 24px até a Introdução */
+  .mapa-marca { flex-shrink: 0; display: flex; align-items: center; height: 36px; margin-right: 2px; } /* 10px até o nome, medido (03/12/2026: 24 deixava a marca e o nome soltos) */
   .mapa-marca img { display: block; width: 36px; height: 36px; }
   a.mapa-marca { border-radius: 4px; }
   a.mapa-marca:focus-visible { outline: 2px solid var(--texto-950); outline-offset: 3px; }

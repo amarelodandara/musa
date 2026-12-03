@@ -163,16 +163,17 @@ export default function ControlesMapa({ funcoes, etapas, totalEtapas, filtroInic
             <Drawer.Viewport className="fixed inset-x-0 bottom-0 top-(--altura-topo) z-20 flex pointer-events-none">
               {/* introdução (redesenhada em 24/11/2026): a mesma linguagem do site (título em carmim, DM Sans, abertura grande)
                   e uma legenda feita com as peças do próprio mapa (rostos, avatares, etiqueta, botões e teclas) */}
-              <Drawer.Popup className="pointer-events-auto h-full w-96 max-w-full box-border overflow-y-auto overscroll-contain bg-neutro-50 border-r border-neutro-300 shadow-lg font-inter text-sm text-texto-900 outline-none [transform:translateX(var(--drawer-swipe-movement-x))] transition-[translate] duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] data-starting-style:-translate-x-full data-ending-style:-translate-x-full data-swiping:select-none motion-reduce:transition-none max-[760px]:w-full max-[760px]:border-r-0">
+              <Drawer.Popup className="pointer-events-auto h-full w-[480px] max-w-full box-border overflow-y-auto overscroll-contain bg-neutro-50 border-r border-neutro-300 shadow-lg font-inter text-sm text-texto-900 outline-none [transform:translateX(var(--drawer-swipe-movement-x))] transition-[translate] duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] data-starting-style:-translate-x-full data-ending-style:-translate-x-full data-swiping:select-none motion-reduce:transition-none max-[760px]:w-full max-[760px]:border-r-0">
                 <Drawer.Content className="px-6 pt-5 pb-8">
-                  <div className="flex items-start justify-between gap-3">
-                    <p className="m-0 pt-2 font-inter-tight text-xs text-texto-600">Introdução</p>
+                  {/* 03/12/2026: sem o rótulo "Introdução" em cima; a frase de abertura vem antes do título, e o título tem o peso
+                      do título de um cartão do bento (DM Sans lg 600, texto-900), não mais o carmim grande */}
+                  <div className="flex items-start justify-end gap-3">
                     <Drawer.Close className={`${botao} w-9 px-0 shrink-0`} aria-label="Fechar a introdução"><Xmark {...ic} /></Drawer.Close>
                   </div>
-                  <Drawer.Title className="m-0 mt-1 font-dm-sans text-2xl font-semibold leading-tight text-carmim-800 text-balance">Como usar o mapa</Drawer.Title>
-                  <Drawer.Description className="m-0 mt-3 text-md leading-normal text-texto-700 text-pretty">
+                  <Drawer.Description className="m-0 mt-1 text-md leading-normal text-texto-700 text-pretty">
                     A visita escolar do ponto de vista da escola, do primeiro contato até depois da volta para a sala de aula.
                   </Drawer.Description>
+                  <Drawer.Title className="m-0 mt-6 font-dm-sans text-lg font-semibold leading-tight tracking-[-0.01em] text-texto-900 text-balance">Como usar o mapa</Drawer.Title>
                   <Guia totalEtapas={totalEtapas} />
                   {/* "Entendi": fecha e guarda no navegador; daí em diante a introdução não abre mais sozinha */}
                   <button type="button" className="botao mt-8 w-full" /* o botão principal do site (coral) */
@@ -259,7 +260,6 @@ const rosto = (tipo: "feliz" | "triste") => (
   <span aria-hidden="true" className={`block size-4 shrink-0 ${tipo === "feliz" ? "bg-coral-300" : "bg-neutro-300"}`}
     style={{ mask: `url(/brand/musa-avatar-${tipo === "feliz" ? "happy" : "sad"}.svg) center / contain no-repeat` }} />
 );
-const tecla = "inline-flex items-center justify-center min-w-6 h-6 px-1 box-border rounded-sm border border-neutro-300 border-b-2 bg-neutro-50 font-inter text-xs text-texto-900";
 const amostra = "flex items-center gap-2 min-h-8";
 
 // Um item da legenda: à esquerda a amostra (como aparece no mapa), à direita o que ela quer dizer
@@ -300,19 +300,6 @@ function Guia({ totalEtapas }: { totalEtapas: number }) {
           </Item>
           <Item amostra={<>{rosto("feliz")}{rosto("triste")}</>}>
             Nas práticas, o rosto feliz marca o que tende a ajudar; o triste, o que tende a atrapalhar.
-          </Item>
-        </ul>
-      </Secao>
-      <Secao titulo="Como navegar">
-        <ul className="m-0 p-0 list-none">
-          <Item amostra={<span className="inline-flex items-center justify-center size-7 rounded-sm border border-coral-200 bg-neutro-50 text-coral-900"><Xmark {...icPequeno} /></span>}>
-            Clique no nome de uma etapa para abri-la. Para ver todas lado a lado, feche-a pelo ×, pelo nome de novo ou com Esc.
-          </Item>
-          <Item amostra={<><kbd className={tecla}>←</kbd><kbd className={tecla}>→</kbd></>}>
-            Passe de uma etapa para a outra pelas setas ao lado do nome dela ou pelas teclas do teclado.
-          </Item>
-          <Item amostra={<span className="inline-flex items-center justify-center size-7 rounded-sm border border-neutro-300 bg-neutro-50 text-texto-900"><Filter {...icPequeno} /></span>}>
-            Filtre quais etapas aparecem e de quais funções são as práticas mostradas.
           </Item>
         </ul>
       </Secao>
