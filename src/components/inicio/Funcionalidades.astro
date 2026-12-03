@@ -103,17 +103,17 @@ const pensamentos = etapas.flatMap(frasesDe); // uma frase por cartão, como no 
     <!-- Ordem (03/12/2026): a fila do Glossário e dos Pontos de contato subiu para cima do mapa, com o Glossário primeiro.
          O regente segue a ordem do HTML, então os blocos acendem nessa mesma ordem. -->
     <!-- 5b. Glossário -->
-    <a class="bloco-b b-glossario" href="/guia/glossario" data-revelar data-glossario={modoGlossario}>
+    <article class="bloco-b b-glossario" data-revelar data-glossario={modoGlossario}>
       <div class="b-texto">
         <h3>Entenda o que é um mapa de serviço</h3>
         <p>Aproveite o glossário e os pontos de partida do <span translate="no">musà</span> para elevar o serviço oferecido pelo educativo do seu museu.</p>
-        {/* o bloco inteiro já é o link: o botão é só desenho (span), com o hover do bloco */}
-        <span class="botao secundario botao-pequeno b-botao">Abrir glossário<span class="b-brilho" aria-hidden="true"></span></span>
+        {/* o botão é o link (o bloco não é clicável, 03/12/2026) */}
+        <a class="botao secundario botao-pequeno b-botao" href="/guia/glossario">Abrir glossário<span class="b-brilho" aria-hidden="true"></span></a>
       </div>
       {modoGlossario === "celula" ? (
       /* a célula de Práticas do mapa como na visão geral (03/12/2026; antes a Etapa fechada, que tinha ficado para trás do mapa),
          com as mesmas classes e o mesmo CSS do mapa
-         (src/styles/mapa-celula.css): o que mudar lá muda aqui. Decorativa (o link já diz para onde vai) */
+         (src/styles/mapa-celula.css): o que mudar lá muda aqui. Decorativa (o botão já diz para onde vai) */
       <div class="celula-g mapa" data-modo="inteiro" aria-hidden="true" data-tracado="700" data-entre="450" data-pausa="2600" data-giz="sim" data-volta="28">
         {/* giz: o mesmo filtro do caminho do Nível de desafio no mapa */}
         <svg class="circulo-defs" width="0" height="0"><filter id="circulo-giz" color-interpolation-filters="sRGB">
@@ -147,7 +147,7 @@ const pensamentos = etapas.flatMap(frasesDe); // uma frase por cartão, como no 
         ))}
       </dl>
       )}
-    </a>
+    </article>
 
     <!-- 5. Pontos de contato -->
     <article class="bloco-b b-contato" data-revelar data-contato={modoContato}>
@@ -253,11 +253,11 @@ const pensamentos = etapas.flatMap(frasesDe); // uma frase por cartão, como no 
     </article>
 
     <!-- 6. Imprimir -->
-    <a class="bloco-b b-imprimir" href="/baixar" data-revelar>
+    <article class="bloco-b b-imprimir" data-revelar>
       <div class="b-texto">
         <h3>Do computador para a parede da sua sala</h3>
         <p>Baixe o mapa completo em grande formato ou seleções da jornada em pequenos formatos para trabalhar com o seu time.</p>
-        <span class="botao secundario botao-pequeno b-botao">Baixar mapa</span>
+        <a class="botao secundario botao-pequeno b-botao" href="/baixar">Baixar mapa</a>
       </div>
       <div class="folhas" aria-hidden="true">
         {FOLHAS.map((f) => (
@@ -286,7 +286,7 @@ const pensamentos = etapas.flatMap(frasesDe); // uma frase por cartão, como no 
           <path class="ponta" pathLength="1" d="M36 68 L26 79 L18 66" />
         </g></svg>
       </div>
-    </a>
+    </article>
 
   </div>
 </section>
@@ -665,15 +665,15 @@ const pensamentos = etapas.flatMap(frasesDe); // uma frase por cartão, como no 
   .b-visoes .b-texto { padding-right: 28px; }
   /* texto ao lado do mapa: o quadro encosta em cima, na direita e embaixo */
   .b-visoes[data-disposicao="lado"] { flex-direction: row; gap: 28px; padding: 0 0 0 28px; }
-  .b-visoes[data-disposicao="lado"] .b-texto { flex: 1 1 0; min-width: 0; padding: 28px 0; display: flex; flex-direction: column; justify-content: flex-end; }
+  .b-visoes[data-disposicao="lado"] .b-texto { flex: 1 1 0; min-width: min-content; /* min-content = a linha mais longa da lista (nowrap) */ padding: 28px 0; display: flex; flex-direction: column; justify-content: flex-end; }
   /* o título desce e fica junto da lista, no pé do bloco */
-  .b-visoes[data-disposicao="lado"] .b-filtros { margin-top: 0; }
+  .b-visoes[data-disposicao="lado"] .b-filtros { margin-top: 0; white-space: nowrap; }
   /* lista de filtros: no pé da coluna de texto, embaixo à esquerda */
   .b-filtros { list-style: none; margin: auto 0 0; padding: 20px 0 0; display: flex; flex-direction: column; gap: 8px; font: 400 var(--tamanho-sm)/1.3 var(--fonte-inter); color: var(--cor-lista); }
   /* ponto em em: acompanha o tamanho do texto e fica no meio da primeira linha (line-height 1.3 → meio em 0.65em) */
   .b-filtros li { position: relative; padding-left: 0.9em; }
   .b-filtros li::before { content: ""; position: absolute; left: 0; top: calc(0.65em - 0.15em); width: 0.3em; height: 0.3em; border-radius: 50%; background: var(--cor-pontos); }
-  .b-visoes[data-disposicao="lado"] .quadro { margin-top: var(--quadro-espaco); flex: 0 0 54%; height: 280px; min-height: 0; align-self: flex-end; }
+  .b-visoes[data-disposicao="lado"] .quadro { margin-top: var(--quadro-espaco); flex: 0 1 46%; min-width: 0; /* 46% e cede ao texto: cada linha da lista inteira (03/12/2026; antes 54% fixo, a lista quebrava) */ height: 280px; min-height: 0; align-self: flex-end; }
   /* valores do quadro escolhidos em /dev/bento-mapa (18/11/2026) */
   .b-visoes .quadro { --quadro-fade-x: 64%; --quadro-fade-y: 48%; --quadro-raio: 4px; --quadro-espaco: 26px; --quadro-min: 460px; --quadro-borda: var(--neutro-50); }
   /* parado, o bloco não tem fundo e o quadro (fundo neutro-50, como a página) sumia: ganha borda neutro-300 (23/11/2026).
@@ -837,13 +837,7 @@ const pensamentos = etapas.flatMap(frasesDe); // uma frase por cartão, como no 
   .b-glossario[data-glossario="celula"] { padding-bottom: 0; }
   /* o link desce para o pé do bloco, à esquerda da célula (no celular, empilhado, fica no fluxo) */
   .b-botao { margin-top: 16px; align-self: flex-start; }
-  /* o bloco inteiro é o link: o botão (só desenho) acende com o mouse em qualquer parte dele */
-  @media (hover: hover) and (pointer: fine) {
-    .b-glossario:hover .b-botao, .b-imprimir:hover .b-botao { color: var(--b-texto-passar); }
-    .b-glossario:hover .b-botao::after, .b-imprimir:hover .b-botao::after { opacity: 1; }
-  }
-  /* apertar em qualquer parte do bloco aperta o botão (o bloco é o link) */
-  .b-glossario:active .b-botao, .b-imprimir:active .b-botao { scale: 0.97; }
+  /* os blocos não são links (03/12/2026): só o botão de cada um leva à página, com o hover e o aperto próprios do .botao */
   @media (min-width: 641px) { .b-glossario[data-glossario="celula"] .b-botao { position: absolute; left: 28px; bottom: 28px; margin: 0; } }
   /* brilho (03/12/2026): enquanto o bloco está ativo, uma faixa de luz atravessa devagar o botão "Abrir glossário", de tempos
      em tempos, para dizer que dá para clicar. Num span próprio (o ::before e o ::after do botão já são o anel e o hover).
