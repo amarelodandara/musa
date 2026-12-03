@@ -12,12 +12,13 @@ const canais = [...new Set(pontosContato.map((p) => p.canal))];
 
 // Bloco "Glossário": termos do mapa tirados do glossário público (src/data/glossario.md, o mesmo de /guia/glossario),
 // termos principais ou subtermos, com a primeira frase de cada definição
-const TERMOS = ["Etapa", "Fase", "Camada", "Prática", "Ponto de contato"];
+// pela âncora, que não muda quando o nome muda (03/12/2026: Etapa virou "Colunas / Etapas", Camada virou "Linhas / Conteúdo")
+const TERMOS = ["etapa", "fase", "camada", "pratica", "ponto-de-contato"];
 const todosTermos = gruposGlossario.flatMap((g) => g.termos.flatMap((t) => [t, ...t.subtermos]));
-const termos = TERMOS.map((nome) => {
-  const t = todosTermos.find((x) => x.nome === nome);
+const termos = TERMOS.map((id) => {
+  const t = todosTermos.find((x) => x.id === id);
   const def = (t?.paragrafos[0] ?? "").replace(/<[^>]+>/g, "").match(/^.*?[.!?](?=\s|$)/)?.[0] ?? "";
-  return { nome, def };
+  return { nome: t?.nome ?? id, def };
 }).filter((t) => t.def);
 
 // Bloco "Glossário", modo "celula": a célula de Práticas do mapa (Boas práticas da Preparação para visita), com três

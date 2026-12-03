@@ -2,23 +2,20 @@
 Glossário público do musá, publicado em /guia/glossario. Rascunho a partir do GLOSSARY.md (o glossário interno do projeto),
 reescrito para quem trabalha em museus: sem as listas de "Evitar" e sem notas internas.
 Formato: "## Seção", depois cada termo como "### Termo" seguido de um ou mais parágrafos. *itálico* funciona.
+"### Nome {#ancora}" fixa a âncora do termo (para os links antigos continuarem valendo quando o nome muda).
 Os termos "### " aparecem nos cartões da entrada do Guia, que são quadrados: até quatro por seção. O resto entra como
 subtermo ("#### Subtermo" e parágrafos) embaixo do termo a que pertence, e só aparece na página do glossário.
 -->
 
 ## O mapa
 
-### Mapa da Visita
-A grade que mostra a visita escolar do começo ao fim. Cruza as etapas da visita com o que acontece em cada uma, e aponta as práticas que tendem a ajudar ou atrapalhar.
+### Colunas / Etapas {#etapa}
+Cada coluna é uma etapa: um passo da visita do ponto de vista da escola, como *Descoberta do museu* ou *Criação de vínculo*. Cada etapa pertence a uma fase.
 
-### Etapa
-Um passo da visita do ponto de vista da escola, como *Descoberta do museu* ou *Criação de vínculo*. São as colunas do mapa, e cada uma pertence a uma fase.
-
-### Camada
-Uma das linhas do mapa. Cada camada mostra um tipo de conteúdo em todas as etapas. São cinco, nesta ordem: Ações do professor, Nível de desafio, Pontos de contato, Boas práticas e O que evitar.
+### Linhas / Conteúdo {#camada}
 
 #### Célula
-O encontro de uma etapa com uma camada: o que uma camada diz sobre uma etapa.
+O encontro de uma coluna com uma linha: o que uma linha diz sobre uma etapa.
 
 #### Ações do professor
 O que o professor, com a turma, faz em cada etapa: pesquisar museus, agendar, preparar os estudantes, conduzir a turma no dia.

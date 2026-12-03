@@ -30,7 +30,10 @@ export const gruposGlossario = texto.replace(/<!--[\s\S]*?-->/g, "").split(/^## 
       return { nome: subnome.trim(), id: ancora(subnome), paragrafos: paragrafosDe(subcorpo.join("\n")) };
     });
     // texto: o markdown cru do termo, com os subtermos (o playground /dev/guia-glossario-lista reescreve o arquivo com ele)
-    return { nome: nome.trim(), id: ancora(nome), paragrafos: paragrafosDe(proprio), subtermos, texto: corpo.join("\n").trim() };
+    // "### Nome {#ancora}": âncora fixa (Colunas / Etapas segue em #etapa, Linhas / Conteúdo em #camada)
+    const fixa = nome.match(/\s*\{#([a-z0-9-]+)\}\s*$/);
+    const nomeLimpo = fixa ? nome.slice(0, fixa.index) : nome;
+    return { nome: nomeLimpo.trim(), id: fixa ? fixa[1] : ancora(nome), paragrafos: paragrafosDe(proprio), subtermos, texto: corpo.join("\n").trim() };
   });
   const id = ancora(titulo);
   return { titulo: titulo.trim(), id, icone: ICONES_GRUPO[id] ?? "Book", termos };
