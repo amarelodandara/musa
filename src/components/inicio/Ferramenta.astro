@@ -25,7 +25,7 @@ const NAO_E = [
       <p class="fe-e-texto">A musa que inspira o seu time educativo a criar a jornada ideal de visitação escolar. Inicie conversas para descobrir o que já funciona, o que falta e decidir por onde começar.</p>
     </div>
     <div class="fe-nao">
-      <p class="fe-rotulo">O <span translate="no">musá</span> não é a palavra definitiva</p>
+      <p class="fe-e-nome">O <span translate="no">musá</span> não é a palavra definitiva</p>
       <ul class="fe-nao-lista">
         {NAO_E.map((n) => <li><span class="fe-nao-nome">{n.nome}</span><span class="fe-nao-texto">{n.texto}</span></li>)}
       </ul>
@@ -59,9 +59,7 @@ const NAO_E = [
   .ferramenta-abertura { margin: 0; max-width: var(--fe-abertura-largura); font-size: var(--fe-abertura-tamanho); font-weight: var(--fe-abertura-peso); -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; color: var(--fe-abertura-cor); text-wrap: pretty; }
   .ferramenta-link { margin-top: 24px; }
   /* o que é e o que não é: rótulo pequeno, o "é" grande, os "não é" menores com o nome riscado (giz carmim-300) */
-  .ferramenta-e-nao { display: grid; gap: 40px; max-width: 520px; }
-  .fe-rotulo { margin: 0 0 8px; font-family: var(--fonte-inter-tight); font-size: var(--tamanho-xs); color: var(--texto-600); }
-  .fe-rotulo-sim { color: var(--carmim-800); font-weight: 600; }
+  .ferramenta-e-nao { display: grid; gap: 40px; max-width: 26rem; } /* 26rem (03/12/2026): linhas de ~60 caracteres, não mais */
   .fe-e-nome { margin: 0 0 8px; font-family: var(--fonte-dm-sans); font-size: var(--tamanho-lg); font-weight: 600; line-height: 1.2; color: var(--texto-950); }
   .fe-e-texto { margin: 0; font-size: var(--tamanho-md); line-height: 1.55; color: var(--texto-900); text-wrap: pretty; }
   .fe-nao-lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
