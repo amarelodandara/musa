@@ -8,9 +8,8 @@
 // 03/12/2026: a coluna da direita recebe o "o que o mapa é, e o que não é" (vindo da Sobre), sem a lista em caixas:
 // o que ele é em destaque e, embaixo, o que ele não é, com o nome riscado em giz.
 const NAO_E = [
-  { nome: "Uma nota nem um ranking", texto: "O mapa não avalia nem compara museus." },
-  { nome: "Uma lista de regras", texto: "Nenhuma prática funciona igual em todo lugar. Adapte ao seu time, ao seu público e ao seu acervo." },
-  { nome: "Uma verificação legal", texto: "O mapa parte do princípio de que o museu já funciona regularmente." }
+  { nome: "Uma nota ou ranking de museus", texto: "O mapa não vai dar uma nota de 0 a 10 para o seu museu ou compará-los com outras instituições." },
+  { nome: "Uma lista de regras", texto: "Cada museu é especial e sabe o melhor jeito de expor seu conteúdo ao público. Adapte todas as práticas oferecidas ao seu público e ao seu acervo." }
 ];
 ---
 <section class="ferramenta">
@@ -18,16 +17,15 @@ const NAO_E = [
     <h2>Nem só de exposição vive o museu, por isso criamos o <span translate="no">musá</span></h2>
     <p class="ferramenta-abertura">Não é só do tema que seus visitantes vão lembrar. Entenda tudo que importa para uma visita memorável e positiva.</p>
     {/* único caminho do meio do conteúdo para a página Sobre: a página inteira */}
-    <a class="botao secundario botao-pequeno ferramenta-link" href="/sobre">Ler mais</a>
+    <a class="botao secundario botao-pequeno ferramenta-link" href="/sobre">Ler mais sobre</a>
   </div>
   <div class="ferramenta-e-nao">
     <div class="fe-e">
-      <p class="fe-rotulo fe-rotulo-sim">O <span translate="no">musá</span> é</p>
-      <p class="fe-e-nome">Um ponto de partida</p>
-      <p class="fe-e-texto">Para conversar em equipe sobre a visita escolar: o que já funciona, o que falta e por onde começar.</p>
+      <p class="fe-e-nome">O <span translate="no">musá</span> é um ponto de partida</p>
+      <p class="fe-e-texto">A musa que inspira o seu time educativo a criar a jornada ideal de visitação escolar. Inicie conversas para descobrir o que já funciona, o que falta e decidir por onde começar.</p>
     </div>
     <div class="fe-nao">
-      <p class="fe-rotulo">E não é</p>
+      <p class="fe-rotulo">O <span translate="no">musá</span> não é a palavra definitiva</p>
       <ul class="fe-nao-lista">
         {NAO_E.map((n) => <li><span class="fe-nao-nome">{n.nome}</span><span class="fe-nao-texto">{n.texto}</span></li>)}
       </ul>
