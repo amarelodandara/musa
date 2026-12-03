@@ -5,6 +5,7 @@
 import Guia from "../../layouts/Guia.astro";
 import { gruposGlossario as secoes } from "../../lib/glossario";
 import { GLOSSARIO } from "../../lib/guia";
+import FuncoesNoMapa from "../../components/guia/FuncoesNoMapa.astro";
 // 03/12/2026, lançamento: o glossário é a única página do Guia na navegação. O menu ao lado tem só ele e as seções dele
 // (sem os guias nem o Leia mais), sem migalhas e sem o índice de pílulas; a seção "De onde vem o conteúdo" saiu do texto.
 const soGlossario = [{ slug: GLOSSARIO.slug, titulo: GLOSSARIO.titulo, icone: GLOSSARIO.icone, href: "/guia/glossario" }];
@@ -20,6 +21,8 @@ const soGlossario = [{ slug: GLOSSARIO.slug, titulo: GLOSSARIO.titulo, icone: GL
     <section aria-labelledby={s.id}>
       <h2 id={s.id}>{s.titulo}</h2>
       {s.intro.map((p) => <p class="secao-intro" set:html={p} />)}
+      {/* As funções: como as funções aparecem no mapa (detalhe) e o filtro por função (laço), em src/components/guia/FuncoesNoMapa.astro */}
+      {s.id === "as-funcoes" && <FuncoesNoMapa />}
       <dl class="termos">
         {s.termos.map((t) => (
           <div class="termo" id={t.id}>
@@ -71,6 +74,9 @@ const soGlossario = [{ slug: GLOSSARIO.slug, titulo: GLOSSARIO.titulo, icone: GL
   /* abertura da seção (03/12/2026): por que as funções são assim, embaixo do título */
   .secao-intro { margin: 8px 0 0; max-width: 60ch; font-size: var(--tamanho-md); line-height: 1.55; color: var(--texto-700); text-wrap: pretty; }
   .secao-intro + .termos { margin-top: 24px; }
+  .glossario :global(.fm) + .termos { margin-top: 32px; }
+  /* as figuras das funções (FuncoesNoMapa) medem a coluna inteira do conteúdo, não os 40rem do texto */
+  :global(.guia-conteudo:has(.fm)) { container-type: inline-size; }
   .termos { margin: var(--glo-secao-ate-termos) 0 0; }
   .termo { padding: var(--glo-termo-py) 0; border-top: var(--glo-divisor-espessura) solid var(--glo-divisor); scroll-margin-top: 96px; }
   .termo dt { margin: 0 0 var(--glo-termo-ate-texto); font: var(--glo-termo-peso) var(--glo-termo-tamanho)/1.3 var(--fonte-dm-sans); }
