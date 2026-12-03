@@ -34,14 +34,16 @@
 
   // Roteiro (segundos). Os passos aparecem no painel de dev para revisar um a um.
   // (reta = começo da transformação do caminho na linha de desafio; revela = a linha do mapa assume no lugar da de giz)
+  // texto: o título e o subtítulo só entram no fim, enquanto o quadro do mapa termina de aparecer (03/12/2026; antes
+  // entravam em 0, junto com a animação, e disputavam a atenção com ela). Os botões saíram daqui: só na chamada final.
   const R = {
-    texto: 0, planta: 0.8, busca: 2.2, digita: 2.6, caminho: 3.9, caminhoDur: 4, fraseB: 5.4, grifo: 6.4,
-    agenda: 8.1, esmaece: 9.6, reta: 9.9, retaDur: 1.4, quadro: 11.2, quadroDur: 1.5, revela: 12.4, fim: 13.0
+    planta: 0.8, busca: 2.2, digita: 2.6, caminho: 3.9, caminhoDur: 4, fraseB: 5.4, grifo: 6.4,
+    agenda: 8.1, esmaece: 9.6, reta: 9.9, retaDur: 1.4, quadro: 11.2, quadroDur: 1.5, revela: 12.4, texto: 12.2, fim: 13.6
   };
   const PASSOS = [
-    ["0 · Texto de entrada", R.texto], ["1 · Planta e primeira frase", R.planta], ["2 · Busca digitando", R.busca], ["3 · Caminho nasce", R.caminho],
+    ["1 · Planta e primeira frase", R.planta], ["2 · Busca digitando", R.busca], ["3 · Caminho nasce", R.caminho],
     ["3 · Segunda frase", R.fraseB], ["3 · Grifos", R.grifo], ["4 · Agenda", R.agenda],
-    ["5 · Tudo esmaece", R.esmaece], ["5 · Linha de desafio", R.reta], ["5 · Quadro do mapa", R.quadro], ["5 · O mapa assume", R.revela], ["Fim", R.fim]
+    ["5 · Tudo esmaece", R.esmaece], ["5 · Linha de desafio", R.reta], ["5 · Quadro do mapa", R.quadro], ["5 · Texto de entrada", R.texto], ["5 · O mapa assume", R.revela], ["Fim", R.fim]
   ];
   const DIGITO = 0.045;
   const reduzir = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -150,7 +152,7 @@
   }
 
   // Texto de entrada: entra uma linha por vez (como a página inicial do Linear): cada linha visual do selo, do título e do
-  // subtítulo vira um bloco próprio e aparece subindo um pouco, saindo do desfoque; os botões entram por último.
+  // subtítulo vira um bloco próprio e aparece subindo um pouco, saindo do desfoque.
   // Ajustes em data-* no .hero (painel "Texto de entrada" em /dev/abertura-mapa): atraso, intervalo e duração (s),
   // deslocamento (px), desfoque (px) e curva. O texto original fica em data-original (o painel troca o texto ali).
   const LINHAS_DE = [".tagline", "h1", ".lead"];
@@ -174,7 +176,7 @@
     const d = hero.dataset, n = (k, p) => (d[k] !== undefined && !isNaN(Number(d[k])) ? Number(d[k]) : p);
     const atraso = n("linhaAtraso", 0.1), intervalo = n("linhaIntervalo", 0.09), dur = n("linhaDur", 0.8);
     const y = n("linhaY", 12), desfoque = n("linhaDesfoque", 6), curva = d.linhaCurva || SAIDA;
-    const linhas = [...LINHAS_DE.flatMap((s) => { const b = hero.querySelector(s); return b ? dividirLinhas(b) : []; }), hero.querySelector(".acoes-hero")].filter(Boolean);
+    const linhas = [...LINHAS_DE.flatMap((s) => { const b = hero.querySelector(s); return b ? dividirLinhas(b) : []; })];
     linhas.forEach((l, i) => anima(l,
       [{ opacity: 0, transform: `translateY(${y}px)`, filter: `blur(${desfoque}px)` }, { opacity: 1, transform: "none", filter: "blur(0px)" }],
       R.texto + atraso + i * intervalo, dur, curva));

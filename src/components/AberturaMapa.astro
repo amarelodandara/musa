@@ -90,7 +90,6 @@
   <div class="hero col-start-1 row-start-2 self-start justify-self-center max-w-3xl px-4 pt-4 pb-16 text-center max-md:justify-self-start max-md:px-0 max-md:pt-6 max-md:pb-0 max-md:text-left">
     <h1>Enxergue a jornada real do seu visitante</h1>
     <p class="lead" data-original={"Tudo que acontece antes, durante e depois de pisarem no seu museu,\nmapeado para o seu time"}>Tudo que acontece antes, durante e depois de pisarem no seu museu,<br>mapeado para o seu time</p>
-    <p class="acoes-hero flex flex-wrap gap-3 justify-center max-md:justify-start"><a class="botao secundario" href="/baixar">Baixar mapa</a> <a class="botao" href="/mapa">Usar mapa</a></p>
   </div>
 </section>
 
@@ -101,12 +100,12 @@
   /* cada linha do texto de entrada vira um bloco (abertura-mapa.js), para entrar uma por vez */
   .hero :global(.linha) { display: block; }
   /* espaço da seção (decidido em 22/11/2026, no contexto da página): 60 px do cabeçalho ao palco, 60 px do palco ao texto,
-     e do fim dos botões até a próxima seção só o --secao-espaco (96 px), o mesmo de entre todas as seções.
+     e do fim do subtítulo até a próxima seção só o --secao-espaco (96 px), o mesmo de entre todas as seções.
      No celular continuam os espaços das classes max-md do .hero. */
   @media (min-width: 768px) {
     .abertura-mapa { padding-top: 60px; }
     .abertura-mapa .hero { padding-top: 60px; padding-bottom: 0; }
-    .abertura-mapa .acoes-hero { margin-bottom: 0; } /* a margem padrão do <p> somaria 16 px ao vão */
+    .abertura-mapa .hero .lead { margin-bottom: 0; } /* sem os botões (só na chamada final, 03/12/2026), o subtítulo fecha a seção */
   }
   /* texto de entrada (valores do painel "Texto de entrada", 22/11/2026) */
   .abertura-mapa h1 { max-width: 30ch; margin: 0 auto 8px; font-family: var(--fonte-dm-sans); font-size: var(--tamanho-2xl); font-weight: 600;
