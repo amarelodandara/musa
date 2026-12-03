@@ -34,8 +34,17 @@
           <feColorMatrix in="grao" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 3 -0.5" result="mascara"/>
           <feComposite in="borda" in2="mascara" operator="in"/>
         </filter>
+        <!-- revelação da planta (03/12/2026): em vez de se desenhar traço a traço (muita coisa ao mesmo tempo parecia
+             artificial), a planta inteira aparece de cima para baixo, por uma faixa de borda macia que desce (abertura-mapa.js
+             move o retângulo .planta-revela-faixa). Branco = à vista, preto = escondido. -->
+        <linearGradient id="planta-revela-degrade" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#fff"/><stop offset="0.45" stop-color="#fff"/><stop offset="0.55" stop-color="#000"/><stop offset="1" stop-color="#000"/>
+        </linearGradient>
+        <mask id="planta-revela" maskUnits="userSpaceOnUse" x="-100" y="-400" width="1300" height="1400">
+          <rect class="planta-revela-faixa" x="-100" y="0" width="1300" height="800" fill="url(#planta-revela-degrade)"/>
+        </mask>
       </defs>
-      <g class="planta">
+      <g class="planta" mask="url(#planta-revela)">
         <!-- planta em giz fino (filtro #giz-fino; o traço escala com o palco), simplificada em 22/11/2026: parede única, três salas e o hall.
              Dois traços e os móveis: o contorno (desenha primeiro; quando fecha, aparece "Seu museu"), o de dentro (paredes e porta)
              e os móveis, que não se desenham: surgem do chão. Na ordem: o contorno inteiro (de um lado da porta de entrada ao outro, dando a volta), depois
@@ -101,13 +110,17 @@
   /* cada linha do texto de entrada vira um bloco (abertura-mapa.js), para entrar uma por vez */
   .hero :global(.linha) { display: block; }
   /* espaço da seção (decidido em 22/11/2026, no contexto da página): 60 px do cabeçalho ao palco, 60 px do palco ao texto,
-     e do fim do subtítulo até a próxima seção só o --secao-espaco (96 px), o mesmo de entre todas as seções.
+     e do fim do subtítulo até a próxima seção 96 + 96 px (o dobro do --secao-espaco), como entre todas as seções.
      No celular continuam os espaços das classes max-md do .hero. */
   @media (min-width: 768px) {
     .abertura-mapa { padding-top: 60px; }
     .abertura-mapa .hero { padding-top: 60px; padding-bottom: 0; }
     .abertura-mapa .hero .lead { margin-bottom: 0; } /* sem os botões (só na chamada final, 03/12/2026), o subtítulo fecha a seção */
+    /* 03/12/2026: embaixo do subtítulo, o mesmo --secao-espaco (96 px) que a seção seguinte tem em cima: entre a abertura e a
+       Ferramenta fica o dobro, como entre todas as seções (antes eram só 96 px e a Ferramenta ficava colada) */
+    .abertura-mapa { padding-bottom: 96px; }
   }
+  @media (max-width: 767px) { .abertura-mapa { padding-bottom: 56px; } }
   /* texto de entrada (valores do painel "Texto de entrada", 22/11/2026) */
   .abertura-mapa h1 { max-width: 30ch; margin: 0 auto 8px; font-family: var(--fonte-dm-sans); font-size: var(--tamanho-2xl); font-weight: 600;
     line-height: 1.15; letter-spacing: -0.01em; color: var(--texto-950); }
@@ -122,7 +135,11 @@
   /* :global porque o span e o svg são recriados pelo script (sem o atributo do escopo do Astro) */
   .hero :global(.grifo-hero) { position: relative; white-space: nowrap; }
   .hero :global(.grifo-hero svg) { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; }
-  .abertura-mapa .palco { width: min(100%, calc(var(--palco-altura) * 1080 / 600)); justify-self: center; }
+  /* Largura do palco: a da altura (--palco-altura) e, no máximo, a que deixa a composição inteira dentro da tela (03/12/2026).
+     O que está no palco passa dele para os lados: a busca até 168 unidades (de 1080) à esquerda, a frase final até 296 à
+     direita. Com o palco centrado, a ponta direita é a que sai primeiro: metade do palco + 296/1080 dele tem que caber
+     em metade da tela menos 24 px de margem, ou seja, palco ≤ (100vw − 48px) × 1080 / 1672. */
+  .abertura-mapa .palco { width: min(100%, calc(var(--palco-altura) * 1080 / 600), calc((100vw - 48px) * 1080 / 1672)); justify-self: center; }
   /* o texto não depende da animação: fica à vista o tempo todo (a abertura antiga o escondia enquanto tocava) */
   .abertura-mapa[data-estado="tocando"] .hero { opacity: 1; visibility: visible; }
   /* quadro do mapa (o quadro final da abertura). Centrado no palco, pode passar dele para os lados (até a largura da

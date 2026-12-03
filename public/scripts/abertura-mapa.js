@@ -1,6 +1,6 @@
 // Abertura da página inicial, versão com o mapa (AberturaMapa.astro; a anterior é abertura.js, em /dev/abertura).
 // 0. O texto de entrada (hero) aparece primeiro, embaixo do palco, e fica.
-// 1. A planta do museu se desenha com "Onde você acha que começa a jornada do seu visitante".
+// 1. A planta do museu é revelada (de cima para baixo) com "Onde você acha que começa a jornada do seu visitante".
 // 2. Uma busca digita "museu de ciências em bh".
 // 3. Dali nasce o caminho: dá voltas, entra no museu, zanza, sai. Aparece "Onde realmente começa e termina…".
 // 4. Termina na agenda: o dia aparece e o evento "Voltar no museu" é marcado nele.
@@ -21,7 +21,7 @@
   const $ = (s) => palco.querySelector(s);
   const caminho = $("#caminho"), planta = $(".planta"), contorno = $(".planta-contorno"), dentro = $(".planta-dentro"), rotulo = $(".rotulo-museu");
   const fraseA = $(".frase-a"), fraseB = $(".frase-b");
-  const moveis = [...palco.querySelectorAll(".planta-movel")], sugestoes = $(".busca-sugestoes");
+  const revela = $(".planta-revela-faixa"), sugestoes = $(".busca-sugestoes");
   const busca = $(".busca"), buscaTexto = $(".busca-texto"), cursor = $(".cursor-texto"), agenda = $(".agenda");
   const agendaEvento = $(".agenda-evento"), agendaCorpo = $(".agenda-corpo"), iconeBusca = $(".icone-busca"), iconeAgenda = $(".icone-agenda");
   const hero = abertura.querySelector(".hero"); // sem botão de pular (tirado em 22/11/2026)
@@ -54,7 +54,6 @@
   if (window.MUSA_ABERTURA_SEMPRE) visto = false; // página de revisão: sempre do começo
 
   let comprimento, caminhoOriginal, pontos;
-  const contornoLen = contorno.getTotalLength(), dentroLen = dentro.getTotalLength();
 
   // pontos do caminho, para a transformação em linha reta (recalculados se o caminho mudar)
   const N = 260;
@@ -217,12 +216,10 @@
     entradaDoTexto();
     grifoDoTexto();
     // 1
-    // o contorno fecha primeiro e "Seu museu" aparece junto; depois o que há dentro (paredes, porta, quadros, pedestais)
-    anima(contorno, [{ strokeDashoffset: contornoLen }, { strokeDashoffset: 0 }], R.planta, 1.0, MOVE);
-    entra(rotulo, R.planta + 0.95, 0.5, 4);
-    anima(dentro, [{ strokeDashoffset: dentroLen }, { strokeDashoffset: 0 }], R.planta + 0.9, 0.9, MOVE);
-    // os móveis surgem do chão, um de cada vez: esmaecem e crescem de 0.9
-    moveis.forEach((m, i) => anima(m, [{ opacity: 0, transform: "scale(0.9)" }, { opacity: 1, transform: "none" }], R.planta + 1.6 + i * 0.1, 0.6, SAIDA));
+    // a planta inteira é revelada de cima para baixo (03/12/2026; antes cada traço se desenhava e parecia artificial):
+    // a faixa da máscara desce de toda acima (planta escondida) a toda abaixo (planta à vista). "Seu museu" logo depois.
+    if (revela) anima(revela, [{ transform: "translateY(-300px)" }, { transform: "translateY(70px)" }], R.planta, 1.4, MOVE);
+    entra(rotulo, R.planta + 1.0, 0.5, 4);
     // a pergunta só esmaece para dentro (sem subir)
     anima(fraseA, [{ opacity: 0 }, { opacity: 1 }], R.planta, 0.9, SAIDA);
     // 2
@@ -306,8 +303,6 @@
   if (docMapa()?.readyState === "complete") esperarMapa();
   document.fonts?.ready.then(() => { montar(); aplicar(); }); // a fonte muda a largura das palavras grifadas
 
-  contorno.style.strokeDasharray = contornoLen;
-  dentro.style.strokeDasharray = dentroLen;
   montar();
   if (reduzir || visto) API.ir(R.fim);
   else { API.ir(0); API.tocar(); }
