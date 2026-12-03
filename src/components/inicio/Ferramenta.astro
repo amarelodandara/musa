@@ -36,7 +36,7 @@ const NAO_E = [
 <style>
   .ferramenta {
     /* seção */
-    --fe-espaco: var(--secao-espaco, 96px); --fe-colunas: minmax(0, 5fr) minmax(0, 6fr); --fe-entre-colunas: 128px; --fe-alinhar: center;
+    --fe-espaco: var(--secao-espaco, 96px); --fe-colunas: minmax(0, 5fr) minmax(0, 6fr); --fe-entre-colunas: 128px; --fe-alinhar: start; /* colunas alinhadas em cima (03/12/2026) */
     /* ideia */
     --fe-titulo-tamanho: var(--tamanho-2xl); --fe-titulo-cor: var(--carmim-800); --fe-titulo-peso: 600; --fe-titulo-largura: 30ch; --fe-titulo-abertura: 16px;
     --fe-abertura-tamanho: var(--tamanho-lg); --fe-abertura-peso: 400; --fe-abertura-cor: var(--texto-700); --fe-abertura-largura: 35ch;
@@ -62,7 +62,7 @@ const NAO_E = [
   .ferramenta-e-nao { display: grid; gap: 40px; max-width: 520px; }
   .fe-rotulo { margin: 0 0 8px; font-family: var(--fonte-inter-tight); font-size: var(--tamanho-xs); color: var(--texto-600); }
   .fe-rotulo-sim { color: var(--carmim-800); font-weight: 600; }
-  .fe-e-nome { margin: 0 0 8px; font-family: var(--fonte-dm-sans); font-size: var(--tamanho-xl); font-weight: 600; line-height: 1.2; color: var(--texto-950); }
+  .fe-e-nome { margin: 0 0 8px; font-family: var(--fonte-dm-sans); font-size: var(--tamanho-lg); font-weight: 600; line-height: 1.2; color: var(--texto-950); }
   .fe-e-texto { margin: 0; font-size: var(--tamanho-md); line-height: 1.55; color: var(--texto-900); text-wrap: pretty; }
   .fe-nao-lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
   .fe-nao-lista li { display: grid; gap: 2px; }
