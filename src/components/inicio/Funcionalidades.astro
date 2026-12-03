@@ -2,7 +2,7 @@
 // Funcionalidades da página inicial em bento: cada bloco mostra uma parte do musá funcionando, com os dados reais do mapa.
 // O primeiro bloco é o próprio mapa (/mapa?vitrine) num quadro recortado; os outros repetem sozinhos animações curtas
 // enquanto estão na tela e param quando a pessoa mexe neles.
-import { conteudo, DESAFIOS, desafio, emOrdem, pensamentos as frasesDe, type Desafio } from "../../lib/conteudo";
+import { conteudo, DESAFIOS, desafio, emOrdem, nomesFuncoes, pensamentos as frasesDe, type Desafio } from "../../lib/conteudo";
 import { ancora, gruposGlossario } from "../../lib/glossario";
 import { icone, pillsContato } from "../../lib/pontos-contato";
 import "../../styles/mapa-celula.css";
@@ -59,10 +59,11 @@ const DESTAQUES = ["antes da visita", "professor", "mediação"];
 // um por vez; "etapas" = os canais empilhados na etapa da jornada em que aparecem.
 // glossario: como o bloco 4 mostra o glossário. "celula" (o da página, 20/11/2026) = uma célula do mapa borrada, só os
 // termos do glossário à vista; "verbetes" = a lista de termos, um aberto por vez.
-// celulaEtapa e celulaTipo: qual célula do modo "celula" (padrão: Boas práticas da Preparação para visita, a com mais termos).
+// celulaEtapa e celulaTipo: qual célula do modo "celula" (padrão: a Camada de Práticas da Preparação para visita, Boas práticas e
+// O que evitar juntas, como no mapa desde 25/11/2026; celulaTipo filtra um tipo só, para o playground).
 interface Props { soOPrimeiro?: boolean; desafio?: "linha" | "cartoes"; contato?: "chips" | "etapas" | "marquee"; glossario?: "verbetes" | "celula"; celulaEtapa?: string; celulaTipo?: "boa" | "evitar"; destaques?: string[] }
 const { soOPrimeiro = SO_O_PRIMEIRO, desafio: modoDesafio = "cartoes", contato: modoContato = "marquee", glossario: modoGlossario = "celula",
-  celulaEtapa = "preparacao", celulaTipo = "boa", destaques = DESTAQUES } = Astro.props;
+  celulaEtapa = "preparacao", celulaTipo, destaques = DESTAQUES } = Astro.props;
 // destacar: divide o texto de uma prática em trechos, com as palavras de destaques circuladas (só a primeira vez que
 // cada uma aparece na célula; maiúsculas e acentos como estão no texto)
 const vistos = new Set<string>();
@@ -85,12 +86,9 @@ function destacar(texto: string): Trecho[] {
   return trechos;
 }
 const celula = {
-  tipo: celulaTipo,
   // o rótulo de função é sempre um verbete (subtermos de "As funções")
-  praticas: emOrdem(conteudo.praticas.filter((p) => p.etapa === celulaEtapa && p.tipo === celulaTipo)).map((p) => {
-    const f = conteudo.funcoes.find((x) => x.id === p.funcao);
-    return { titulo: destacar(p.titulo), funcao: f?.nome ?? "" };
-  })
+  praticas: emOrdem(conteudo.praticas.filter((p) => p.etapa === celulaEtapa && (!celulaTipo || p.tipo === celulaTipo))).map((p) =>
+    ({ tipo: p.tipo, titulo: destacar(p.titulo), funcao: nomesFuncoes(p) }))
 };
 
 // marquee: todas as pills de src/lib/pontos-contato.ts (as do mapa e as sugestões), na ordem da jornada,
@@ -107,15 +105,16 @@ const pensamentos = etapas.flatMap(frasesDe); // uma frase por cartão, como no 
     <!-- 5b. Glossário -->
     <a class="bloco-b b-glossario" href="/guia/glossario" data-revelar data-glossario={modoGlossario}>
       <div class="b-texto">
-        <h3>Entenda como pensar visitas</h3>
-        <p>Aproveite o glossário e uma lista como pontos de partida para o seu aprendizado de serviço.</p>
+        <h3>Entenda o que é um mapa de serviço</h3>
+        <p>Aproveite o glossário e os pontos de partida do <span translate="no">musà</span> para elevar o serviço oferecido pelo educativo do seu museu.</p>
         {/* o bloco inteiro já é o link: o botão é só desenho (span), com o hover do bloco */}
         <span class="botao secundario botao-pequeno b-botao">Abrir glossário</span>
       </div>
       {modoGlossario === "celula" ? (
-      /* a célula de Práticas do mapa em repouso (Etapa fechada no modo etapa), com as mesmas classes e o mesmo CSS do mapa
+      /* a célula de Práticas do mapa como na visão geral (03/12/2026; antes a Etapa fechada, que tinha ficado para trás do mapa),
+         com as mesmas classes e o mesmo CSS do mapa
          (src/styles/mapa-celula.css): o que mudar lá muda aqui. Decorativa (o link já diz para onde vai) */
-      <div class="celula-g mapa" data-modo="etapa" aria-hidden="true" data-tracado="700" data-entre="450" data-pausa="2600" data-giz="sim" data-volta="28">
+      <div class="celula-g mapa" data-modo="inteiro" aria-hidden="true" data-tracado="700" data-entre="450" data-pausa="2600" data-giz="sim" data-volta="28">
         {/* giz: o mesmo filtro do caminho do Nível de desafio no mapa */}
         <svg class="circulo-defs" width="0" height="0"><filter id="circulo-giz" color-interpolation-filters="sRGB">
           <feTurbulence type="fractalNoise" baseFrequency="0.3" numOctaves="2" seed="3" result="ondula" />
@@ -125,10 +124,10 @@ const pensamentos = etapas.flatMap(frasesDe); // uma frase por cartão, como no 
           <feComposite in="borda" in2="mascara" operator="in" />
         </filter></svg>
         <div class="etapa">
-          <div class={`camada camada-${celula.tipo === "boa" ? "boas" : "evitar"}`}>
+          <div class="camada camada-praticas">
             <ul class="praticas">
               {celula.praticas.map((p) => (
-                <li class="pratica" data-tipo={celula.tipo}>
+                <li class="pratica" data-tipo={p.tipo}>
                   <span class="marcador" aria-hidden="true"></span>
                   <span class="pratica-titulo">{p.titulo.map((t) => t.termo ? <mark data-termo={t.termo}>{t.texto}<svg class="circulo"><path pathLength="1" /></svg></mark> : <span>{t.texto}</span>)}</span>
                   <span class="pratica-funcao"><span>{p.funcao}</span></span>
@@ -846,6 +845,14 @@ const pensamentos = etapas.flatMap(frasesDe); // uma frase por cartão, como no 
   /* apertar em qualquer parte do bloco aperta o botão (o bloco é o link) */
   .b-glossario:active .b-botao, .b-imprimir:active .b-botao { scale: 0.97; }
   @media (min-width: 641px) { .b-glossario[data-glossario="celula"] .b-botao { position: absolute; left: 28px; bottom: 28px; margin: 0; } }
+  /* brilho (03/12/2026): enquanto o bloco está ativo, uma faixa de luz passa de um lado ao outro, de tempos em tempos,
+     para dizer que o bloco inteiro é clicável. Só no ativo (os inativos ficam parados); some com o estado. */
+  .b-glossario::before { content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none; opacity: 0;
+    background: linear-gradient(105deg, transparent 40%, color-mix(in oklab, white 38%, transparent) 50%, transparent 60%) no-repeat;
+    background-size: 250% 100%; background-position: 150% 0; transition: opacity var(--estado-ms, 500ms) ease; }
+  .bento[data-regendo]:not([data-unico]) > .b-glossario[data-ativo]::before { opacity: 1; animation: brilho 3.2s var(--ease-in-out) 0.6s infinite; }
+  @keyframes brilho { 0% { background-position: 150% 0; } 40%, 100% { background-position: -50% 0; } }
+  @media (prefers-reduced-motion: reduce) { .b-glossario::before { display: none; } }
   /* a célula vem de src/styles/mapa-celula.css (a mesma do mapa); aqui só o recorte (largura da coluna em repouso,
      fundo e linhas da Etapa fechada, degradê embaixo), o borrado e os termos que acendem */
   .celula-g { --celula-desfoque: 0px; --celula-altura: 264px; --celula-fade: 90%;

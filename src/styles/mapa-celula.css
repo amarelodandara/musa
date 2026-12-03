@@ -21,3 +21,15 @@
 /* nas fechadas também aparecem as Ações do professor e os pontos de contato (23/11/2026), em pills menores */
 .mapa[data-modo="etapa"] .etapa:not([data-aberta]) .etiquetas { gap: 4px; }
 .mapa[data-modo="etapa"] .etapa:not([data-aberta]) .etiquetas li { padding: 2px 7px; gap: 0.35em; font-size: var(--tamanho-2xs); border-radius: 10px; }
+
+/* Práticas na visão geral (nenhuma Etapa aberta; valores de /dev/praticas-geral, 25/11/2026): a Função em cima, numa etiqueta
+   neutro-100; as Boas práticas num fundo coral-50 que vai de borda a borda da coluna, sem espaço entre um fundo e o outro.
+   O espaço entre as Práticas vem do respiro de cada uma (não de gap); com fundo, a etiqueta clareia (neutro-50) e desce um pouco. */
+.mapa[data-modo="inteiro"] .praticas { gap: 0; margin: -10px -12px 0; }
+.mapa[data-modo="inteiro"] .pratica { grid-template-columns: 14px 1fr; column-gap: 6px; padding: 10px 12px; }
+.mapa[data-modo="inteiro"] .pratica[data-tipo="boa"] { padding-top: 12px; background: var(--coral-50); }
+.mapa[data-modo="inteiro"] .marcador { grid-row: 2; }
+.mapa[data-modo="inteiro"] .pratica-titulo { grid-row: 2; font-size: var(--tamanho-sm); font-weight: 500; line-height: 1.375; color: var(--texto-950); }
+.mapa[data-modo="inteiro"] .pratica-funcao { grid-row: 1; grid-column: 2; justify-self: start; margin: 0 0 4px; padding: 0 6px; border-radius: 2px;
+  background: var(--neutro-100); font-size: var(--tamanho-xs); font-weight: 400; line-height: 1.5; letter-spacing: normal; color: var(--neutro-600); }
+.mapa[data-modo="inteiro"] .pratica[data-tipo="boa"] .pratica-funcao { background: var(--neutro-50); }
