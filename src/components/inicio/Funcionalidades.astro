@@ -881,6 +881,8 @@ const pensamentos = etapas.flatMap(frasesDe); // uma frase por cartão, como no 
   .b-imprimir .b-texto h3 { font-size: var(--tamanho-xl); }
   .b-imprimir .b-texto p { max-width: 28rem; }
   .b-imprimir .b-botao { align-self: center; }
+  /* com tudo maior, o topo respira mais: 56px em vez dos 28px dos outros blocos (no celular segue o padrão) */
+  @media (min-width: 641px) { .b-imprimir { padding-top: 56px; } }
   .folhas { --folha-l: min(640px, 50cqw); --abre-ms: 700ms; --fecha-ms: 450ms; container-type: inline-size; position: relative; flex: none;
     min-height: calc(var(--folha-l) * 0.98 + 40px); margin: 0 -28px -28px; }
   .folha { --x: 0px; --r: 0deg; --tam: 1; --y: 0px;
