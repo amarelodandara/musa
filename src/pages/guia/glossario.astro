@@ -8,6 +8,8 @@ import { GLOSSARIO } from "../../lib/guia";
 import FuncoesNoMapa from "../../components/guia/FuncoesNoMapa.astro";
 // 03/12/2026, lançamento: o glossário é a única página do Guia na navegação. O menu ao lado tem só ele e as seções dele
 // (sem os guias nem o Leia mais), sem migalhas e sem o índice de pílulas; a seção "De onde vem o conteúdo" saiu do texto.
+// "Etapas / Colunas": a segunda parte (o nome da peça no mapa) fica mais leve (span .termo-par no template)
+const partes = (nome: string) => { const [a, ...b] = nome.split(" / "); return { a, b: b.join(" / ") }; };
 const soGlossario = [{ slug: GLOSSARIO.slug, titulo: GLOSSARIO.titulo, icone: GLOSSARIO.icone, href: "/guia/glossario" }];
 ---
 <Guia titulo="Glossário" atual="glossario" paginas={soGlossario} migalhasProprias={[]} leiaMais={false} rotuloMenu="Seções do glossário">
@@ -26,7 +28,7 @@ const soGlossario = [{ slug: GLOSSARIO.slug, titulo: GLOSSARIO.titulo, icone: GL
       <dl class="termos">
         {s.termos.map((t) => (
           <div class="termo" id={t.id}>
-            <dt><a href={`#${t.id}`}>{t.nome}</a></dt>
+            <dt><a href={`#${t.id}`}>{partes(t.nome).a}{partes(t.nome).b && <span class="termo-par"> / {partes(t.nome).b}</span>}</a></dt>
             {t.paragrafos.map((p) => <dd set:html={p} />)}
             {/* os subtermos, embaixo do termo a que pertencem (cada um com a sua âncora, /guia/glossario#fase) */}
             {t.subtermos.length > 0 && (
@@ -102,6 +104,7 @@ const soGlossario = [{ slug: GLOSSARIO.slug, titulo: GLOSSARIO.titulo, icone: GL
   .termo dt { margin: 0 0 var(--gn-termo-depois); font-family: var(--gn-termo-fonte); font-size: var(--gn-termo-tamanho); font-weight: var(--gn-termo-peso);
     letter-spacing: var(--gn-termo-tracking); line-height: var(--gn-termo-entrelinha); }
   .termo dt a { color: var(--gn-termo-cor); text-decoration: none; }
+  .termo-par { font-weight: 400; color: var(--carmim-400); } /* "/ Colunas", "/ Linhas": mais leve que o nome */
   .termo dt a:hover, .termo dt a[data-forcar-hover] { text-decoration: underline; text-underline-offset: 3px; }
   .termo dd { margin: 0; font-family: var(--gn-texto-fonte); font-size: var(--gn-texto-tamanho); font-weight: var(--gn-texto-peso); color: var(--gn-texto-cor);
     letter-spacing: var(--gn-texto-tracking); line-height: var(--gn-texto-entrelinha); text-wrap: pretty; }

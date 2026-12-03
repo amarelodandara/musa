@@ -12,7 +12,7 @@ const canais = [...new Set(pontosContato.map((p) => p.canal))];
 
 // Bloco "Glossário": termos do mapa tirados do glossário público (src/data/glossario.md, o mesmo de /guia/glossario),
 // termos principais ou subtermos, com a primeira frase de cada definição
-// pela âncora, que não muda quando o nome muda (03/12/2026: Etapa virou "Colunas / Etapas", Camada virou "Linhas / Conteúdo")
+// pela âncora, que não muda quando o nome muda (03/12/2026: Etapa virou "Etapas / Colunas", Camada virou "Conteúdo / Linhas")
 const TERMOS = ["etapa", "fase", "camada", "pratica", "ponto-de-contato"];
 const todosTermos = gruposGlossario.flatMap((g) => g.termos.flatMap((t) => [t, ...t.subtermos]));
 const termos = TERMOS.map((id) => {
