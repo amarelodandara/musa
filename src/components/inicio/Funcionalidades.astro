@@ -883,11 +883,14 @@ const pensamentos = etapas.flatMap(frasesDe); // uma frase por cartão, como no 
   .b-imprimir .b-botao { align-self: center; margin-top: 28px; } /* um pouco mais longe do texto que nos outros blocos (16px) */
   /* com tudo maior, o topo respira mais: 56px em vez dos 28px dos outros blocos (no celular segue o padrão) */
   /* e as folhas sobem para perto do texto (os rótulos em giz ficam nas laterais, longe do botão) */
-  @media (min-width: 641px) { .b-imprimir { padding-top: 56px; } .folhas { margin-top: -40px; } }
+  @media (min-width: 641px) { .b-imprimir { padding-top: 56px; } }
   .folhas { --folha-l: min(640px, 50cqw); --abre-ms: 700ms; --fecha-ms: 450ms; container-type: inline-size; position: relative; flex: none;
-    min-height: calc(var(--folha-l) * 0.98 + 40px); margin: 0 -28px -28px; }
+    /* altura medida das folhas abertas (giradas): de 0,392 L acima do centro (canto da A2) a 0,399 L abaixo (pé da A2).
+       --cy = o centro, com 12px de folga em cima; embaixo, 40px para a sombra. Sem folga sobrando entre o botão e as folhas. */
+    --cy: calc(var(--folha-l) * 0.4 + 12px);
+    height: calc(var(--folha-l) * 0.8 + 52px); margin: 0 -28px -28px; }
   .folha { --x: 0px; --r: 0deg; --tam: 1; --y: 0px;
-    position: absolute; left: 50%; top: 56%; width: calc(var(--folha-l) * var(--tam)); aspect-ratio: 297 / 210;
+    position: absolute; left: 50%; top: var(--cy); width: calc(var(--folha-l) * var(--tam)); aspect-ratio: 297 / 210;
     translate: calc(-50% + var(--x)) calc(-50% + var(--y)); rotate: var(--r); transform-origin: 50% 160%;
     border-radius: 3px; background: var(--neutro-50); box-shadow: 0 0 0 1px var(--neutro-300), 0 10px 28px -12px rgb(0 0 0 / 0.28);
     overflow: hidden; transition: translate var(--fecha-ms) var(--ease-out), rotate var(--fecha-ms) var(--ease-out); }
@@ -905,9 +908,12 @@ const pensamentos = etapas.flatMap(frasesDe); // uma frase por cartão, como no 
   .folhas-giz { position: absolute; }
   /* em cima das folhas abertas, apontando para baixo: a A4 sobre a ponta esquerda da dela, a A2 sobre a ponta direita */
   .folha-giz { position: absolute; width: 130px; height: 90px; overflow: visible; pointer-events: none; z-index: 3;
-    top: calc(56% - var(--folha-l) * 0.354 - 92px); }
-  .folha-giz[data-formato="a4"] { left: calc(50% - var(--folha-l) * 0.64 - 104px); }
-  .folha-giz[data-formato="a2"] { left: calc(50% + var(--folha-l) * 0.6 - 26px); }
+    --folga: 6px; }
+  /* posição calculada (03/12/2026): a ponta da seta (no svg, x 104 na A4 e 26 na A2, y 79) pousa a --folga da borda de cima da
+     folha aberta, já girada em volta do transform-origin (50% 160%). A4 (0,8 L, -6°, 14px abaixo): a 25% da borda, em
+     (-0,613 L, +14px - 0,257 L) do centro. A2 (L, 5°): a 75% da borda, em (+0,568 L, -0,327 L). */
+  .folha-giz[data-formato="a4"] { left: calc(50% - var(--folha-l) * 0.613 - 104px); top: calc(var(--cy) + 14px - var(--folha-l) * 0.257 - 79px - var(--folga)); }
+  .folha-giz[data-formato="a2"] { left: calc(50% + var(--folha-l) * 0.568 - 26px); top: calc(var(--cy) - var(--folha-l) * 0.327 - 79px - var(--folga)); }
   .folha-giz text { font: 600 26px/1 var(--fonte-dm-sans); fill: var(--carmim-600); clip-path: inset(0 100% 0 0); transition: clip-path 150ms ease; }
   .folha-giz path { fill: none; stroke: var(--carmim-600); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round;
     stroke-dasharray: 1 2; stroke-dashoffset: 1.05; transition: stroke-dashoffset 150ms ease; }
@@ -924,7 +930,7 @@ const pensamentos = etapas.flatMap(frasesDe); // uma frase por cartão, como no 
   :is(.b-imprimir[data-ativo], .bento:not([data-regendo]) .b-imprimir, .bento[data-unico] .b-imprimir) .folha-giz[data-formato="a2"] text { transition-delay: 1120ms; }
   @media (prefers-reduced-motion: reduce) { .folha, .folha-giz text, .folha-giz path { transition: none !important; } }
   @media (max-width: 900px) { .folhas { --folha-l: 52cqw; } }
-  @media (max-width: 640px) { .folhas { min-height: 240px; margin-inline: -24px; --folha-l: 60cqw; } .folha-giz { display: none; } }
+  @media (max-width: 640px) { .folhas { margin-inline: -24px; --folha-l: 60cqw; } .folha-giz { display: none; } }
 
   @media (max-width: 1080px) {
     .bento { grid-template-columns: repeat(2, 1fr); }
