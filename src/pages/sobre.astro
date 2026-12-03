@@ -54,21 +54,25 @@ const PESSOAS = [
       de propósito (sem listar fontes nem método, ainda em revisão nesta fase do projeto). */}
   <section class="topicos" aria-label="Sobre o musá">
     <div class="topico">
+      <span class="topico-n" aria-hidden="true">01</span>
       <h2 id="sobre-escola">Por que a visita escolar</h2>
       <p>A excursão da escola é também o tipo de visita que os museus mais recebem e melhor conhecem. Por isso o <span translate="no">musá</span> começa por ela.</p>
       <p>Do ponto de vista da escola, a visita não começa na porta. Começa quando o professor procura um museu e termina, quando termina, depois que a turma volta para a sala de aula. É nesse antes e nesse depois que muitas visitas se perdem.</p>
     </div>
     <div class="topico">
+      <span class="topico-n" aria-hidden="true">02</span>
       <h2 id="sobre-quem-usa">Para quem é</h2>
       <p>Para quem cuida da visita escolar no museu: o educativo, a coordenação, o agendamento e quem recebe a turma na porta.</p>
       <p>Cada equipe encontra no mapa as etapas que envolvem a sua função e pode levar só esse recorte para a reunião.</p>
     </div>
     <div class="topico">
+      <span class="topico-n" aria-hidden="true">03</span>
       <h2 id="sobre-conteudo">De onde vem o conteúdo</h2>
       <p>O conteúdo do mapa reúne referências da museologia e da educação em museus, conversas com quem trabalha na área e a nossa experiência com design de serviço.</p>
       <p>É um ponto de partida, não uma palavra final: o mapa segue em construção e muda conforme o projeto avança.</p>
     </div>
     <div class="topico">
+      <span class="topico-n" aria-hidden="true">04</span>
       <h2 id="sobre-aberto">Gratuito e aberto</h2>
       <p>O <span translate="no">musá</span> é gratuito, aberto a qualquer equipe e não pede cadastro.</p>
       <p>Use o mapa no navegador ou imprima para a parede da sala. O código e o conteúdo são abertos para quem quiser adaptar.</p>
@@ -123,7 +127,7 @@ const PESSOAS = [
   .sobre {
     --secao-espaco: 96px; --borda: var(--carmim-300); --borda-interna: var(--carmim-200); --linha: 0.5px;
     /* --margem: da borda da página até a guia; --respiro: da guia até o texto */
-    --margem: clamp(16px, 3vw, 40px); --respiro: 42px;
+    --margem: clamp(16px, 3vw, 40px); --respiro: clamp(42px, 8vw, 128px); /* respiro maior (03/12/2026): texto menos largo */
     position: relative; max-width: 1360px; margin: 0 auto; padding: 0 var(--margem) var(--secao-espaco);
   }
   /* o conteúdo fica dentro das guias, com respiro */
@@ -166,7 +170,7 @@ const PESSOAS = [
   :global(html:has(main.sobre)) { overflow-x: clip; }
 
   /* topo: título grande e a abertura, à esquerda, com o mesmo respiro do resto da página */
-  .sobre-topo { padding: calc(var(--secao-espaco) * 0.75) 0 0; max-width: 880px; }
+  .sobre-topo { padding: calc(var(--secao-espaco) * 0.75) 0 0; } /* larguras no h1 (22ch) e na abertura (52ch); o max-width de 880 encolhia o título com o respiro maior */
   .sobre-topo h1 { margin: 0 0 20px; max-width: 22ch; font-size: var(--tamanho-4xl); font-weight: 600; line-height: 1.1; letter-spacing: -0.01em; text-wrap: balance; }
   .sobre-abertura { margin: 0; max-width: 52ch; font-size: var(--tamanho-lg); line-height: 1.45; color: var(--texto-700); text-wrap: pretty;
     -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
@@ -178,8 +182,10 @@ const PESSOAS = [
     -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
   /* tópicos: grade 2×2, sem bordas, título carmim (xl) e texto em cada célula */
   .topicos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 72px 128px; padding: var(--secao-espaco) 0 0; }
-  .topico h2 { margin: 0 0 16px; font-size: var(--tamanho-xl); font-weight: 600; color: var(--carmim-800); text-wrap: balance; }
-  .topico p { margin: 0; max-width: 52ch; font-size: var(--tamanho-md); line-height: 1.6; color: var(--texto-900); text-wrap: pretty; }
+  /* título de cada tópico como o de uma Etapa do mapa (03/12/2026): número pequeno e claro em cima, nome em Inter 500, sem carmim */
+  .topico-n { display: block; margin-bottom: 6px; color: var(--texto-400); font-family: var(--fonte-inter); font-size: var(--tamanho-xs); font-weight: 300; line-height: 1; font-variant-numeric: tabular-nums; }
+  .topico h2 { margin: 0 0 12px; font-family: var(--fonte-inter); font-size: var(--tamanho-md); font-weight: 500; line-height: 1.2; color: var(--texto-950); text-wrap: balance; }
+  .topico p { margin: 0; max-width: 44ch; font-size: var(--tamanho-md); line-height: 1.6; color: var(--texto-900); text-wrap: pretty; }
   .topico p + p { margin-top: 16px; }
   .secao-texto { max-width: 56ch; font-size: var(--tamanho-md); line-height: 1.6; color: var(--texto-900); }
   .secao-texto p { margin: 0; text-wrap: pretty; }
