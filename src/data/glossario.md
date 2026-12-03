@@ -8,10 +8,10 @@ Sem subtermos (03/12/2026): todo termo é "### ", no mesmo nível. ("#### " aind
 
 ## O mapa
 
-### Etapas / Colunas {#etapa}
+### Etapas {#etapa}
 Cada coluna é uma etapa: um passo da visita do ponto de vista da escola, como *Descoberta do museu* ou *Criação de vínculo*. Cada etapa pertence a uma fase.
 
-### Conteúdo / Linhas {#camada}
+### Conteúdo {#camada}
 Cada linha do mapa mostra um tipo de conteúdo ao longo de todas as etapas: o que o professor faz, o quanto cada etapa o desafia, por onde a escola encontra o museu e o que o museu pode fazer. Leia uma linha de ponta a ponta para acompanhar um mesmo assunto do começo ao fim da visita.
 
 ### Célula
