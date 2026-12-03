@@ -13,7 +13,8 @@ const soGlossario = [{ slug: GLOSSARIO.slug, titulo: GLOSSARIO.titulo, icone: GL
 <div class="glossario">
   <h1>As palavras do mapa, explicadas</h1>
   {/* abertura (03/12/2026): o mesmo convite do bloco do glossário na página inicial ("Entenda o que é um mapa de serviço") */}
-  <p class="glossario-abertura">O mapa de serviço tem um vocabulário próprio, que vem do design de serviço e nem sempre é o do dia a dia do museu. Entenda cada palavra antes de abrir o mapa e use este glossário para que toda a equipe, do educativo à recepção, fale a mesma língua ao conversar sobre a visita escolar.</p>
+  <p class="glossario-abertura">O <span translate="no">musá</span> usa a base de um mapa de serviço e adiciona um vocabulário próprio pra explicar a jornada de visitação escolar no museu. São muitas palavras que não fazem parte do dia a dia do museu e conhecê-las pode mudar como o seu museu atende os visitantes.</p>
+  <p class="glossario-abertura">Consulte esse glossário sempre que necessário e divulgue o material no seu time para que todos falem a mesma língua ao conversarem sobre a visita escolar.</p>
 
   {secoes.map((s) => (
     <section aria-labelledby={s.id}>
@@ -57,7 +58,8 @@ const soGlossario = [{ slug: GLOSSARIO.slug, titulo: GLOSSARIO.titulo, icone: GL
   /* o mesmo título dos guias (src/styles/guia-texto.css) */
   .glossario h1 { margin: 0 0 16px; font-size: var(--glo-titulo-tamanho); font-weight: 600; letter-spacing: -0.025em; line-height: 1; }
   .glossario[data-sem-indice] .glossario-indice { display: none; }
-  .glossario-abertura { margin: 0 0 40px; max-width: 60ch; font-size: var(--tamanho-lg); line-height: 1.5; color: var(--texto-700); text-wrap: pretty; }
+  .glossario-abertura { margin: 0 0 16px; max-width: 60ch; font-size: var(--tamanho-lg); line-height: 1.5; color: var(--texto-700); text-wrap: pretty; }
+  .glossario-abertura:last-of-type { margin-bottom: 40px; }
   .glossario-indice ul { display: flex; flex-wrap: wrap; gap: 8px; margin: 24px 0 8px; padding: 0; list-style: none; }
   .glossario-indice li { margin: 0; }
   .glossario-indice a { display: inline-block; padding: 6px 12px; border-radius: var(--glo-indice-raio); border: 1px solid var(--glo-indice-borda); background: var(--glo-indice-fundo);
