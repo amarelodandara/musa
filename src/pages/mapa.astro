@@ -112,11 +112,15 @@ const grupos = FASES.map((f) => ({ ...f, n: etapas.filter((e) => e.fase === f.no
                 <h2 id={`t-${e.id}`} class="etapa-nome"><button type="button" class="etapa-abrir" data-ir={i}>{e.nome}</button></h2>
               </div>
             </header>
+            {/* Fase da Etapa, só para o leitor de tela (a faixa das Fases é escondida dele) — T08, 04/12/2026 */}
+            <p class="so-leitor">Fase: {rotuloFase(e.fase)}</p>
             <div class="camada camada-acoes" data-camada="acoes">
-              {/* sem título na célula: o rótulo da linha, à esquerda, já diz "Ações do professor" */}
+              {/* título da célula (camada-rotulo): visível só no celular, onde a coluna de rótulos some; nas outras larguras, só para o leitor de tela (T08) */}
+              <p class="camada-rotulo">Ações do professor</p>
               {e.acoesEscola ? <p>{e.acoesEscola}</p> : <p class="vazio">Sem registro</p>}
             </div>
             <div class="camada camada-sentimentos" data-camada="sentimentos">
+              <p class="camada-rotulo">Nível de desafio{nv && `: ${DESAFIOS[nv].nome}`}</p>
               {nv ? (
                 <div class="desafio" data-nivel={nv}>
                   <button type="button" class="desafio-avatar" aria-label={`Desafio ${DESAFIOS[nv].nome.toLowerCase()}`}
@@ -128,6 +132,7 @@ const grupos = FASES.map((f) => ({ ...f, n: etapas.filter((e) => e.fase === f.no
             </div>
             {/* células sem título: o rótulo da linha, à esquerda, já diz o que é */}
             <div class="camada camada-pontos" data-camada="pontos">
+              <p class="camada-rotulo">Pontos de contato</p>
               {d.pontos.length ? (
                 <ul class="etiquetas">
                   {[...new Set(d.pontos.map((p) => p.canal))].map((canal) => {
@@ -138,6 +143,7 @@ const grupos = FASES.map((f) => ({ ...f, n: etapas.filter((e) => e.fase === f.no
               ) : <p class="vazio">Sem registro</p>}
             </div>
             <div class="camada camada-praticas" data-camada="praticas">
+              <p class="camada-rotulo">Práticas</p>
               {praticasDaEtapa(d).length ? (
                 <ul class="praticas">
                   {praticasDaEtapa(d).map((p) => (
@@ -479,7 +485,12 @@ const grupos = FASES.map((f) => ({ ...f, n: etapas.filter((e) => e.fase === f.no
 
 
   /* celular: sempre uma Etapa aberta, uma coluna na tela (sem o ×) */
+  /* títulos das células (T08): escondidos na tela larga, onde a coluna de rótulos já diz; o leitor de tela sempre ouve */
+  .so-leitor, .camada-rotulo { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
   @media (max-width: 760px) {
+    .mapa .camada-rotulo { position: static; width: auto; height: auto; margin: 0 0 6px; overflow: visible; clip-path: none; white-space: normal;
+      font-size: var(--tamanho-xs); font-weight: 500; color: var(--texto-600); }
+    .mapa .camada-sentimentos .camada-rotulo { padding: 12px 12px 0; }
     .etapa-fechar { display: none; }
     .mapa-rolagem { overflow-x: hidden; }
     .mapa-grade, .mapa[data-modo] .mapa-grade { grid-template-columns: 0 100%; }
