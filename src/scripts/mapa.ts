@@ -11,7 +11,7 @@ const topo = raiz.querySelector(".mapa-topo") as HTMLElement;
 const celular = matchMedia("(max-width: 760px)");
 
 // Vitrine (?vitrine): o mapa dentro do bloco da página inicial. Não rola sozinho (a roda do mouse passa para a página) e os links abrem fora do quadro.
-// Impressão (?impressao=a1|a2|a4, &fase=1|2|3): a folha dos PDFs (scripts/pdfs.mjs). Também não guarda nada.
+// Impressão (?impressao=a2|a4, &fase=1|2|3): a folha dos PDFs (scripts/pdfs.mjs). Também não guarda nada.
 const impressao = new URLSearchParams(location.search).get("impressao");
 const vitrine = new URLSearchParams(location.search).has("vitrine") || !!impressao;
 if (impressao) document.documentElement.dataset.impressao = impressao;

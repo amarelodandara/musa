@@ -5,15 +5,14 @@
 // linhas de Etapa, Ações do professor e Nível de desafio iguais às da tela e, abaixo, uma linha pautada até o fim da
 // folha para a equipe escrever. Aqui só se monta a folha: o mapa entra num quadro do tamanho do papel dividido pela
 // escala e é ampliado de volta (assim o texto fica do tamanho certo para cada papel).
-//   a1 → uma folha A1 paisagem, a jornada inteira
 //   a2 → uma folha A2 paisagem, a jornada inteira
 //   a4 → três páginas A4 paisagem, uma por Fase
 export function getStaticPaths() {
-  return ["a1", "a2", "a4"].map((formato) => ({ params: { formato } }));
+  return ["a2", "a4"].map((formato) => ({ params: { formato } }));
 }
-const { formato } = Astro.params as { formato: "a1" | "a2" | "a4" };
+const { formato } = Astro.params as { formato: "a2" | "a4" };
 // papel em mm; escala = quanto o mapa é ampliado no papel (maior = letra maior, menos espaço)
-const PAPEL = { a1: { w: 841, h: 594, escala: 1.5 }, a2: { w: 594, h: 420, escala: 1.1 }, a4: { w: 297, h: 210, escala: 0.8 } }[formato];
+const PAPEL = { a2: { w: 594, h: 420, escala: 1.1 }, a4: { w: 297, h: 210, escala: 0.8 } }[formato];
 const PX = 96 / 25.4;
 const larg = (PAPEL.w * PX) / PAPEL.escala, alt = (PAPEL.h * PX) / PAPEL.escala;
 const folhas = formato === "a4" ? [1, 2, 3].map((f) => `/mapa?impressao=a4&fase=${f}`) : [`/mapa?impressao=${formato}`];

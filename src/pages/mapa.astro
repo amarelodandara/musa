@@ -50,7 +50,7 @@ const grupos = FASES.map((f) => ({ ...f, n: etapas.filter((e) => e.fase === f.no
     <ControlesMapa client:load funcoes={funcoes.map((f) => ({ id: f.id, nome: f.nome }))} totalEtapas={etapas.length}
       etapas={etapas.map((e) => ({ id: e.id, nome: e.nome, fase: rotuloFase(e.fase) }))} />
   </header>
-  {/* só na impressão (?impressao=a1|a2|a4, que gera os PDFs): marca e título no alto da folha */}
+  {/* só na impressão (?impressao=a2|a4, que gera os PDFs): marca e título no alto da folha */}
   <header class="impressao-topo" aria-hidden="true">
     <img src="/brand/assets/musa-lockup-crimson.svg" alt="" width="141" height="40" />
     <div><p class="impressao-titulo">Mapa da Visita</p><p class="impressao-sub">A visita escolar do ponto de vista da escola: antes, durante e depois do dia no museu.<span class="impressao-fase"></span></p></div>
@@ -455,7 +455,7 @@ const grupos = FASES.map((f) => ({ ...f, n: etapas.filter((e) => e.fase === f.no
 
 
 
-  /* Impressão (?impressao=a1|a2|a4; scripts/pdfs.mjs abre assim e salva o PDF): o próprio mapa sem Etapa aberta, com as
+  /* Impressão (?impressao=a2|a4; scripts/pdfs.mjs abre assim e salva o PDF): o próprio mapa sem Etapa aberta, com as
      linhas de Etapa, Ações do professor e Nível de desafio iguais às da tela; abaixo delas, uma linha pautada até o fim
      da folha para a equipe escrever. A folha tem o tamanho da janela (o script acerta a janela ao papel). */
   .impressao-topo, .rotulo-notas, .camada-notas { display: none; }

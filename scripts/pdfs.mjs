@@ -7,7 +7,8 @@ import { chromium } from "playwright";
 
 const PORTA = 4398;
 const BASE_PRONTA = process.env.BASE;
-const FORMATOS = { a1: [841, 594], a2: [594, 420], a4: [297, 210] };
+// 04/12/2026: o A1 saiu (só A2 e A4, como em /baixar)
+const FORMATOS = { a2: [594, 420], a4: [297, 210] };
 const DESTINO = new URL("../public/arquivos/", import.meta.url);
 mkdirSync(DESTINO, { recursive: true });
 
@@ -19,7 +20,7 @@ if (!base) {
   preview = spawn("npx", ["astro", "preview", "--port", String(PORTA)], { stdio: "ignore" });
   base = `http://127.0.0.1:${PORTA}`;
   for (let i = 0; ; i++) {
-    try { if ((await fetch(base + "/imprimir/a1")).ok) break; } catch {}
+    try { if ((await fetch(base + "/imprimir/a2")).ok) break; } catch {}
     if (i > 60) throw new Error("O preview não subiu.");
     await new Promise((r) => setTimeout(r, 500));
   }
