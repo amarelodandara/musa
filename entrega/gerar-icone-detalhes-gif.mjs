@@ -6,7 +6,7 @@
 //   2. pequeno: só o ícone, sem moldura, 3 anéis (RING_PRESETS.pequeno, o da barra de navegação e do favicon)
 //   3. menor ainda: o ícone com 2 anéis (mesma pupila e espessura do pequeno)
 // Empilhados, cada peça esconde por inteiro as de trás (os vazados da peça da frente continuam transparentes, sem
-// mostrar o carmim de trás). O loop: empilhados (só o completo à vista) → abrem → seguram → voltam.
+// mostrar o carmim de trás). Roteiro do loop mais abaixo.
 // GIF só tem transparência de 1 bit: a borda suavizada é misturada com a cor do slide (MATTE).
 // Uso: node entrega/gerar-icone-detalhes-gif.mjs  (precisa de python3 com Pillow)
 import fs from "node:fs";
@@ -35,24 +35,35 @@ const PECAS = [
 // fila centrada pelos quadrados dos tiles; a moldura do completo sobra para fora do quadrado dele
 const largura = PECAS.length * LADO + (PECAS.length - 1) * VAO;
 const cxDestino = PECAS.map((_, i) => (W - largura) / 2 + LADO / 2 + i * (LADO + VAO));
-const cxPilha = cxDestino[1]; // empilhados no lugar do do meio
-
-const T = { pilha: 1.0, abre: 1.2, escalona: 0.12, fila: 2.8, fecha: 1.1 };
-const LOOP = T.pilha + T.abre + T.escalona + T.fila + T.fecha + T.escalona;
+// Roteiro (s): o completo aparece sozinho no lugar dele (à esquerda da fila) e fica parado o tempo todo; o de 3 anéis
+// sai de trás dele para o lugar do meio (levando o de 2 escondido atrás); depois o de 2 sai de trás do de 3 para a
+// direita. Seguram alinhados e voltam em leque, na ordem inversa: o de 2 para trás do de 3, os dois para trás do
+// completo. O completo some e o loop recomeça.
+const T = { vazio: 0.3, aparece: 0.5, sozinho: 0.6, sai: 0.9, entre: 0.25, fila: 2.6, volta: 0.8, junto: 0.6, some: 0.4 };
+const M = {}; // marcos
+M.sai1 = T.vazio + T.aparece + T.sozinho;
+M.sai2 = M.sai1 + T.sai + T.entre;
+M.volta2 = M.sai2 + T.sai + T.fila;
+M.volta1 = M.volta2 + T.volta + T.entre;
+M.some = M.volta1 + T.volta + T.junto;
+const LOOP = M.some + T.some;
 function bezier(x1, y1, x2, y2) {
   const c = (a, b, t) => 3 * a * t * (1 - t) ** 2 + 3 * b * t * t * (1 - t) + t ** 3;
   return (x) => { let lo = 0, hi = 1; for (let k = 0; k < 40; k++) { const m = (lo + hi) / 2; c(x1, x2, m) < x ? lo = m : hi = m; } return c(y1, y2, (lo + hi) / 2); };
 }
 const abre = bezier(0.23, 1, 0.32, 1), fecha = bezier(0.77, 0, 0.175, 1);
 const clamp = (v) => Math.min(1, Math.max(0, v));
-// a da frente sai primeiro e revela a de trás; na volta, a de trás volta primeiro e a da frente fecha a pilha
+const fase = (t, ini, dur, curva) => curva(clamp((t - ini) / dur));
+// avanço de cada trecho: 0 = atrás de quem está na frente, 1 = no lugar dele
+const passo1 = (t) => fase(t, M.sai1, T.sai, abre) - fase(t, M.volta1, T.volta, fecha); // completo → meio
+const passo2 = (t) => fase(t, M.sai2, T.sai, abre) - fase(t, M.volta2, T.volta, fecha); // meio → direita
 const cx = (i, t) => {
-  const p = PECAS[i], ordem = 2 - p.frente;
-  let k = abre(clamp((t - T.pilha - ordem * T.escalona) / T.abre));
-  const tf = t - (T.pilha + T.abre + T.escalona + T.fila) - (p.frente === 2 ? 1 : 0) * T.escalona;
-  if (tf > 0) k = 1 - fecha(clamp(tf / T.fecha));
-  return cxPilha + (cxDestino[i] - cxPilha) * k;
+  if (i === 0) return cxDestino[0];
+  const meio = cxDestino[0] + (cxDestino[1] - cxDestino[0]) * passo1(t);
+  return i === 1 ? meio : meio + (cxDestino[2] - cxDestino[1]) * passo2(t);
 };
+// o completo aparece e some só em opacidade, com um leve crescer (0,96 → 1)
+const surge = (t) => fase(t, T.vazio, T.aparece, abre) - fase(t, M.some, T.some, abre);
 
 const N = Math.round(LOOP * FPS);
 const tmp = fs.mkdtempSync("/tmp/musa-icones-");
@@ -70,7 +81,10 @@ await Promise.all(Array.from({ length: N }, async (_, f) => {
       mascaras += `<mask id="m${k}" maskUnits="userSpaceOnUse" x="0" y="0" width="${W}" height="${H}"><rect width="${W}" height="${H}" fill="#fff"/><rect x="${x - FOLGA}" y="${y - FOLGA}" width="${p.w + 2 * FOLGA}" height="${p.h + 2 * FOLGA}" fill="#000"/></mask>`;
       acc = `<g mask="url(#m${k})">${acc}</g>`;
     }
-    acc += `<svg x="${x}" y="${y}" width="${p.w}" height="${p.h}" viewBox="${p.bx} ${p.by} ${p.bw} ${p.bh}">${p.corpo}</svg>`;
+    let peca = `<svg x="${x}" y="${y}" width="${p.w}" height="${p.h}" viewBox="${p.bx} ${p.by} ${p.bw} ${p.bh}">${p.corpo}</svg>`;
+    if (p.frente === 2) { const o = surge(t), e = 0.96 + 0.04 * o, mx = x + p.w / 2, my = y + p.h / 2;
+      peca = `<g opacity="${o.toFixed(3)}" transform="translate(${mx} ${my}) scale(${e}) translate(${-mx} ${-my})">${peca}</g>`; }
+    acc += peca;
   });
   const s = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><defs>${mascaras}</defs>${acc}</svg>`;
   await sharp(Buffer.from(s)).ensureAlpha().extractChannel(3).png().toFile(`${tmp}/${String(f).padStart(4, "0")}.png`);
@@ -97,6 +111,6 @@ for f in sorted(glob.glob(dir + "/*.png")):
 q[0].save(saida, save_all=True, append_images=q[1:], duration=int(dur), loop=0, transparency=0, disposal=2, optimize=False)
 `, tmp, arquivo, String(1000 / FPS), COLORS.crimson, MATTE]);
 console.log(arquivo, N, "quadros,", LOOP.toFixed(2), "s,", (fs.statSync(arquivo).size / 1e6).toFixed(1) + " MB");
-for (const [nome, s] of [["fila", T.pilha + T.abre + T.escalona + 0.6], ["meio", T.pilha + 0.3]])
+for (const [nome, s] of [["fila", M.sai2 + T.sai + 0.5], ["meio", M.sai2 + 0.25]])
   await sharp(`${tmp}/${String(Math.round(s * FPS)).padStart(4, "0")}.png`).negate().flatten({ background: "#ffffff" }).toFile(`/tmp/musa-icones-${nome}.png`);
 fs.rmSync(tmp, { recursive: true });
