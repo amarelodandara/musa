@@ -38,7 +38,7 @@ let aberta = true;
 // Etapas à vista (o filtro de Etapas pode esconder algumas)
 const visiveis = () => etapas.filter((e) => !e.hidden);
 
-function abrirEtapa(i: number, { rolar = true } = {}) {
+function abrirEtapa(i: number, { rolar = true, instantaneo = false } = {}) {
   atual = Math.max(0, Math.min(etapas.length - 1, i));
   aberta = true;
   raiz.dataset.modo = "etapa";
@@ -63,7 +63,7 @@ function abrirEtapa(i: number, { rolar = true } = {}) {
       // a coluna dos rótulos fica presa à esquerda: a Etapa aberta para logo depois dela
       const rotulos = (raiz.querySelector(".rotulos") as HTMLElement).offsetWidth;
       const alvo = area.scrollLeft + (r.left - a.left) - rotulos;
-      area.scrollTo({ left: Math.max(0, alvo), behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+      area.scrollTo({ left: Math.max(0, alvo), behavior: instantaneo || matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
     });
   }
   requestAnimationFrame(desenharLinha);
@@ -122,7 +122,8 @@ function mostrarEtapas(ids: string[] | null) {
     f.hidden = n === 0;
     f.style.gridColumn = `span ${n || 1}`;
   });
-  if (aberta) abrirEtapa(atual, { rolar: false });
+  // a Etapa aberta (ou a que abre no lugar dela, se ficou escondida) vem para a vista (T02, 04/12/2026)
+  if (aberta) abrirEtapa(atual, { rolar: !vitrine });
   else requestAnimationFrame(desenharLinha);
 }
 
@@ -285,7 +286,9 @@ celular.addEventListener("change", () => { if (celular.matches && !aberta) abrir
 const pedido = new URLSearchParams(location.search);
 const doLink = etapas.findIndex((e) => "#" + e.dataset.etapa === location.hash);
 atual = doLink >= 0 ? doLink : 0;
-definirModo(doLink < 0 && pedido.get("modo") === "inteiro" ? "inteiro" : "etapa");
+// a Etapa do link vem para a vista, num pulo (T02, 04/12/2026: antes abria fora da tela, à direita)
+if (doLink < 0 && pedido.get("modo") === "inteiro") definirModo("inteiro");
+else abrirEtapa(atual, { rolar: !vitrine, instantaneo: true });
 
 // impressão: nenhuma Etapa aberta, todas lado a lado (ou só as de uma Fase, &fase=1|2|3, nas folhas A4)
 if (impressao) {
