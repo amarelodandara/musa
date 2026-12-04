@@ -46,8 +46,7 @@ const linha = `M${f1(pontos[0].x)} ${f1(pontos[0].y)} ` + pontos.slice(1).map((c
 }).join(" ");
 const descricaoGrafico = "Nível de desafio de cada etapa: " + pontos.map((p) => `${p.e.nome}, ${DESAFIOS[p.nivel].nome.toLowerCase()}`).join("; ") + ".";
 
-// Bloco "Imprimir": as duas versões do mapa (A4 e A2), com a prévia de cada PDF (public/arquivos/previa-*.png, feitas
-// por scripts/pdfs.mjs junto com os PDFs; as definitivas vêm depois). Paradas, uma quase em cima da outra; com o bloco
+// Bloco "Imprimir": as duas versões do mapa (A4 e A2), com a prévia de cada PDF (as imagens das versões finais do Figma, em public/arquivos/impressos). Paradas, uma quase em cima da outra; com o bloco
 // ativo, abrem em leque e um rótulo em giz aponta cada uma. A A4 fica na frente, à esquerda, e um pouco menor.
 const FOLHAS = [
   // versões finais impressas (Figma, seção "impressos", 03/12/2026): a capa da A4 (em pé) e o mapa da A2

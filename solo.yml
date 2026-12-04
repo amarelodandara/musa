@@ -30,7 +30,7 @@ processes:
     auto_restart: false
     restart_when_changed: []
     env: {}
-  PDFs (gerar):
+  PDFs (ver como gerar a partir do Figma):
     command: npm run pdfs
     working_dir: null
     auto_start: false

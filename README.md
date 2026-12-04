@@ -56,7 +56,7 @@ npx playwright install chromium
 | `npm run preview` | Serve o `dist/` localmente. |
 | `npm run conteudo` | Baixa a planilha, valida e grava `src/data/conteudo.json`. |
 | `npm run conteudo:checar` | Só valida a planilha, sem gravar nada. |
-| `npm run pdfs` | Faz o build, gera os PDFs do mapa em `public/arquivos/` e avisa se algum conteúdo transbordou. |
+| `npm run pdfs` | Monta os PDFs para baixar a partir dos PDFs exportados do Figma (sem argumentos, mostra como). |
 | `npm run marca` | Regera os SVGs da marca e a página de marca a partir da geometria. |
 
 Quem usa o [Solo](https://soloterm.com) tem esses mesmos comandos prontos em `solo.yml`.
@@ -70,18 +70,16 @@ Planilha do Google Sheets
         │  npm run conteudo   (baixa, valida e grava)
         ▼
 src/data/conteudo.json  ──►  commit  ──►  site estático
-        │
-        │  npm run pdfs
-        ▼
-public/arquivos/*.pdf
 ```
+
+Os PDFs para baixar (`public/arquivos/`) vêm das versões finais no Figma (página "impressos"), não da planilha: mudou o conteúdo, atualize o Figma e rode `npm run pdfs`.
 
 Para publicar uma mudança de conteúdo:
 
 1. Editar a planilha.
 2. `npm run conteudo:checar` e corrigir o que aparecer.
 3. `npm run conteudo` para gravar o JSON.
-4. `npm run pdfs` para atualizar os PDFs.
+4. Atualizar as folhas no Figma e os PDFs (`npm run pdfs`), se a mudança aparece neles.
 5. Conferir o diff, commitar e subir.
 
 Linhas que começam com `Exemplo:` e Práticas com Origem `Hipótese` ficam de fora. A planilha precisa estar compartilhada como "qualquer pessoa com o link pode ver". Os motivos estão no [ADR 0002](docs/adr/0002-conteudo-no-google-sheets.md) e no [ADR 0004](docs/adr/0004-pdfs-gerados-na-publicacao.md).

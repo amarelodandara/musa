@@ -19,7 +19,7 @@
     "marca": "node public/brand/export.mjs",
     "conteudo": "node scripts/conteudo.mjs",
     "conteudo:checar": "node scripts/conteudo.mjs --checar",
-    "pdfs": "node scripts/pdfs.mjs",
+    "pdfs": "swift scripts/pdfs-figma.swift",
     "rodape-olho": "node scripts/rodape-olho.mjs"
   },
   "devDependencies": {

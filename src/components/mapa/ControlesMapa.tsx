@@ -366,7 +366,7 @@ function Guia() {
           Imprimir da página inicial e a frase curta (03/12/2026) */}
       <section className="mt-4 overflow-hidden rounded-sm bg-neutro-100">
         <div className="h-36 px-4 pt-4" style={esmaece("linear-gradient(to bottom, black 55%, transparent)")}>
-          <img src="/arquivos/previa-a4.png" alt="" width="1403" height="992" loading="lazy" decoding="async"
+          <img src="/arquivos/impressos/a4-1.webp" alt="" width="1400" height="1980" loading="lazy" decoding="async"
             className="block w-full h-auto rounded-xs shadow-sm" />
         </div>
         <div className="px-4 pb-4">

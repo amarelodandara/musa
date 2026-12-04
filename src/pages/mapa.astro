@@ -466,7 +466,7 @@ const grupos = FASES.map((f) => ({ ...f, n: etapas.filter((e) => e.fase === f.no
 
 
 
-  /* Impressão (?impressao=a2|a4; scripts/pdfs.mjs abre assim e salva o PDF): o próprio mapa sem Etapa aberta, com as
+  /* Impressão (?impressao=a2|a4; usado pela antiga geração dos PDFs; os PDFs agora vêm do Figma): o próprio mapa sem Etapa aberta, com as
      linhas de Etapa, Ações do professor e Nível de desafio iguais às da tela; abaixo delas, uma linha pautada até o fim
      da folha para a equipe escrever. A folha tem o tamanho da janela (o script acerta a janela ao papel). */
   .impressao-topo, .rotulo-notas, .camada-notas { display: none; }
