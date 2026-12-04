@@ -44,6 +44,11 @@
       "source": "/guia/como-imprimir",
       "destination": "/guia/glossario",
       "permanent": true
+    },
+    {
+      "source": "/licenca",
+      "destination": "/sobre",
+      "permanent": true
     }
   ]
 }
