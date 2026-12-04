@@ -356,7 +356,7 @@ function Guia() {
         </div>
         <div className="px-4 pb-4">
           <h3 className="m-0 font-dm-sans text-md font-semibold tracking-[-0.01em] text-texto-900">Imprima o <span translate="no">musà</span> e leve para a sala de reunião</h3>
-          <p className="m-0 mt-1 mb-3 leading-snug text-texto-700 text-pretty">O mapa em A1, A2 ou A4, com espaço para a equipe escrever.</p>
+          <p className="m-0 mt-1 mb-3 leading-snug text-texto-700 text-pretty">O mapa em A2 ou A4, com espaço para a equipe escrever.</p>
           <a className={`${botao} px-3.5 no-underline`} href="/baixar">Baixar mapa</a>
         </div>
       </section>
