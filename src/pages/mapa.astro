@@ -46,12 +46,14 @@ const grupos = FASES.map((f) => ({ ...f, n: etapas.filter((e) => e.fase === f.no
         olho  → o ícone pequeno (3 anéis) que vira olho ao passar o mouse, como no resto do site (padrão)
         simbolo → o símbolo pequeno parado, com a moldura
         Em desenvolvimento, troque pelo endereço: /mapa?marca=simbolo ou /mapa?marca=olho (fica lembrado). */}
-    <div class="mapa-marca marca-olho"><MarcaNav soIcone tamanho="size-9" /></div>
-    <a class="mapa-marca marca-simbolo" href="/" aria-label="musá, página inicial"><img src="/brand/assets/musa-symbol-crimson-pequeno.svg" alt="" width="36" height="36" /></a>
-    {/* o nome da ferramenta, visível ao lado da marca: quem chega sabe o que está vendo */}
-    <h1 class="mapa-titulo">Mapa da Visita</h1>
     <ControlesMapa client:load funcoes={funcoesDoFiltro.map((f) => ({ id: f.id, nome: f.nome }))} totalEtapas={etapas.length}
-      etapas={etapas.map((e) => ({ id: e.id, nome: e.nome, fase: rotuloFase(e.fase) }))} />
+      etapas={etapas.map((e) => ({ id: e.id, nome: e.nome, fase: rotuloFase(e.fase) }))}>
+      {/* marca e nome entram na ilha, depois do botão da Introdução: o Tab segue a ordem da tela (T17, 04/12/2026) */}
+      <div class="mapa-marca marca-olho"><MarcaNav soIcone tamanho="size-9" /></div>
+      <a class="mapa-marca marca-simbolo" href="/" aria-label="musá, página inicial"><img src="/brand/assets/musa-symbol-crimson-pequeno.svg" alt="" width="36" height="36" /></a>
+      {/* o nome da ferramenta, visível ao lado da marca: quem chega sabe o que está vendo */}
+      <h1 class="mapa-titulo">Mapa da Visita</h1>
+    </ControlesMapa>
   </header>
   {/* só na impressão (?impressao=a2|a4, que gera os PDFs): marca e título no alto da folha */}
   <header class="impressao-topo" aria-hidden="true">
@@ -210,7 +212,7 @@ const grupos = FASES.map((f) => ({ ...f, n: etapas.filter((e) => e.fase === f.no
   .marca-simbolo { display: none; }
   /* ordem na barra (25/11/2026): Introdução, marca, nome da página; o resto dos controles na ponta direita.
      A ilha React (ControlesMapa) se desfaz na barra (display: contents, como o astro-island em volta) para o botão da Introdução poder vir antes da marca */
-  .mapa-topo .controles-mapa { display: contents; }
+  .mapa-topo .controles-mapa, .mapa-topo astro-slot { display: contents; }
   .mapa-topo .mapa-marca, .mapa-topo .mapa-titulo { order: 1; }
   .mapa-topo .controles-mapa > .ml-auto { order: 2; }
   .mapa-titulo { flex-shrink: 0; margin: 0 0 0 -8px; font-family: var(--fonte-dm-sans); font-size: var(--tamanho-lg); font-weight: 600;

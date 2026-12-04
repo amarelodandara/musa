@@ -17,6 +17,7 @@ interface Props {
   funcoes: Funcao[]; etapas: EtapaInfo[]; totalEtapas: number;
   // só para a página de estados (/dev/estados-menu-filtro): seleção inicial do filtro e menu já aberto. O mapa não passa.
   filtroInicial?: { etapas?: string[]; funcoes?: string[] };
+  children?: React.ReactNode; // marca e nome da página, vindos do mapa.astro: no DOM logo depois da Introdução (ordem do Tab)
   menuFiltroAberto?: boolean;
 }
 interface Estado { modo: "etapa" | "inteiro"; aberta: boolean; atual: number; total: number; celular: boolean }
@@ -81,7 +82,7 @@ const botaoQueAbre = `${botao.replace("gap-2 ", "")} group/abre px-2`; // 8 + 18
 const ic = { width: 18, height: 18, strokeWidth: 2, "aria-hidden": true } as const;
 const icPequeno = { ...ic, width: 14, height: 14 } as const;
 
-export default function ControlesMapa({ funcoes, etapas, totalEtapas, filtroInicial, menuFiltroAberto }: Props) {
+export default function ControlesMapa({ funcoes, etapas, totalEtapas, filtroInicial, menuFiltroAberto, children }: Props) {
   // o estado do mapa (Etapa aberta etc.) segue chegando por evento; hoje nenhum controle da barra depende dele
   const [, setEstado] = useState<Estado>({ modo: "etapa", aberta: true, atual: 0, total: totalEtapas, celular: false });
   // filtros: o que está à vista. Começa com tudo; nunca fica vazio (desmarcar o último volta para todos).
@@ -190,6 +191,7 @@ export default function ControlesMapa({ funcoes, etapas, totalEtapas, filtroInic
           </Drawer.Portal>
         </Drawer.Root>
 
+        {children}
         <div className="ml-auto flex items-center gap-2">
           {/* filtros: um menu com duas seções, Etapas e Funções, cada uma com "todas" e a lista */}
           {/* na bancada (menuFiltroAberto) o menu fica sempre aberto e não modal: a lista de estados e o painel de ajuste ao lado recebem clique */}
