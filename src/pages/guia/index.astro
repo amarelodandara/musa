@@ -169,7 +169,9 @@ const iconeProps = { width: "1.5em", height: "1.5em", strokeWidth: 1.6, "aria-hi
   .cartao.leia .leia-tipo, .cartao.leia .leia-ano, .cartao.leia .leia-link-texto { display: none; }
   .cartao.leia .leia-link { margin-top: 6px; font-size: var(--leia-link); font-weight: 500; color: var(--leia-link-cor); }
   .cartao.leia .leia-seta { display: inline-block; transition: translate 200ms cubic-bezier(0.23, 1, 0.32, 1); }
-  a.cartao.leia:hover .leia-seta, a.cartao.leia[data-forcar-hover] .leia-seta { translate: 2px -2px; }
+  @media (hover: hover) and (pointer: fine) { a.cartao.leia:hover .leia-seta { translate: 2px -2px; } }
+  a.cartao.leia[data-forcar-hover] .leia-seta { translate: 2px -2px; }
+  @media (prefers-reduced-motion: reduce) { .cartao.leia .leia-seta { transition: none; } }
   /* variações (data-* no .guia-entrada, em teste em /dev/guia-leia-mais-cartao) */
   .guia-entrada[data-leia-icone="cima"] .cartao.leia { grid-template-columns: minmax(0, 1fr); }
   .guia-entrada[data-leia-icone="cima"] .cartao.leia > :not(svg) { grid-column: 1; }

@@ -67,8 +67,9 @@ const filtroLigado = (classes: string) => classes
 function Rotulo({ texto, sempre = false }: { texto: string; sempre?: boolean }) {
   // no celular (até 640px) os rótulos somem e fica só o ícone (o nome segue no aria-label): os três botões não cabiam na barra
   if (sempre) return <span className="block pl-2 pr-1.5 whitespace-nowrap max-[640px]:hidden">{texto}</span>;
+  // o rótulo aparece na hora ao passar o mouse (03/12/2026; antes animava grid-template-columns, que refaz o layout da barra a cada quadro)
   return (
-    <span aria-hidden="true" className="grid grid-cols-[0fr] transition-[grid-template-columns] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover/abre:grid-cols-[1fr] group-focus-visible/abre:grid-cols-[1fr] group-data-popup-open/abre:grid-cols-[1fr] motion-reduce:transition-none">
+    <span aria-hidden="true" className="grid grid-cols-[0fr] group-hover/abre:grid-cols-[1fr] group-focus-visible/abre:grid-cols-[1fr] group-data-popup-open/abre:grid-cols-[1fr]">
       <span className="overflow-hidden whitespace-nowrap"><span className="block pl-2 pr-1">{texto}</span></span>
     </span>
   );
@@ -201,7 +202,7 @@ export default function ControlesMapa({ funcoes, etapas, totalEtapas, filtroInic
             </Menu.Trigger>
             <Menu.Portal>
               <Menu.Positioner sideOffset={14} align="end" className="z-30 outline-none">
-                <Menu.Popup className="filtro-popup w-64 max-h-(--available-height) overflow-y-auto overscroll-contain rounded-sm border border-neutro-300 bg-neutro-50 py-1 shadow-lg outline-none focus-visible:outline-solid focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-texto-950 origin-(--transform-origin) transition-[scale,opacity] duration-150 ease-out data-starting-style:opacity-0 data-starting-style:scale-95 data-ending-style:opacity-0 data-ending-style:scale-95 motion-reduce:transition-none">
+                <Menu.Popup className="filtro-popup w-64 max-h-(--available-height) overflow-y-auto overscroll-contain rounded-sm border border-neutro-300 bg-neutro-50 py-1 shadow-lg outline-none focus-visible:outline-solid focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-texto-950 origin-(--transform-origin) transition-[scale,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] data-starting-style:opacity-0 data-starting-style:scale-95 data-ending-style:opacity-0 data-ending-style:scale-95 motion-reduce:transition-none">
                   <Menu.Group>
                     <Menu.GroupLabel className={rotuloGrupo}>Mostrar etapas</Menu.GroupLabel>
                     <ItemMarcavel rotulo="Todas as etapas" marcado={todasEtapas} aoMudar={(m) => aplicarEtapas(m ? ordemEtapas : [])} forte />
