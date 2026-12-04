@@ -270,14 +270,7 @@ document.addEventListener("keydown", (ev) => {
   if (ev.key === "ArrowRight") passo(1);
   if (ev.key === "ArrowLeft") passo(-1);
 });
-// deslizar no celular
-let toqueX: number | null = null;
-grade.addEventListener("touchstart", (ev) => { toqueX = ev.touches[0].clientX; }, { passive: true });
-grade.addEventListener("touchend", (ev) => {
-  if (toqueX === null) return;
-  const dx = ev.changedTouches[0].clientX - toqueX; toqueX = null;
-  if (Math.abs(dx) > 50) passo(dx < 0 ? 1 : -1);
-});
+// sem deslizar para trocar de Etapa (T03, 04/12/2026): no celular confundia com a rolagem; troca-se só pelas setas
 new ResizeObserver(() => requestAnimationFrame(desenharLinha)).observe(grade);
 celular.addEventListener("change", () => { if (celular.matches && !aberta) abrirEtapa(atual, { rolar: false }); avisar(); });
 
