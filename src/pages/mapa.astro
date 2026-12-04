@@ -16,6 +16,9 @@ import { conteudo, FASES, DESAFIOS, desafio, nomesFuncoes, emOrdem, pensamentos 
 import { pillCanal, icone } from "../lib/pontos-contato";
 
 const { etapas, funcoes, pontosContato, praticas } = conteudo;
+// o filtro lista só as Funções que têm alguma Prática (T09, 04/12/2026): as outras esvaziavam todas as células de Práticas.
+// Se a planilha ligar uma Prática a elas, voltam sozinhas.
+const funcoesDoFiltro = funcoes.filter((f) => praticas.some((p) => p.funcoes.includes(f.id)));
 const daEtapa = (id: string) => ({
   pontos: pontosContato.filter((p) => p.etapa === id),
   boas: praticas.filter((p) => p.etapa === id && p.tipo === "boa"),
@@ -47,7 +50,7 @@ const grupos = FASES.map((f) => ({ ...f, n: etapas.filter((e) => e.fase === f.no
     <a class="mapa-marca marca-simbolo" href="/" aria-label="musá, página inicial"><img src="/brand/assets/musa-symbol-crimson-pequeno.svg" alt="" width="36" height="36" /></a>
     {/* o nome da ferramenta, visível ao lado da marca: quem chega sabe o que está vendo */}
     <h1 class="mapa-titulo">Mapa da Visita</h1>
-    <ControlesMapa client:load funcoes={funcoes.map((f) => ({ id: f.id, nome: f.nome }))} totalEtapas={etapas.length}
+    <ControlesMapa client:load funcoes={funcoesDoFiltro.map((f) => ({ id: f.id, nome: f.nome }))} totalEtapas={etapas.length}
       etapas={etapas.map((e) => ({ id: e.id, nome: e.nome, fase: rotuloFase(e.fase) }))} />
   </header>
   {/* só na impressão (?impressao=a2|a4, que gera os PDFs): marca e título no alto da folha */}
