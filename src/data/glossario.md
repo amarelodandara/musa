@@ -25,10 +25,10 @@ O quanto cada etapa desafia o professor: pouco, médio ou alto. Esses desafios p
 No mapa, um avatar auxilia na interpretação de estresse de cada nível e é possível entender mais dos pensamentos do professor em cada momento passando o mouse sobre eles.
 
 ### Ponto de contato
-Um lugar onde a escola encontra o museu numa etapa: o site, o telefone, a recepção, o mediador. Cada ponto de contato descreve o que acontece ali, sem julgar. O que é bom ou ruim fica nas boas práticas e no que evitar.
+Locais físicos ou digitais onde a escola encontra o museu em uma dada etapa: o site do museu, o telefone, a recepção, a equipe de vigilância.
 
 ### Prática
-Algo que o museu faz e que tende a ajudar ou atrapalhar a visita numa etapa. As que ajudam ficam em *Boas práticas*; as que atrapalham, em *O que evitar*. Nenhuma prática funciona igual em todo lugar: adapte à sua equipe, ao seu público e ao seu acervo.
+Ações e iniciativas do museu que podem ajudar ou atrapalhar a experiência total de visitação. As práticas contam com exemplos de artefatos e ações para ajudar a pensar em aplicações ou correções.
 
 ## A visita
 
