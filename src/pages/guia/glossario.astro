@@ -6,6 +6,7 @@ import Guia from "../../layouts/Guia.astro";
 import { gruposGlossario as secoes } from "../../lib/glossario";
 import { GLOSSARIO } from "../../lib/guia";
 import FuncoesNoMapa from "../../components/guia/FuncoesNoMapa.astro";
+import DesafioNoMapa from "../../components/guia/DesafioNoMapa.astro";
 // 03/12/2026, lançamento: o glossário é a única página do Guia na navegação. O menu ao lado tem só ele e as seções dele
 // (sem os guias nem o Leia mais), sem migalhas e sem o índice de pílulas; a seção "De onde vem o conteúdo" saiu do texto.
 // "Etapas / Colunas": a segunda parte (o nome da peça no mapa) fica mais leve (span .termo-par no template)
@@ -30,6 +31,8 @@ const soGlossario = [{ slug: GLOSSARIO.slug, titulo: GLOSSARIO.titulo, icone: GL
           <div class="termo" id={t.id}>
             <dt><a href={`#${t.id}`}>{partes(t.nome).a}{partes(t.nome).b && <span class="termo-par"> / {partes(t.nome).b}</span>}</a></dt>
             {t.paragrafos.map((p) => <dd set:html={p} />)}
+            {/* Nível de desafio: a figura com a interação dos pensamentos do professor (DesafioNoMapa) */}
+            {t.id === "nivel-de-desafio" && <dd class="termo-figura"><DesafioNoMapa /></dd>}
             {/* os subtermos, embaixo do termo a que pertencem (cada um com a sua âncora, /guia/glossario#fase) */}
             {t.subtermos.length > 0 && (
               <dd class="subtermos"><dl>
@@ -95,10 +98,11 @@ const soGlossario = [{ slug: GLOSSARIO.slug, titulo: GLOSSARIO.titulo, icone: GL
   .secao-intro + :global(.fm) { margin-top: var(--gn-figuras-respiro); }
   .glossario :global(.fm) ~ .termos { margin-top: var(--gn-figuras-respiro); }
   /* legendas das figuras (FuncoesNoMapa) */
-  .glossario :global(.fm-figura figcaption) { font-family: var(--gn-legenda-fonte); font-size: var(--gn-legenda-tamanho); font-weight: var(--gn-legenda-peso); color: var(--gn-legenda-cor);
+  .termo dd + dd.termo-figura, .termo dd.termo-figura { margin: var(--gn-figuras-respiro) 0 calc(var(--gn-figuras-respiro) - var(--gn-entre-termos)); }
+  .glossario :global(.fm-figura figcaption), .glossario :global(.fd-figura figcaption) { font-family: var(--gn-legenda-fonte); font-size: var(--gn-legenda-tamanho); font-weight: var(--gn-legenda-peso); color: var(--gn-legenda-cor);
     letter-spacing: var(--gn-legenda-tracking); line-height: var(--gn-legenda-entrelinha); }
   /* as figuras das funções (FuncoesNoMapa) medem a coluna inteira do conteúdo, não os 40rem do texto */
-  :global(.guia-conteudo:has(.fm)) { container-type: inline-size; }
+  :global(.guia-conteudo:has(.fm, .fd-figura)) { container-type: inline-size; }
   .termos { margin: 0; display: grid; gap: var(--gn-entre-termos); }
   .termo { scroll-margin-top: 96px; }
   .termo dt { margin: 0 0 var(--gn-termo-depois); font-family: var(--gn-termo-fonte); font-size: var(--gn-termo-tamanho); font-weight: var(--gn-termo-peso);

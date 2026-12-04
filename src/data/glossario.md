@@ -9,22 +9,20 @@ Sem subtermos (03/12/2026): todo termo é "### ", no mesmo nível. ("#### " aind
 ## O mapa
 
 ### Etapas {#etapa}
-Cada coluna é uma etapa: um passo da visita do ponto de vista da escola, como *Descoberta do museu* ou *Criação de vínculo*. Cada etapa pertence a uma fase.
+Cada coluna do mapa é uma etapa, um conjunto de ações do professor agrupadas pelo seu objetivo naquele momento. Cada etapa, por sua vez, pertence a uma fase: antes, durante ou depois da visita.
+
+Leia uma coluna de cima a baixo para entender tudo sobre um determinado passo da jornada de visitação.
 
 ### Conteúdo {#camada}
 Cada linha do mapa mostra um tipo de conteúdo ao longo de todas as etapas: o que o professor faz, o quanto cada etapa o desafia, por onde a escola encontra o museu e o que o museu pode fazer. Leia uma linha de ponta a ponta para acompanhar um mesmo assunto do começo ao fim da visita.
-
-### Célula
-O encontro de uma coluna com uma linha: o que uma linha diz sobre uma etapa.
 
 ### Ações do professor
 O que o professor, com a turma, faz em cada etapa: pesquisar museus, agendar, preparar os estudantes, conduzir a turma no dia.
 
 ### Nível de desafio
-O quanto cada etapa desafia o professor: baixo, médio ou alto. No mapa, um avatar em cada etapa mostra o nível, e uma linha liga os avatares do começo ao fim da visita.
+O quanto cada etapa desafia o professor: pouco, médio ou alto. Esses desafios podem ser causados por questões ao alcance do museu ou não, mas conhecê-los ajuda o museu a se organizar para auxiliar o professor.
 
-### Pensamento do professor
-Uma frase curta, em primeira pessoa, com o que o professor está pensando numa etapa. Aparece ao passar o mouse no avatar do nível de desafio.
+No mapa, um avatar auxilia na interpretação de estresse de cada nível e é possível entender mais dos pensamentos do professor em cada momento passando o mouse sobre eles.
 
 ### Ponto de contato
 Um lugar onde a escola encontra o museu numa etapa: o site, o telefone, a recepção, o mediador. Cada ponto de contato descreve o que acontece ali, sem julgar. O que é bom ou ruim fica nas boas práticas e no que evitar.
