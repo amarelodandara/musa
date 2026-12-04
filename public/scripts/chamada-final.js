@@ -101,10 +101,17 @@
   // para o playground /dev/chamada-final: remedir depois de mudar o texto, e desenhar de novo do zero
   secao.addEventListener("chamada:medir", montar);
   secao.addEventListener("chamada:redesenhar", () => { apagar(); desenhar(); });
-  new ResizeObserver(montar).observe(secao);
+  // redimensionar no meio do desenho: o traço e as palavras pulam para o fim, já na nova medida (T22, 04/12/2026: antes
+  // as linhas mudavam e as palavras acendiam fora de sincronia)
+  let larguraSecao = secao.offsetWidth;
+  new ResizeObserver(() => {
+    const mudou = secao.offsetWidth !== larguraSecao; larguraSecao = secao.offsetWidth; // só a largura muda as linhas
+    if (desenhado && mudou) [...tracos, ...palavras].forEach((el) => el.getAnimations().forEach((a) => a.finish()));
+    montar();
+  }).observe(secao);
   const io = new IntersectionObserver((entradas) => {
     if (!entradas.some((e) => e.isIntersecting)) return;
     io.disconnect(); desenhar();
-  }, { threshold: 1, rootMargin: "0px 0px -15% 0px" });
+  }, { threshold: 0.6, rootMargin: "0px 0px -15% 0px" }); // 0.6: no celular a frase pode não caber inteira na tela (T22)
   io.observe(trecho);
 })();

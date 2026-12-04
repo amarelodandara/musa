@@ -139,6 +139,8 @@ const PESSOAS = [
         p.setAttribute("d", d); svg.append(p); w.append(svg);
       };
       grifos.forEach(desenhar);
+      // a fonte muda a largura das palavras: medir de novo quando ela chega (T22, 04/12/2026)
+      document.fonts?.ready.then(() => grifos.forEach(desenhar));
       let largura = innerWidth;
       addEventListener("resize", () => { if (innerWidth !== largura) { largura = innerWidth; grifos.forEach(desenhar); } });
       if (reduzir) return;
@@ -146,7 +148,7 @@ const PESSOAS = [
       const io = new IntersectionObserver((es) => es.forEach((e) => {
         if (!e.isIntersecting) return;
         io.unobserve(e.target); requestAnimationFrame(() => { e.target.dataset.visto = ""; });
-      }), { threshold: 1, rootMargin: "0px 0px -15% 0px" });
+      }), { threshold: 0.6, rootMargin: "0px 0px -15% 0px" }); // 0.6, não 1: um grifo cortado pela tela também desenha (T22)
       grifos.forEach((w) => io.observe(w));
     })();
     // Linhas das faixas de "Quem faz": se desenham quando entram na tela (o CSS segura a animação até data-vista)
