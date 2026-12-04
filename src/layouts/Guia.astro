@@ -9,13 +9,12 @@ import { icone } from "../lib/pontos-contato";
 import { gruposGlossario } from "../lib/glossario";
 // peças do mapa redesenhadas, para o cartão dos links de termos que são peças dele
 // A mesma moldura serve a outras páginas de texto (a Licença): elas passam o próprio menu (paginas), os subitens da página
-// aberta (secoes, os títulos com id do texto), as migalhas e se o "Leia mais" do Guia aparece.
+// aberta (secoes, os títulos com id do texto) e as migalhas. 04/12/2026: a entrada /guia, os guias e o "Leia mais" saíram do site; só o glossário ficou (/guia e os guias redirecionam para ele, em vercel.json).
 interface ItemMenu { slug: string; titulo: string; icone: string; href: string }
 interface Subitem { titulo: string; href: string; icone?: string }
-interface Props { titulo: string; descricao?: string; atual?: string; paginas?: ItemMenu[]; secoes?: Subitem[]; migalhasProprias?: { rotulo: string; href: string }[]; leiaMais?: boolean; rotuloMenu?: string }
-const { titulo, descricao, atual, paginas, secoes, migalhasProprias, leiaMais = true, rotuloMenu = "Páginas do Guia" } = Astro.props;
+interface Props { titulo: string; descricao?: string; atual?: string; paginas?: ItemMenu[]; secoes?: Subitem[]; migalhasProprias?: { rotulo: string; href: string }[]; rotuloMenu?: string }
+const { titulo, descricao, atual, paginas, secoes, migalhasProprias, rotuloMenu = "Páginas do Guia" } = Astro.props;
 const menu: ItemMenu[] = paginas ?? paginasGuia.map((p) => ({ slug: p.slug, titulo: p.titulo, icone: p.icone, href: `/guia/${p.slug}` }));
-const IconeLeiaMais = icone("BookmarkBook");
 // migalhas: musá › guia › página (na entrada do Guia, só musá › guia), em minúscula como musá
 // subitens da página aberta: no glossário, os grupos de termos (com os ícones da grade da entrada do Guia);
 // num guia, os títulos "## " do texto, sem ícone
@@ -77,8 +76,6 @@ const migalhas = migalhasProprias ?? [{ rotulo: "musá", href: "/" }, { rotulo: 
             )}
           </li>
         ); })}
-        {/* Leia mais: não é uma página, é a última seção da entrada do Guia (/guia#leia-mais), no mesmo nível das páginas */}
-        {leiaMais && <li><a href="/guia#leia-mais"><IconeLeiaMais width="1.15em" height="1.15em" strokeWidth={1.6} aria-hidden="true" />Leia mais</a></li>}
       </ul>
     </nav>
   </aside>

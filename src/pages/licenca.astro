@@ -20,7 +20,7 @@ const PAGINAS = [
   { slug: "licenca", titulo: "Licença", icone: "CreativeCommons", href: "/licenca" }
 ];
 ---
-<Guia titulo="Licença" descricao="O conteúdo do musá está sob a licença CC BY 4.0: copie, adapte e compartilhe com crédito. Veja como citar o material." atual="licenca" paginas={PAGINAS} leiaMais={false} rotuloMenu="Páginas do projeto"
+<Guia titulo="Licença" descricao="O conteúdo do musá está sob a licença CC BY 4.0: copie, adapte e compartilhe com crédito. Veja como citar o material." atual="licenca" paginas={PAGINAS} rotuloMenu="Páginas do projeto"
   secoes={SECOES.map((s) => ({ titulo: s.titulo, href: `/licenca#${s.id}` }))}
   migalhasProprias={[{ rotulo: "musá", href: "/" }, { rotulo: "licença", href: "/licenca" }]}>
   <article class="guia-texto licenca">

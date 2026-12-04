@@ -28,5 +28,22 @@
         }
       ]
     }
+  ],
+  "redirects": [
+    {
+      "source": "/guia",
+      "destination": "/guia/glossario",
+      "permanent": true
+    },
+    {
+      "source": "/guia/como-comecar",
+      "destination": "/guia/glossario",
+      "permanent": true
+    },
+    {
+      "source": "/guia/como-imprimir",
+      "destination": "/guia/glossario",
+      "permanent": true
+    }
   ]
 }
