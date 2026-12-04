@@ -6,14 +6,14 @@
 // título texto-900). Entre os estados só mudam as cores. O cartão inteiro é o link de download.
 // Cabeçalho na linguagem do glossário (título DM Sans 2xl, texto Inter Tight lg texto-600).
 // Prévias (03/12/2026): as versões finais impressas, exportadas do Figma (Marca - Interface, seção "impressos") em
-// public/arquivos/impressos (WebP: A2 em 3000 px, A4 em 1400 px). A2: parado, só o mapa, ocupando a prévia; com o mouse,
-// o mapa recua e a folha de rosto (o verso) entra pela direita. A4: as cinco páginas num leque fechado, a capa por
-// cima; com o mouse, o leque abre (giro em volta de um ponto bem abaixo das folhas) e dá para ver o conteúdo de cada uma.
+// public/arquivos/impressos (WebP: A2 em 3000 px, A4 em 1400 px). A2 (só frente): o mapa ocupa a prévia e cresce com o
+// mouse. A4: o topo das cinco páginas, ampliado e esmaecendo embaixo, num leque fechado com a capa por cima; com o
+// mouse, o leque abre (giro em volta de um ponto bem abaixo das folhas) sem passar das bordas da prévia.
 import Base from "../layouts/Base.astro";
 const ARQUIVOS = [
-  { formato: "A2", arquivo: "a2", medida: "59,4 × 42 cm", texto: "A jornada inteira em uma folha, com espaço para a equipe escrever. Cabe em qualquer gráfica rápida.",
-    folhas: ["/arquivos/impressos/a2-mapa.webp", "/arquivos/impressos/a2-guia.webp"] },
-  { formato: "A4", arquivo: "a4", medida: "21 × 29,7 cm", texto: "Antes, durante e depois da visita em folhas separadas, para imprimir no escritório.",
+  { titulo: "Formato Grande", formato: "A2", arquivo: "a2", medida: "A2 · 59,4 × 42 cm", texto: "Maior formato, que permite ver a jornada em uma folha só. Imprima na gráfica em papel couchê para maior qualidade.",
+    folhas: ["/arquivos/impressos/a2-mapa.webp"] },
+  { titulo: "Formato Simplificado", formato: "A4", arquivo: "a4", medida: "A4 · 21 × 29,7 cm", texto: "Formato simplificado que pode ser impresso em qualquer impressora, incluindo as domésticas e as de escritório. Junte as folhas com fita se quiser visualizar a jornada completa.",
     folhas: [1, 2, 3, 4, 5].map((i) => `/arquivos/impressos/a4-${i}.webp`) }
 ];
 ---
@@ -32,9 +32,9 @@ const ARQUIVOS = [
             {a.folhas.map((src, i) => <img class="bx-folha" style={`--i:${i}`} src={src} alt="" decoding="async" />)}
           </span>
           <span class="bx-texto">
-            <span class="bx-titulo">{a.formato} <span class="bx-medida">{a.medida}</span></span>
+            <span class="bx-titulo">{a.titulo} <span class="bx-medida">{a.medida}</span></span>
             <span class="bx-descricao">{a.texto}</span>
-            <span class="botao botao-pequeno">Baixar {a.formato} (PDF)</span>
+            <span class="botao botao-pequeno">Baixar {a.formato}</span>
           </span>
         </a>
       </li>
@@ -82,16 +82,15 @@ const ARQUIVOS = [
   .bx-cartao:is(:hover, :focus-visible) .bx-folha { transition-duration: 650ms, 650ms, 650ms, 300ms; }
   .bx-cartao { --ease-out: cubic-bezier(0.23, 1, 0.32, 1); }
 
-  /* A2 (3000 × 2121): o mapa ocupa a prévia; a folha de rosto espera fora, à direita */
-  .bx-previa[data-formato="a2"] .bx-folha { left: 7%; top: 10%; width: 86%; transform-origin: 50% 50%; }
-  .bx-previa[data-formato="a2"] .bx-folha:nth-child(2) { translate: 75% 6%; rotate: 6deg; scale: 0.88; opacity: 0; }
-  .bx-cartao:is(:hover, :focus-visible) [data-formato="a2"] .bx-folha:nth-child(1) { translate: -10% 3%; rotate: -2deg; scale: 0.86; }
-  .bx-cartao:is(:hover, :focus-visible) [data-formato="a2"] .bx-folha:nth-child(2) { translate: 28% 12%; rotate: 3deg; scale: 0.86; opacity: 1; }
+  /* A2 (3000 × 2121, só frente): o mapa ocupa a prévia; com o mouse, cresce um pouco (a partir do topo) */
+  .bx-previa[data-formato="a2"] .bx-folha { left: 7%; top: 10%; width: 86%; transform-origin: 50% 0; }
+  .bx-cartao:is(:hover, :focus-visible) [data-formato="a2"] .bx-folha { scale: 1.08; }
 
-  /* A4 (210 × 297): cinco páginas num leque, girando em volta de um ponto bem abaixo delas; a capa por cima, à esquerda */
-  .bx-previa[data-formato="a4"] .bx-folha { --giro: 0deg; left: 35%; top: 12%; width: 30%; transform-origin: 50% 260%;
-    z-index: calc(10 - var(--i)); rotate: calc((var(--i) - 2) * 2.5deg); transition-delay: calc((4 - var(--i)) * 20ms); }
-  .bx-cartao:is(:hover, :focus-visible) [data-formato="a4"] .bx-folha { rotate: calc((var(--i) - 2) * 10deg); transition-delay: calc(var(--i) * 30ms); }
+  /* A4 (210 × 297): o topo das cinco páginas, grande (a prévia corta e esmaece o resto), num leque que gira em volta de
+     um ponto bem abaixo delas; a capa por cima, à esquerda. Aberto, as folhas das pontas ficam dentro da prévia. */
+  .bx-previa[data-formato="a4"] .bx-folha { left: 30%; top: 12%; width: 40%; transform-origin: 50% 300%;
+    z-index: calc(10 - var(--i)); rotate: calc((var(--i) - 2) * 1.5deg); transition-delay: calc((4 - var(--i)) * 20ms); }
+  .bx-cartao:is(:hover, :focus-visible) [data-formato="a4"] .bx-folha { rotate: calc((var(--i) - 2) * 4.5deg); transition-delay: calc(var(--i) * 30ms); }
 
   @media (prefers-reduced-motion: reduce) { .bx-folha, .bx-cartao:is(:hover, :focus-visible) .bx-folha { transition: opacity 200ms ease; } }
 
