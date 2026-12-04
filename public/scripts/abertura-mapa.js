@@ -11,7 +11,7 @@
 // Tudo roda num relógio só (T, em segundos): cada animação do WAAPI fica pausada e recebe
 // currentTime = T; o que é JS (digitação, transformação do caminho) é calculado a partir de T.
 // Assim dá para tocar, pausar e pular para qualquer passo (window.MUSA_ABERTURA, usado no painel de dev).
-// Toca ao abrir e a cada recarregada. Pula (abre no fim) com "reduzir movimento" ou ao voltar de outra página do site na mesma sessão.
+// Toca ao abrir e a cada recarregada. Pula (abre no fim) com "reduzir movimento", no celular (até 760 px) ou ao voltar de outra página do site na mesma sessão.
 (function () {
   "use strict";
   const abertura = document.querySelector(".abertura");
@@ -47,6 +47,8 @@
   ];
   const DIGITO = 0.045;
   const reduzir = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // no celular (até 760 px) a cena encolhida fica ilegível: abre direto no fim, como com movimento reduzido (T05, 04/12/2026)
+  const celular = matchMedia("(max-width: 760px)").matches && !window.MUSA_ABERTURA_SEMPRE;
   let visto = false;
   try { visto = sessionStorage.getItem("musa-abertura-mapa") === "1"; } catch (e) {}
   // recarregar a página (⌘R) sempre toca de novo; só quem volta de outra página do site, na mesma sessão, pula
@@ -304,6 +306,6 @@
   document.fonts?.ready.then(() => { montar(); aplicar(); }); // a fonte muda a largura das palavras grifadas
 
   montar();
-  if (reduzir || visto) API.ir(R.fim);
+  if (reduzir || celular || visto) API.ir(R.fim);
   else { API.ir(0); API.tocar(); }
 })();
