@@ -15,7 +15,13 @@
   const calmo = matchMedia("(prefers-reduced-motion: reduce)");
   const $ = (s) => document.querySelector(s);
 
-  let total = 0, amostras = [], atual = 0, alvo = 0, raf = 0, ativo = false;
+  let total = 0, amostras = [], atual = 0, alvo = 0, raf = 0, ativo = false, chegou = false;
+  // T23 (04/12/2026): o grifo da chamada final espera o traço chegar nele. window.MUSA_TRACO_ATIVO diz à chamada final
+  // se há traço para esperar; o evento "traco:chegou" (no document) avisa quando a ponta encosta no grifo.
+  function conferirChegada() {
+    if (chegou || !ativo || !total || atual < total - 2) return;
+    chegou = true; document.dispatchEvent(new Event("traco:chegou"));
+  }
 
   // caixa em coordenadas do svg (px a partir do canto de cima à esquerda do main)
   function caixa(el) {
@@ -89,9 +95,10 @@
   function montar() {
     ativo = getComputedStyle($(".ferramenta") || main).gridTemplateColumns.split(" ").length > 1;
     svg.style.display = ativo ? "" : "none";
+    window.MUSA_TRACO_ATIVO = ativo;
     if (!ativo) return;
     const pts = rota();
-    if (!pts) { svg.style.display = "none"; ativo = false; return; }
+    if (!pts) { svg.style.display = "none"; ativo = false; window.MUSA_TRACO_ATIVO = false; return; }
     caminho.setAttribute("d", suave(pts));
     total = caminho.getTotalLength();
     // amostras (comprimento → altura máxima já alcançada): a ponta só avança, mesmo onde o traço sobe (laço)
@@ -115,6 +122,7 @@
 
   function desenhar() {
     caminho.style.strokeDashoffset = String(total - atual);
+    conferirChegada();
     // o giz só é calculado na faixa da janela (o ruído é preso às coordenadas, então a textura não muda ao rolar)
     const m = main.getBoundingClientRect();
     filtro.setAttribute("y", String(Math.round(-m.top - 200)));

@@ -109,9 +109,15 @@
     if (desenhado && mudou) [...tracos, ...palavras].forEach((el) => el.getAnimations().forEach((a) => a.finish()));
     montar();
   }).observe(secao);
+  // com o traço da página na tela larga, o grifo espera a ponta dele chegar (T23, 04/12/2026: antes o grifo já estava
+  // pronto quando o traço chegava). Sem traço (celular, movimento reduzido), desenha ao entrar na tela.
+  let vista = false, tracoChegou = false;
+  const comecar = () => { if (desenhado) return; io.disconnect(); desenhar(); };
+  document.addEventListener("traco:chegou", () => { tracoChegou = true; if (vista) comecar(); });
   const io = new IntersectionObserver((entradas) => {
     if (!entradas.some((e) => e.isIntersecting)) return;
-    io.disconnect(); desenhar();
+    vista = true;
+    if (!window.MUSA_TRACO_ATIVO || tracoChegou) comecar();
   }, { threshold: 0.6, rootMargin: "0px 0px -15% 0px" }); // 0.6: no celular a frase pode não caber inteira na tela (T22)
   io.observe(trecho);
 })();
