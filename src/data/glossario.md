@@ -46,16 +46,18 @@ A visita espontânea acontece quando o visitante se dirige ao museu por conta pr
 
 ## As fases {#fase}
 
-A jornada de visitação se divide em três fases: antes, durante e depois da visita. Cada fase reúne uma ou mais etapas do mapa.
+Um bom serviço não é pensado apenas no momento de uso e contato com o produto principal, mas sim reconhecendo que existem diferentes fases da experiência.
+
+Agrupamos as etapas desenhadas em três grandes fases: antes da visita, durante a visita e depois da visita.
 
 ### Antes da visita
-A primeira fase: tudo o que acontece antes de a turma chegar ao museu. Reúne três etapas: *Descoberta do museu*, quando a escola procura um passeio e encontra o museu; *Agendamento da visita*, quando tenta marcar data, horário e tamanho do grupo; e *Preparação para visita*, quando organiza transporte e autorizações e conversa com a turma. É onde muitas visitas se perdem sem que o museu fique sabendo.
+A primeira fase compreende tudo o que acontece até a turma chegar ao seu museu. É o momento de refletir sobre como o visitante ouve falar do seu museu, quais são o melhor e o pior canal para ele saber mais sobre as exposições atuais, e assim por diante.
 
 ### Durante a visita
-A segunda fase: o dia da visita, o tempo que a turma passa dentro do museu, da chegada à saída. Reúne três etapas: *Recepção no museu*, *Mediação no museu* e *Encerramento da visita*. É a parte que o museu mais conhece, mas é só uma parte da visita.
+Durante a visita compreende tudo o que acontece dentro do museu. Da chegada da turma até a saída, é importante que o museu seja proativo e esteja preparado estruturalmente para todas as demandas de uma visita guiada escolar.
 
 ### Depois da visita
-A terceira fase: o que fica quando a turma volta para a escola. Tem uma etapa, *Criação de vínculo*, em que o professor retoma ou não a visita em sala, os estudantes contam o que viram em casa e a escola decide se volta ao museu.
+Depois da visita é onde acontece o pós-serviço, muitas vezes esquecido pelas instituições. É uma oportunidade de fazer contato proativo com os seus visitantes e conquistar avaliações e feedbacks.
 
 ## As funções
 
