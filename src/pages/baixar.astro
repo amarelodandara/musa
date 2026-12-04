@@ -22,9 +22,18 @@ const ARQUIVOS = [
 <Base titulo="Baixar o mapa">
 <main class="bx">
   <header class="bx-topo">
-    <h1>O musá para imprimir</h1>
-    <p>Use o musá impresso para percorrer a jornada junto à equipe educativa do seu museu. Anotem ideias e criem um plano de serviço personalizado para o seu museu.</p>
-    <p>Dica: imprima em papel fosco e deixe canetas e post-its por perto na reunião.</p>
+    <div>
+      <h1>O musá para imprimir</h1>
+      <p>Use o musá impresso para percorrer a jornada junto à equipe educativa do seu museu. Anotem ideias e criem um plano de serviço personalizado para o seu museu.</p>
+    </div>
+    {/* dicas: um destaque à direita do título, no estado ativo do bento (borda coral-200 → neutro-50, fundo coral-50) */}
+    <aside class="bx-dicas" aria-labelledby="bx-dicas-titulo">
+      <p class="bx-dicas-titulo" id="bx-dicas-titulo">Dicas</p>
+      <ul>
+        <li>Imprima em papel fosco.</li>
+        <li>Deixe canetas e post-its por perto na reunião.</li>
+      </ul>
+    </aside>
   </header>
   <ul class="bx-cartoes">
     {ARQUIVOS.map((a) => (
@@ -84,10 +93,17 @@ const ARQUIVOS = [
   @property --cor-descricao { syntax: "<color>"; inherits: true; initial-value: black; }
 
   .bx { max-width: 64rem; margin: 0 auto; padding: 64px 24px 96px; }
-  .bx-topo { max-width: 40rem; margin-bottom: 48px; }
+  .bx-topo { display: grid; grid-template-columns: minmax(0, 40rem) minmax(0, 18rem); justify-content: space-between; align-items: start; gap: 32px; margin-bottom: 48px; }
+  @media (max-width: 860px) { .bx-topo { grid-template-columns: minmax(0, 1fr); } }
+  .bx-dicas { padding: 20px 24px; border: 1px solid transparent; border-radius: 0.375rem;
+    background: linear-gradient(var(--coral-50), var(--coral-50)) padding-box, linear-gradient(to bottom, var(--coral-200), var(--neutro-50)) border-box; }
+  .bx-dicas-titulo { margin: 0 0 10px; font-family: var(--fonte-dm-sans); font-size: var(--tamanho-md); font-weight: 600; letter-spacing: -0.01em; color: var(--texto-900); }
+  .bx-dicas ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  /* pontos como os da lista do bento (b-filtros): no meio da primeira linha */
+  .bx-dicas li { position: relative; margin: 0; padding-left: 0.9em; font-family: var(--fonte-inter-tight); font-size: var(--tamanho-sm); line-height: 1.4; color: var(--texto-700); text-wrap: pretty; }
+  .bx-dicas li::before { content: ""; position: absolute; left: 0; top: calc(0.7em - 0.15em); width: 0.3em; height: 0.3em; border-radius: 50%; background: var(--coral-600); }
   .bx-topo h1 { margin: 0 0 16px; font-family: var(--fonte-dm-sans); font-size: var(--tamanho-2xl); font-weight: 600; line-height: 1; letter-spacing: -0.025em; color: var(--texto-950); }
-  .bx-topo p { margin: 0; font-family: var(--fonte-inter-tight); font-size: var(--tamanho-lg); line-height: 1.625; letter-spacing: 0.025em; color: var(--texto-600); text-wrap: pretty; }
-  .bx-topo p + p { margin-top: 16px; }
+  .bx-topo > div > p { margin: 0; font-family: var(--fonte-inter-tight); font-size: var(--tamanho-lg); line-height: 1.625; letter-spacing: 0.025em; color: var(--texto-600); text-wrap: pretty; }
 
   .bx-cartoes { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
   .bx-cartoes li { margin: 0; display: grid; }
