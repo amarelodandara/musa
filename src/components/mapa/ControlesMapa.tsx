@@ -137,7 +137,14 @@ export default function ControlesMapa({ funcoes, etapas, totalEtapas, filtroInic
     const fases = q.get("fases")?.split(",").filter(Boolean);
     const fs = q.get("funcoes")?.split(",").filter((id) => funcoes.some((f) => f.id === id));
     const eIds = fases ? etapas.filter((e) => fases.includes(slug(e.fase))).map((e) => e.id) : [];
-    if (eIds.length || fs?.length) aplicar(eIds, fs ?? [], { gravar: false, anunciar: false });
+    // T18 (04/12/2026): quem chega com filtro ouve o que está à vista; valores inválidos saem do endereço na hora
+    if (eIds.length || fs?.length) {
+      aplicar(eIds, fs ?? [], { gravar: false, anunciar: false });
+      // anuncia depois de a região de aviso já existir na página (anunciada na montagem, alguns leitores perdem)
+      setTimeout(() => avisar(eIds.length ? eIds : etapas.map((e) => e.id), fs?.length ? fs : funcoes.map((f) => f.id)), 600);
+    }
+    if (q.has("fases") || q.has("funcoes"))
+      gravarNoEndereco(eIds.length ? eIds : etapas.map((e) => e.id), fs?.length ? fs : funcoes.map((f) => f.id));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   const alternar = (lista: string[], id: string, marcar: boolean, ordem: string[]) =>
@@ -195,7 +202,8 @@ export default function ControlesMapa({ funcoes, etapas, totalEtapas, filtroInic
         <div className="ml-auto flex items-center gap-2">
           {/* filtros: um menu com duas seções, Etapas e Funções, cada uma com "todas" e a lista */}
           {/* na bancada (menuFiltroAberto) o menu fica sempre aberto e não modal: a lista de estados e o painel de ajuste ao lado recebem clique */}
-          <Menu.Root open={menuFiltroAberto ? true : undefined} modal={!menuFiltroAberto}>
+          {/* ao fechar, a nota de Limpar some (T18: antes ficava à vista na próxima abertura) */}
+          <Menu.Root open={menuFiltroAberto ? true : undefined} modal={!menuFiltroAberto} onOpenChange={(aberto) => { if (!aberto) setSobreLimpar(false); }}>
             {/* com filtro ligado o botão fica colorido (coral, a cor principal), no lugar de um ponto */}
             <Menu.Trigger aria-label={semFiltro ? "Filtrar mapa" : "Filtrar mapa (há filtros ligados)"}
               className={semFiltro ? `${botaoQueAbre} touch-manipulation data-popup-open:bg-neutro-200` : `${filtroLigado(botaoQueAbre)} touch-manipulation`}>
@@ -231,7 +239,7 @@ export default function ControlesMapa({ funcoes, etapas, totalEtapas, filtroInic
                   {/* limpar: volta tudo à vista de uma vez e fecha o menu; desligado quando não há filtro */}
                   <Menu.Separator className="filtro-separador mt-1 mb-0 h-px bg-neutro-200" />
                   <Menu.Item disabled={semFiltro} onClick={() => aplicar(ordemEtapas, ordemFuncoes)}
-                    onPointerEnter={() => setSobreLimpar(true)} onPointerLeave={() => setSobreLimpar(false)}
+                    onPointerEnter={(ev) => { if (ev.pointerType === "mouse") setSobreLimpar(true); }} onPointerLeave={() => setSobreLimpar(false)}
                     aria-describedby={semFiltro ? "filtro-nota" : undefined}
                     className="filtro-limpar m-1 mb-0 flex items-center justify-center rounded py-1.5 font-inter text-xs font-medium text-texto-900 cursor-default outline-none select-none touch-manipulation data-highlighted:bg-neutro-200 data-disabled:text-texto-400 data-disabled:data-highlighted:bg-transparente focus-visible:outline-solid focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-texto-950">
                     Limpar filtros

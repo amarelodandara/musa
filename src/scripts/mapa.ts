@@ -134,7 +134,9 @@ function filtrar(funcoes: string[] | null) {
   raiz.querySelectorAll<HTMLElement>(".camada-praticas").forEach((c) => {
     const total = c.querySelectorAll(".pratica").length;
     const visiveis = c.querySelectorAll(".pratica:not([hidden])").length;
-    (c.querySelector(".vazio-filtro") as HTMLElement).hidden = !(total && !visiveis);
+    const vazio = c.querySelector(".vazio-filtro") as HTMLElement;
+    vazio.hidden = !(total && !visiveis);
+    vazio.textContent = so && so.length > 1 ? "Nada para estas funções" : "Nada para esta função"; // T18: plural com várias
   });
   requestAnimationFrame(desenharLinha);
 }
