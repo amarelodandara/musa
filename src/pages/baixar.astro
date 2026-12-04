@@ -3,17 +3,19 @@
 // 03/12/2026: só A2 e A4 (o A1 saiu). Dois cartões grandes lado a lado, cada um com a prévia da folha em cima,
 // nos estados do bento da página inicial (Funcionalidades.astro): parado = inativo (borda neutro-200 → neutro-50,
 // sem fundo, título texto-600); com o mouse ou o foco = ativo (borda coral-200 → neutro-50, fundo coral-50,
-// título texto-900). Entre os estados só mudam as cores. O cartão inteiro é o link de download.
+// título texto-900). Entre os estados só mudam as cores. O cartão inteiro baixa o arquivo: um link transparente cobre o
+// cartão (.bx-link); o botão "O que é um A2" fica por cima dele e abre um <dialog> com a A2 dividida em quatro A4.
 // Cabeçalho na linguagem do glossário (título DM Sans 2xl, texto Inter Tight lg texto-600).
 // Prévias (03/12/2026): as versões finais impressas, exportadas do Figma (Marca - Interface, seção "impressos") em
 // public/arquivos/impressos (WebP: A2 em 3000 px, A4 em 1400 px). A2 (só frente): o mapa ocupa a prévia e cresce com o
 // mouse. A4: o topo das cinco páginas, ampliado e esmaecendo embaixo, num leque fechado com a capa por cima; com o
 // mouse, o leque abre (giro em volta de um ponto bem abaixo das folhas) sem passar das bordas da prévia.
 import Base from "../layouts/Base.astro";
+import { Xmark } from "iconoir-react";
 const ARQUIVOS = [
-  { titulo: "Formato Grande", formato: "A2", arquivo: "a2", medida: "A2 · 59,4 × 42 cm", texto: "Maior formato, que permite ver a jornada em uma folha só. Imprima na gráfica em papel couchê para maior qualidade.",
+  { titulo: "Grande", formato: "A2", arquivo: "a2", explicar: true, texto: "Maior formato, que permite ver a jornada em uma folha só. Imprima na gráfica em papel couchê para maior qualidade.",
     folhas: ["/arquivos/impressos/a2-mapa.webp"] },
-  { titulo: "Formato Simplificado", formato: "A4", arquivo: "a4", medida: "A4 · 21 × 29,7 cm", texto: "Formato simplificado que pode ser impresso em qualquer impressora, incluindo as domésticas e as de escritório. Junte as folhas com fita se quiser visualizar a jornada completa.",
+  { titulo: "Simplificado", formato: "A4", arquivo: "a4", explicar: false, texto: "Formato simplificado que pode ser impresso em qualquer impressora, incluindo as domésticas e as de escritório. Junte as folhas com fita se quiser visualizar a jornada completa.",
     folhas: [1, 2, 3, 4, 5].map((i) => `/arquivos/impressos/a4-${i}.webp`) }
 ];
 ---
@@ -22,25 +24,57 @@ const ARQUIVOS = [
   <header class="bx-topo">
     <h1>O musá para imprimir</h1>
     <p>Use o musá impresso para percorrer a jornada junto à equipe educativa do seu museu. Anotem ideias e criem um plano de serviço personalizado para o seu museu.</p>
-    <p>Imprima em papel fosco e deixe canetas por perto na reunião.</p>
+    <p>Dica: imprima em papel fosco e deixe canetas e post-its por perto na reunião.</p>
   </header>
   <ul class="bx-cartoes">
     {ARQUIVOS.map((a) => (
       <li>
-        <a class="bx-cartao" href={`/arquivos/musa-mapa-da-visita-${a.arquivo}.pdf`} download>
+        <div class="bx-cartao">
+          <a class="bx-link" href={`/arquivos/musa-mapa-da-visita-${a.arquivo}.pdf`} download aria-label={`Baixar o formato ${a.titulo.toLowerCase()} (${a.formato})`}></a>
           <span class="bx-previa" data-formato={a.arquivo} aria-hidden="true">
             {a.folhas.map((src, i) => <img class="bx-folha" style={`--i:${i}`} src={src} alt="" decoding="async" />)}
           </span>
           <span class="bx-texto">
-            <span class="bx-titulo">{a.titulo} <span class="bx-medida">{a.medida}</span></span>
+            <span class="bx-linha">
+              <span class="bx-titulo">{a.titulo} <span class="bx-medida">{a.formato}</span></span>
+              {a.explicar && <button type="button" class="bx-fantasma" data-abre="bx-o-que-e-a2">O que é um {a.formato}</button>}
+            </span>
             <span class="bx-descricao">{a.texto}</span>
-            <span class="botao botao-pequeno">Baixar {a.formato}</span>
+            <span class="botao botao-pequeno" aria-hidden="true">Baixar {a.formato}</span>
           </span>
-        </a>
+        </div>
       </li>
     ))}
   </ul>
+
+  {/* O que é um A2: a folha A2 (59,4 × 42 cm) dividida nas quatro A4 (29,7 × 21 cm) que cabem nela */}
+  <dialog class="bx-dialogo" id="bx-o-que-e-a2" aria-labelledby="bx-o-que-e-a2-titulo">
+    <button type="button" class="bx-fechar" data-fecha aria-label="Fechar"><Xmark width={18} height={18} strokeWidth={2} /></button>
+    <h2 id="bx-o-que-e-a2-titulo">O que é um A2</h2>
+    <p>Uma folha A2 tem o tamanho de quatro folhas A4: duas na largura e duas na altura.</p>
+    <svg class="bx-folhas" viewBox="0 0 640 470" role="img" aria-label="Uma folha A2 dividida em quatro folhas A4">
+      <rect class="a2" x="20" y="20" width="594" height="420" />
+      <rect class="a4" x="20" y="20" width="297" height="210" />
+      <line x1="317" y1="20" x2="317" y2="440" /><line x1="20" y1="230" x2="614" y2="230" />
+      <text class="r-a4" x="168.5" y="131">A4</text>
+      <text class="r-a2" x="317" y="462">A2</text>
+    </svg>
+    <dl class="bx-medidas">
+      <div><dt>A2</dt><dd>59,4 × 42 cm</dd></div>
+      <div><dt>A4</dt><dd>29,7 × 21 cm</dd></div>
+    </dl>
+  </dialog>
 </main>
+<script>
+  document.querySelectorAll<HTMLButtonElement>("[data-abre]").forEach((b) => {
+    const d = document.getElementById(b.dataset.abre!) as HTMLDialogElement | null;
+    if (!d) return;
+    b.addEventListener("click", () => d.showModal());
+    d.querySelector("[data-fecha]")?.addEventListener("click", () => d.close());
+    // clique fora da caixa (no fundo escurecido) fecha
+    d.addEventListener("click", (e) => { if (e.target === d) d.close(); });
+  });
+</script>
 </Base>
 
 <style>
@@ -66,12 +100,14 @@ const ARQUIVOS = [
     background: linear-gradient(var(--cor-fundo), var(--cor-fundo)) padding-box, linear-gradient(to bottom, var(--cor-borda-topo), var(--neutro-50)) border-box;
     color: inherit; text-decoration: none;
     transition: --cor-borda-topo 250ms ease, --cor-fundo 250ms ease, --cor-titulo 250ms ease, --cor-descricao 250ms ease; }
-  .bx-cartao:is(:hover, :focus-visible) { --cor-borda-topo: var(--coral-200); --cor-fundo: var(--coral-50); --cor-titulo: var(--texto-900); --cor-descricao: var(--texto-700); }
-  .bx-cartao:focus-visible { outline: 2px solid var(--texto-950); outline-offset: 2px; }
+  .bx-cartao:is(:hover, :has(.bx-link:focus-visible)) { --cor-borda-topo: var(--coral-200); --cor-fundo: var(--coral-50); --cor-titulo: var(--texto-900); --cor-descricao: var(--texto-700); }
+  .bx-cartao { position: relative; }
+  .bx-cartao:has(.bx-link:focus-visible) { outline: 2px solid var(--texto-950); outline-offset: 2px; }
+  .bx-link { position: absolute; inset: 0; z-index: 3; border-radius: inherit; outline: none; }
   /* o botão acompanha o cartão (o cartão inteiro é o link) */
-  .bx-cartao:is(:hover, :focus-visible) .botao { color: var(--b-texto-passar); }
-  .bx-cartao:is(:hover, :focus-visible) .botao::after { opacity: 1; }
-  .bx-cartao:active .botao { scale: 0.97; }
+  .bx-cartao:is(:hover, :has(.bx-link:focus-visible)) .botao { color: var(--b-texto-passar); }
+  .bx-cartao:is(:hover, :has(.bx-link:focus-visible)) .botao::after { opacity: 1; }
+  .bx-cartao:has(.bx-link:active) .botao { scale: 0.97; }
 
   /* prévias: as folhas impressas, posicionadas em % da prévia (16 : 10), esmaecendo embaixo no fundo do cartão */
   .bx-previa { position: relative; display: block; aspect-ratio: 16 / 10; overflow: hidden;
@@ -79,24 +115,55 @@ const ARQUIVOS = [
   .bx-folha { position: absolute; display: block; height: auto; border-radius: 2px; background: var(--neutro-50);
     box-shadow: 0 0 0 1px rgb(0 0 0 / 0.05), 0 10px 28px -12px rgb(0 0 0 / 0.28);
     transition: translate 420ms var(--ease-out), rotate 420ms var(--ease-out), scale 420ms var(--ease-out), opacity 300ms ease; }
-  .bx-cartao:is(:hover, :focus-visible) .bx-folha { transition-duration: 650ms, 650ms, 650ms, 300ms; }
+  .bx-cartao:is(:hover, :has(.bx-link:focus-visible)) .bx-folha { transition-duration: 650ms, 650ms, 650ms, 300ms; }
   .bx-cartao { --ease-out: cubic-bezier(0.23, 1, 0.32, 1); }
 
   /* A2 (3000 × 2121, só frente): o mapa ocupa a prévia; com o mouse, cresce um pouco (a partir do topo) */
   .bx-previa[data-formato="a2"] .bx-folha { left: 7%; top: 10%; width: 86%; transform-origin: 50% 0; }
-  .bx-cartao:is(:hover, :focus-visible) [data-formato="a2"] .bx-folha { scale: 1.08; }
+  .bx-cartao:is(:hover, :has(.bx-link:focus-visible)) [data-formato="a2"] .bx-folha { scale: 1.08; }
 
   /* A4 (210 × 297): o topo das cinco páginas, grande (a prévia corta e esmaece o resto), num leque que gira em volta de
      um ponto bem abaixo delas; a capa por cima, à esquerda. Aberto, as folhas das pontas ficam dentro da prévia. */
   .bx-previa[data-formato="a4"] .bx-folha { left: 30%; top: 12%; width: 40%; transform-origin: 50% 300%;
     z-index: calc(10 - var(--i)); rotate: calc((var(--i) - 2) * 1.5deg); transition-delay: calc((4 - var(--i)) * 20ms); }
-  .bx-cartao:is(:hover, :focus-visible) [data-formato="a4"] .bx-folha { rotate: calc((var(--i) - 2) * 4.5deg); transition-delay: calc(var(--i) * 30ms); }
+  .bx-cartao:is(:hover, :has(.bx-link:focus-visible)) [data-formato="a4"] .bx-folha { rotate: calc((var(--i) - 2) * 4.5deg); transition-delay: calc(var(--i) * 30ms); }
 
-  @media (prefers-reduced-motion: reduce) { .bx-folha, .bx-cartao:is(:hover, :focus-visible) .bx-folha { transition: opacity 200ms ease; } }
+  @media (prefers-reduced-motion: reduce) { .bx-folha, .bx-cartao:is(:hover, :has(.bx-link:focus-visible)) .bx-folha { transition: opacity 200ms ease; } }
 
   .bx-texto { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding: 4px 28px 28px; flex: 1; }
+  .bx-linha { align-self: stretch; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  /* botão fantasma: só texto, fundo só com o mouse; por cima do link do cartão */
+  .bx-fantasma { position: relative; z-index: 4; height: 2rem; padding: 0 0.625rem; margin-right: -0.625rem; border: 0; border-radius: 0.25rem; background: transparent;
+    font: 500 var(--tamanho-sm) var(--fonte-inter); color: var(--texto-700); cursor: pointer; white-space: nowrap; transition: background-color 150ms ease, color 150ms ease; }
+  .bx-fantasma:hover { background: var(--coral-100); color: var(--texto-900); }
+  .bx-fantasma:focus-visible { outline: 2px solid var(--texto-950); outline-offset: 1px; }
   .bx-titulo { font-family: var(--fonte-dm-sans); font-size: var(--tamanho-lg); font-weight: 600; letter-spacing: -0.01em; color: var(--cor-titulo); }
   .bx-medida { margin-left: 4px; font-family: var(--fonte-inter-tight); font-size: var(--tamanho-sm); font-weight: 400; letter-spacing: 0; color: var(--cor-descricao); }
   .bx-descricao { max-width: 26rem; margin-bottom: 14px; font-size: var(--tamanho-sm); line-height: 1.5; color: var(--cor-descricao); text-wrap: pretty; flex: 1; }
   @media (prefers-reduced-motion: reduce) { .bx-cartao { transition: none; } }
+
+  /* caixa "O que é um A2" */
+  .bx-dialogo { width: min(30rem, calc(100vw - 32px)); box-sizing: border-box; padding: 28px; border: 1px solid var(--neutro-300); border-radius: 0.375rem;
+    background: var(--neutro-50); color: var(--texto-900); box-shadow: 0 24px 48px -16px rgb(0 0 0 / 0.25);
+    opacity: 1; scale: 1; transition: opacity 180ms ease-out, scale 180ms cubic-bezier(0.23, 1, 0.32, 1), display 180ms allow-discrete, overlay 180ms allow-discrete; }
+  .bx-dialogo:not([open]) { opacity: 0; scale: 0.97; }
+  @starting-style { .bx-dialogo[open] { opacity: 0; scale: 0.97; } }
+  .bx-dialogo::backdrop { background: rgb(0 0 0 / 0.25); }
+  .bx-dialogo h2 { margin: 0 0 8px; font-family: var(--fonte-dm-sans); font-size: var(--tamanho-xl); font-weight: 600; letter-spacing: -0.01em; }
+  .bx-dialogo > p { margin: 0 0 20px; font-family: var(--fonte-inter-tight); font-size: var(--tamanho-md); line-height: 1.5; color: var(--texto-700); text-wrap: pretty; }
+  .bx-fechar { position: absolute; top: 14px; right: 14px; display: grid; place-items: center; width: 2rem; height: 2rem; padding: 0; border: 0; border-radius: 0.25rem;
+    background: transparent; color: var(--texto-700); cursor: pointer; transition: background-color 150ms ease; }
+  .bx-fechar:hover { background: var(--neutro-100); }
+  .bx-folhas { display: block; width: 100%; height: auto; overflow: visible; }
+  .bx-folhas .a2 { fill: var(--neutro-50); stroke: var(--texto-700); stroke-width: 2; }
+  .bx-folhas .a4 { fill: var(--coral-100); }
+  .bx-folhas line { stroke: var(--neutro-400); stroke-width: 1.5; stroke-dasharray: 6 6; }
+  .bx-folhas text { font-family: var(--fonte-dm-sans); font-weight: 600; text-anchor: middle; dominant-baseline: middle; }
+  .bx-folhas .r-a4 { font-size: 34px; fill: var(--coral-700); }
+  .bx-folhas .r-a2 { font-size: 22px; fill: var(--texto-700); }
+  .bx-medidas { display: flex; gap: 32px; margin: 16px 0 0; }
+  .bx-medidas div { display: flex; gap: 8px; align-items: baseline; }
+  .bx-medidas dt { font-family: var(--fonte-dm-sans); font-weight: 600; color: var(--texto-900); }
+  .bx-medidas dd { margin: 0; font-family: var(--fonte-inter-tight); color: var(--texto-700); }
+  @media (prefers-reduced-motion: reduce) { .bx-dialogo { transition: none; } }
 </style>
