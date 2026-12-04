@@ -147,6 +147,11 @@ const ARQUIVOS = [
   .bx-cartao:has(.bx-link:focus-visible) [data-formato="a4"] .bx-folha { rotate: calc((var(--i) - 2) * 4.5deg); transition-delay: calc(var(--i) * 30ms); }
 
   @media (prefers-reduced-motion: reduce) { .bx-folha, .bx-cartao:is(:hover, :has(.bx-link:focus-visible)) .bx-folha { transition: opacity 200ms ease; } }
+  /* movimento reduzido: as folhas ficam paradas (T07, 04/12/2026); o cartão ainda muda de cor */
+  @media (prefers-reduced-motion: reduce) {
+    .bx-cartao:is(:hover, :has(.bx-link:focus-visible)) [data-formato="a2"] .bx-folha { scale: 1; }
+    .bx-cartao:is(:hover, :has(.bx-link:focus-visible)) [data-formato="a4"] .bx-folha { rotate: calc((var(--i) - 2) * 1.5deg); }
+  }
 
   .bx-texto { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding: 4px 28px 28px; flex: 1; }
   .bx-linha { align-self: stretch; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
