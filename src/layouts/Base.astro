@@ -15,6 +15,8 @@ interface Props {
 const { titulo, classeCorpo, cabecalho = true, rodape = true, textura = true } = Astro.props;
 const tituloFinal = titulo ? `${titulo} · musá` : "musá";
 const dev = import.meta.env.DEV;
+// playgrounds (/dev) ficam fora dos buscadores; o resto do site é indexado (03/12/2026)
+const interna = Astro.url.pathname.startsWith("/dev");
 ---
 <!doctype html>
 <html lang="pt-BR">
@@ -22,7 +24,7 @@ const dev = import.meta.env.DEV;
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#FDF9F9"> {/* neutro-50, o fundo das páginas */}
-<meta name="robots" content="noindex, nofollow">
+{interna && <meta name="robots" content="noindex, nofollow">}
 <title>{tituloFinal}</title>
 <link rel="icon" href="/brand/assets/musa-tile-crimson-pequeno.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
