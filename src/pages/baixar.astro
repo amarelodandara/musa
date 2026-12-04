@@ -15,17 +15,17 @@ import Base from "../layouts/Base.astro";
 import { InfoCircle } from "iconoir-react";
 const ARQUIVOS = [
   { titulo: "Grande", formato: "A2", arquivo: "a2", explicar: true, texto: "Maior formato, que permite ver a jornada em uma folha só. Imprima na gráfica em papel couchê para maior qualidade.",
-    folhas: ["/arquivos/impressos/a2-mapa.webp"] },
+    folhas: ["/arquivos/impressos/a2-mapa.webp"], l: 3000, a: 2121 },
   { titulo: "Simplificado", formato: "A4", arquivo: "a4", explicar: false, texto: "Formato simplificado que pode ser impresso em qualquer impressora, incluindo as domésticas e as de escritório. Junte as folhas com fita se quiser visualizar a jornada completa.",
-    folhas: [1, 2, 3, 4, 5].map((i) => `/arquivos/impressos/a4-${i}.webp`) }
+    folhas: [1, 2, 3, 4, 5].map((i) => `/arquivos/impressos/a4-${i}.webp`), l: 1400, a: 1980 }
 ];
 ---
 <Base titulo="Baixar o mapa">
-<main class="bx">
+<main class="bx" id="conteudo">
   <header class="bx-topo">
     <div>
-      <h1>O musá para imprimir</h1>
-      <p>Use o musá impresso para percorrer a jornada junto à equipe educativa do seu museu. Anotem ideias e criem um plano de serviço personalizado para o seu museu.</p>
+      <h1>O <span translate="no">musá</span> para imprimir</h1>
+      <p>Use o <span translate="no">musá</span> impresso para percorrer a jornada junto à equipe educativa do seu museu. Anotem ideias e criem um plano de serviço personalizado para o seu museu.</p>
     </div>
     {/* dicas: um destaque à direita do título, no estado ativo do bento (borda coral-200 → neutro-50, fundo coral-50) */}
     <aside class="bx-dicas" aria-labelledby="bx-dicas-titulo">
@@ -42,14 +42,14 @@ const ARQUIVOS = [
         <div class="bx-cartao">
           <a class="bx-link" href={`/arquivos/musa-mapa-da-visita-${a.arquivo}.pdf`} download aria-label={`Baixar o formato ${a.titulo.toLowerCase()} (${a.formato})`}></a>
           <span class="bx-previa" data-formato={a.arquivo} aria-hidden="true">
-            {a.folhas.map((src, i) => <img class="bx-folha" style={`--i:${i}`} src={src} alt="" decoding="async" />)}
+            {a.folhas.map((src, i) => <img class="bx-folha" style={`--i:${i}`} src={src} alt="" width={a.l} height={a.a} loading="lazy" decoding="async" />)}
           </span>
           <span class="bx-texto">
             <span class="bx-linha">
               <span class="bx-titulo">{a.titulo} <span class="bx-medida">{a.formato}</span></span>
               {a.explicar && (
                 <span class="bx-ajuda">
-                  <button type="button" class="bx-ajuda-botao" aria-describedby="bx-o-que-e-a2"><InfoCircle width={14} height={14} strokeWidth={2} aria-hidden="true" />O que é um {a.formato}?</button>
+                  <button type="button" class="bx-ajuda-botao" aria-describedby="bx-o-que-e-a2" aria-expanded="false" aria-controls="bx-o-que-e-a2"><InfoCircle width={14} height={14} strokeWidth={2} aria-hidden="true" />O que é um {a.formato}?</button>
                   {/* A2 (59,4 × 42 cm) dividida nas quatro A4 (29,7 × 21 cm) que cabem nela */}
                   <span class="bx-popover" id="bx-o-que-e-a2" role="tooltip">
                     <span class="bx-popover-texto">Uma folha A2 tem o tamanho de quatro folhas A4: duas na largura e duas na altura.</span>
@@ -73,6 +73,16 @@ const ARQUIVOS = [
     ))}
   </ul>
 </main>
+<script>
+  // toque: o iPhone/iPad não dá foco ao botão no toque, então o popover abre e fecha com o toque; toque fora fecha
+  document.querySelectorAll<HTMLElement>(".bx-ajuda").forEach((ajuda) => {
+    const botao = ajuda.querySelector<HTMLButtonElement>(".bx-ajuda-botao")!;
+    const marcar = (sim: boolean) => { ajuda.toggleAttribute("data-aberto", sim); botao.setAttribute("aria-expanded", String(sim)); };
+    botao.addEventListener("click", () => marcar(!ajuda.hasAttribute("data-aberto")));
+    document.addEventListener("pointerdown", (e) => { if (!ajuda.contains(e.target as Node)) marcar(false); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") { marcar(false); if (ajuda.contains(document.activeElement)) botao.blur(); } });
+  });
+</script>
 </Base>
 
 <style>
@@ -149,7 +159,7 @@ const ARQUIVOS = [
     box-shadow: 0 1px 2px rgb(0 0 0 / 0.04), 0 16px 40px -16px rgb(0 0 0 / 0.22); cursor: default;
     opacity: 0; translate: 0 4px; visibility: hidden; pointer-events: none;
     transition: opacity 150ms ease-out, translate 150ms ease-out, visibility 0s linear 150ms; }
-  .bx-ajuda:hover .bx-popover, .bx-ajuda:focus-within .bx-popover { opacity: 1; translate: 0 0; visibility: visible; pointer-events: auto;
+  .bx-ajuda:hover .bx-popover, .bx-ajuda:focus-within .bx-popover, .bx-ajuda[data-aberto] .bx-popover { opacity: 1; translate: 0 0; visibility: visible; pointer-events: auto;
     transition: opacity 150ms ease-out 100ms, translate 150ms ease-out 100ms, visibility 0s linear 100ms; }
   /* ponte invisível entre o botão e o popover, para o mouse atravessar sem fechar */
   .bx-popover::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 10px; }

@@ -56,7 +56,7 @@ const grupos = FASES.map((f) => ({ ...f, n: etapas.filter((e) => e.fase === f.no
     <div><p class="impressao-titulo">Mapa da Visita</p><p class="impressao-sub">A visita escolar do ponto de vista da escola: antes, durante e depois do dia no museu.<span class="impressao-fase"></span></p></div>
   </header>
 
-  <div class="mapa-rolagem">
+  <main class="mapa-rolagem" id="conteudo">
     <div class="mapa-grade" style={`--n:${etapas.length}`}>
       <div class="fases" aria-hidden="true">
         {grupos.map((g) => <div class="fase" data-fase={g.nome} style={`grid-column: span ${g.n}`}>{g.rotulo}</div>)}
@@ -163,7 +163,7 @@ const grupos = FASES.map((f) => ({ ...f, n: etapas.filter((e) => e.fase === f.no
         );
       })}
     </div>
-  </div>
+  </main>
 
   {/* sem rodapé (03/12/2026): o mapa termina na grade. A versão com crédito e links está no git. */}
 

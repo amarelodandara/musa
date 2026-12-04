@@ -40,6 +40,14 @@ h1, h2, h3 { font-family: var(--fonte-dm-sans); color: var(--texto-950); line-he
 a { color: var(--carmim-800); }
 a:hover { color: var(--carmim-950); }
 :focus-visible { outline: 3px solid var(--carmim-700); outline-offset: 2px; }
+/* toque: sem a espera do duplo toque para zoom e sem o clarão cinza padrão (os botões e links já têm estado de toque) */
+html { -webkit-tap-highlight-color: transparent; }
+a, button, summary, label, [role="button"] { touch-action: manipulation; }
+/* pular para o conteúdo: fora da tela até receber o foco do teclado */
+.pular-conteudo { position: fixed; z-index: 100; left: 16px; top: 16px; padding: 10px 14px; border-radius: 0.25rem;
+  background: var(--texto-950); color: var(--neutro-50); font: 500 var(--tamanho-sm) var(--fonte-inter); text-decoration: none;
+  translate: 0 calc(-100% - 24px); }
+.pular-conteudo:focus-visible { translate: 0 0; }
 /* link para uma seção (#…): o título para abaixo da barra fixa (72 px), com folga */
 :target { scroll-margin-top: 96px; }
 

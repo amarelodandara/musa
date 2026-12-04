@@ -104,7 +104,9 @@ const filasMarquee = [pills.filter((_, i) => i % 2 === 0), pills.filter((_, i) =
 const contatoPorEtapa = etapas.map((e) => ({ e, canais: [...new Set(pontosContato.filter((p) => p.etapa === e.id).map((p) => p.canal))] }));
 const pensamentos = etapas.flatMap(frasesDe); // uma frase por cartão, como no mapa
 ---
-<section class="func" aria-label="Funcionalidades" data-so-primeiro={soOPrimeiro ? "" : undefined}>
+<section class="func" aria-labelledby="func-titulo" data-so-primeiro={soOPrimeiro ? "" : undefined}>
+  {/* título da seção só para leitores de tela: os títulos dos blocos (h3) ficam embaixo dele */}
+  <h2 id="func-titulo" class="sr-only">Funcionalidades</h2>
   <div class="bento" data-tempo="4000" data-progresso="nao">
     <!-- Ordem (03/12/2026): a fila do Glossário e dos Pontos de contato subiu para cima do mapa, com o Glossário primeiro.
          O regente segue a ordem do HTML, então os blocos acendem nessa mesma ordem. -->

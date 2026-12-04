@@ -165,7 +165,7 @@ export default function ControlesMapa({ funcoes, etapas, totalEtapas, filtroInic
                   e uma legenda feita com as peças do próprio mapa (rostos, avatares, etiqueta, botões e teclas) */}
               {/* 03/12/2026: janela em três partes. Em cima, o título e o × na mesma linha, e a frase de abertura embaixo do título;
                   no meio, o que rola (cartões e o bloco de imprimir); embaixo, o "Entendi", sempre colado no fim da janela */}
-              <Drawer.Popup className="pointer-events-auto h-full w-[480px] max-w-full box-border flex flex-col bg-neutro-50 border-r border-neutro-300 shadow-lg font-inter text-sm text-texto-900 outline-none [transform:translateX(var(--drawer-swipe-movement-x))] transition-[translate] duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] data-starting-style:-translate-x-full data-ending-style:-translate-x-full data-swiping:select-none motion-reduce:transition-none max-[760px]:w-full max-[760px]:border-r-0">
+              <Drawer.Popup className="pointer-events-auto h-full w-[480px] max-w-full box-border flex flex-col bg-neutro-50 border-r border-neutro-300 shadow-lg font-inter text-sm text-texto-900 outline-none focus-visible:outline-solid focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-texto-950 [transform:translateX(var(--drawer-swipe-movement-x))] transition-[translate] duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] data-starting-style:-translate-x-full data-ending-style:-translate-x-full data-swiping:select-none motion-reduce:transition-none max-[760px]:w-full max-[760px]:border-r-0">
                 <Drawer.Content className="flex-1 min-h-0 overflow-y-auto overscroll-contain px-6 pt-5 pb-6">
                   <div className="flex items-center justify-between gap-4">
                     <Drawer.Title className="m-0 font-dm-sans text-lg font-semibold leading-tight tracking-[-0.01em] text-texto-900 text-balance">Como ler o mapa</Drawer.Title>
@@ -201,7 +201,7 @@ export default function ControlesMapa({ funcoes, etapas, totalEtapas, filtroInic
             </Menu.Trigger>
             <Menu.Portal>
               <Menu.Positioner sideOffset={14} align="end" className="z-30 outline-none">
-                <Menu.Popup className="filtro-popup w-64 max-h-(--available-height) overflow-y-auto overscroll-contain rounded-sm border border-neutro-300 bg-neutro-50 py-1 shadow-lg outline-none origin-(--transform-origin) transition-[scale,opacity] duration-150 ease-out data-starting-style:opacity-0 data-starting-style:scale-95 data-ending-style:opacity-0 data-ending-style:scale-95 motion-reduce:transition-none">
+                <Menu.Popup className="filtro-popup w-64 max-h-(--available-height) overflow-y-auto overscroll-contain rounded-sm border border-neutro-300 bg-neutro-50 py-1 shadow-lg outline-none focus-visible:outline-solid focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-texto-950 origin-(--transform-origin) transition-[scale,opacity] duration-150 ease-out data-starting-style:opacity-0 data-starting-style:scale-95 data-ending-style:opacity-0 data-ending-style:scale-95 motion-reduce:transition-none">
                   <Menu.Group>
                     <Menu.GroupLabel className={rotuloGrupo}>Mostrar etapas</Menu.GroupLabel>
                     <ItemMarcavel rotulo="Todas as etapas" marcado={todasEtapas} aoMudar={(m) => aplicarEtapas(m ? ordemEtapas : [])} forte />

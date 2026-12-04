@@ -8,9 +8,10 @@ import ChamadaFinal from "../components/inicio/ChamadaFinal.astro";
 
 ---
 <Base classeCorpo="inicio">
+<main id="conteudo">
 <AberturaMapa />
 
-<main class="inicio-corpo">
+<div class="inicio-corpo">
   <!-- Traço de giz que acompanha a rolagem pela página inteira (public/scripts/traco-pagina.js): fora do texto,
        por cima das seções e por trás dos blocos do bento. O caminho é montado pelo script a partir do layout. -->
   <svg class="traco-pagina" aria-hidden="true">
@@ -32,6 +33,7 @@ import ChamadaFinal from "../components/inicio/ChamadaFinal.astro";
   <Funcionalidades />
 
   <ChamadaFinal />
+</div>
 </main>
 
 <Fragment slot="scripts">

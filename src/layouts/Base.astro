@@ -21,17 +21,21 @@ const dev = import.meta.env.DEV;
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#FDF9F9"> {/* neutro-50, o fundo das páginas */}
 <meta name="robots" content="noindex, nofollow">
 <title>{tituloFinal}</title>
 <link rel="icon" href="/brand/assets/musa-tile-crimson-pequeno.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Inter+Tight:ital,wght@0,100..900;1,100..900&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Inter+Tight:ital,wght@0,100..900;1,100..900&display=swap">
 <link rel="stylesheet" href="/brand/cores.css">
 <link rel="stylesheet" href="/brand/tipografia.css">
 <slot name="head" />
 </head>
 <body class:list={[classeCorpo, textura && "com-textura"]}>
+{/* link para pular a navegação: só aparece com o foco do teclado; todas as páginas têm um <main id="conteudo"> */}
+<a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
 {cabecalho && <Cabecalho />}
 <slot />
 {rodape && <Rodape />}
