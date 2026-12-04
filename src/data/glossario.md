@@ -22,7 +22,7 @@ O que o professor, com a turma, faz em cada etapa: pesquisar museus, agendar, pr
 ### Nível de desafio
 O quanto cada etapa desafia o professor: pouco, médio ou alto. Esses desafios podem ser causados por questões ao alcance do museu ou não, mas conhecê-los ajuda o museu a se organizar para auxiliar o professor.
 
-No mapa, um avatar auxilia na interpretação de estresse de cada nível e é possível entender mais dos pensamentos do professor em cada momento passando o mouse sobre eles.
+No mapa, um avatar auxilia na interpretação de estresse de cada nível e é possível entender mais dos pensamentos do professor em cada momento passando o mouse ou tocando nele.
 
 ### Ponto de contato
 Locais físicos ou digitais onde a escola encontra o museu em uma dada etapa: o site do museu, o telefone, a recepção, a equipe de vigilância.

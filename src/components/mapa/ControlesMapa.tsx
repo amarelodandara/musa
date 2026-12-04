@@ -336,10 +336,13 @@ function Guia() {
     <>
       <ul className="m-0 mt-5 p-0 list-none flex flex-col gap-2">
         <Cartao desenho={<DesenhoColunas />} titulo="As colunas são as etapas">
-          A experiência importa antes, durante e depois da visita. Veja todas as etapas.
+          A experiência importa antes, durante e depois da visita.{" "}
+          {/* o × existe só acima de 760 px; no celular a troca é pelas setas (T13, 04/12/2026) */}
+          <span className="max-[760px]:hidden">Feche a etapa no × para ver todas lado a lado.</span>
+          <span className="hidden max-[760px]:inline">Passe de uma etapa a outra pelas setas.</span>
         </Cartao>
         <Cartao desenho={<DesenhoProfessor />} titulo="Ações e desafios do professor">
-          Entenda os pontos de desafio do professor. Saiba mais sobre o que preocupa ele, passando o mouse sobre o ícone.
+          Entenda os pontos de desafio do professor. Passe o mouse ou toque no ícone para saber o que preocupa ele.
         </Cartao>
         <Cartao desenho={<DesenhoContato />} titulo="Pontos de contato">
           Os canais por onde a escola fala com o museu naquela etapa.
