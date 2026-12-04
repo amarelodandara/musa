@@ -15,6 +15,9 @@
 }
 * { box-sizing: border-box; }
 html, body { margin: 0; }
+/* texto mais fino e nítido no Mac, sem negrito ou itálico falsos, e parágrafos sem palavra sozinha na última linha */
+body { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; font-synthesis: none; }
+p { text-wrap: pretty; }
 /* nada passa da largura da tela (03/12/2026): a abertura deixa a frase final, a agenda e o caminho saírem do palco de
    propósito, e em telas até ~1100px isso abria uma rolagem para o lado. clip (não hidden) não cria área de rolagem,
    então o cabeçalho sticky continua funcionando. As rolagens de dentro (a grade do mapa) não mudam. */
@@ -84,7 +87,7 @@ h2 { font-size: var(--tamanho-xl); font-weight: 700; margin: 0 0 12px; }
   color: var(--b-texto);
   border: var(--b-borda-w) solid transparent;
   border-radius: var(--b-raio);
-  box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  box-shadow: 0 1px 2px 0 color-mix(in oklch, var(--texto-950) 5%, transparent);
   font: inherit; font-family: var(--fonte-inter); font-size: var(--tamanho-md); font-weight: 500; line-height: 1;
   text-decoration: none; white-space: nowrap;
   cursor: pointer;
@@ -126,7 +129,7 @@ h2 { font-size: var(--tamanho-xl); font-weight: 700; margin: 0 0 12px; }
   --b-topo: var(--coral-300); --b-pe: var(--coral-500);
   --b-topo-passar: var(--coral-300); --b-pe-passar: var(--coral-600);
   --b-anel-topo: color-mix(in oklch, var(--coral-200) 70%, transparent);
-  box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.2);
+  box-shadow: 0 1px 2px 0 color-mix(in oklch, var(--texto-950) 20%, transparent);
 }
 .nav-invertida .botao.secundario {
   --b-fundo: transparent; --b-fundo-baixo: transparent;
@@ -335,7 +338,7 @@ body.foco-nav .topo > :not(.nav-marca) { display: none !important; }
 /* Cartão de pensamento: o mesmo no mapa (.desafio-cartao, mapa.astro) e no bento da página inicial (.rolo-cartao).
    Só a aparência mora aqui; posição, largura e animação ficam em cada lugar. Ajustável em /dev/bento-desafio-cartoes. */
 :root {
-  --cartao-fundo: var(--neutro-50); --cartao-borda: var(--neutro-100); --cartao-raio: 2px; --cartao-sombra: 0 4px 24px rgb(0 0 0 / 0.07);
+  --cartao-fundo: var(--neutro-50); --cartao-borda: var(--neutro-100); --cartao-raio: 2px; --cartao-sombra: 0 4px 24px color-mix(in oklch, var(--texto-950) 7%, transparent);
   --cartao-respiro-y: 8px; --cartao-respiro-x: 13px;
   --cartao-fonte: var(--fonte-inter-tight); --cartao-tamanho: 12px; --cartao-peso: 400; --cartao-estilo: normal; --cartao-altura-linha: 1.4; --cartao-cor: var(--texto-900);
 }

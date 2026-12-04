@@ -115,7 +115,8 @@ const migalhas = migalhasProprias ?? [{ rotulo: "musá", href: "/" }, { rotulo: 
   .guia-menu li { margin: 0; }
   .guia-menu li a { display: flex; align-items: center; gap: var(--menu-icone-gap); padding: var(--menu-py) var(--menu-px); margin-left: calc(-1 * var(--menu-px)); border-radius: var(--menu-raio);
     font-size: var(--menu-tamanho); font-weight: var(--menu-peso); color: var(--menu-cor); text-decoration: none;
-    transition: background-color 150ms ease, color 150ms ease; }
+    transition: background-color 150ms ease, color 150ms ease, scale 150ms ease-out; }
+  .guia-menu li a:active { scale: 0.98; } /* aperto, como nos botões */
   .guia-menu li a:hover, .guia-menu li a[data-forcar-hover] { background: var(--menu-hover-fundo); color: var(--menu-hover-cor); }
   .guia-menu li a[aria-current="page"] { background: var(--menu-atual-fundo); color: var(--menu-atual-cor); font-weight: var(--menu-atual-peso); }
   .guia-submenu-caixa { position: relative; margin: var(--menu-entre) 0 0 var(--submenu-recuo); }

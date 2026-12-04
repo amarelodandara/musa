@@ -35,7 +35,7 @@ const camadas = [
         <ul class="nav-paginas flex items-center list-none m-0 p-0 gap-6 mr-6 max-md:hidden">
           {PAGINAS.map((p) => (
             <li data-pagina={p.chave}><a
-              class:list={["nav-pagina no-underline transition-colors duration-150 font-dm-sans text-sm font-normal tracking-wide",
+              class:list={["nav-pagina inline-block no-underline transition-[color,scale] duration-150 active:scale-[0.97] font-dm-sans text-sm font-normal tracking-wide",
                 c.invertida ? "text-neutro-50" : "text-texto-600 hover:text-carmim-800 aria-[current=page]:text-carmim-800 aria-[current=page]:font-semibold"]}
               href={p.href} tabindex={c.invertida ? -1 : undefined}
               aria-current={!c.invertida && p.atual ? "page" : undefined}>{p.rotulo}</a></li>

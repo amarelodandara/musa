@@ -721,7 +721,7 @@ const pensamentos = etapas.flatMap(frasesDe); // uma frase por cartão, como no 
   .quadro { --quadro-fade-x: 74%; --quadro-fade-y: 70%; --quadro-raio: 12px; --quadro-espaco: 8px; --quadro-min: 420px; --quadro-borda: var(--neutro-300); }
   .quadro { position: relative; flex: 1; min-height: var(--quadro-min); margin-top: var(--quadro-espaco); border-top-left-radius: var(--quadro-raio); overflow: hidden;
     border: 1px solid var(--quadro-borda); border-right: 0; border-bottom: 0; background: var(--neutro-50);
-    box-shadow: 0 1px 2px rgb(0 0 0 / 0.04), 0 16px 40px -16px rgb(0 0 0 / 0.16);
+    box-shadow: 0 1px 2px color-mix(in oklch, var(--texto-950) 4%, transparent), 0 16px 40px -16px color-mix(in oklch, var(--texto-950) 16%, transparent);
     /* degradê para a direita (menos na barra do topo, para os botões ficarem à vista) e para baixo */
     --topo: 31px;
     mask-image: linear-gradient(to bottom, #000 var(--quadro-fade-y), transparent), linear-gradient(#000, #000), linear-gradient(to right, #000 var(--quadro-fade-x), transparent);
@@ -731,7 +731,7 @@ const pensamentos = etapas.flatMap(frasesDe); // uma frase por cartão, como no 
   .quadro-palco { position: absolute; left: 0; top: 0; transform-origin: 0 0; transform: scale(var(--escala, 0.7)); }
   .quadro-palco iframe { display: block; border: 0; background: var(--neutro-50); }
   .cursor { position: absolute; left: 0; top: 0; width: 22px; height: 22px; margin: -3px 0 0 -5px; pointer-events: none; z-index: 2; opacity: 0; transition: opacity 250ms ease;
-    filter: drop-shadow(0 2px 3px rgb(0 0 0 / 0.25)); }
+    filter: drop-shadow(0 2px 3px color-mix(in oklch, var(--texto-950) 25%, transparent)); }
   .cursor path { fill: var(--texto-950); stroke: var(--neutro-50); stroke-width: 1.5; stroke-linejoin: round; }
   .cursor[data-visivel] { opacity: 1; }
   /* bloco 1: demonstração sem cursor à vista (23/11/2026); o roteiro segue igual, os cliques acontecem sozinhos */
@@ -900,7 +900,7 @@ const pensamentos = etapas.flatMap(frasesDe); // uma frase por cartão, como no 
   .folha { --x: 0px; --r: 0deg; --tam: 1; --y: 0px;
     position: absolute; left: 50%; top: var(--cy); width: calc(var(--folha-l) * var(--tam)); aspect-ratio: 297 / 210;
     translate: calc(-50% + var(--x)) calc(-50% + var(--y)); rotate: var(--r); transform-origin: 50% 160%;
-    border-radius: 3px; background: var(--neutro-50); box-shadow: 0 0 0 1px var(--neutro-300), 0 10px 28px -12px rgb(0 0 0 / 0.28);
+    border-radius: 3px; background: var(--neutro-50); box-shadow: 0 0 0 1px var(--neutro-300), 0 10px 28px -12px color-mix(in oklch, var(--texto-950) 28%, transparent);
     overflow: hidden; transition: translate var(--fecha-ms) var(--ease-out), rotate var(--fecha-ms) var(--ease-out); }
   .folha img { display: block; width: 100%; height: 100%; object-fit: cover; }
   /* A4 em pé (a capa): mesma altura que tinha deitada (0,8 L × 210/297), largura 210/297 disso */
