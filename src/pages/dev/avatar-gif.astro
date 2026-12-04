@@ -1,0 +1,108 @@
+---
+// Prévia do GIF do avatar (só em desenvolvimento). O motor de verdade do olho (public/brand/musa-eye.js) faz o roteiro:
+// o símbolo da marca (moldura + 8 anéis, carmim) se reduz à forma base do avatar e passa pelos estados que o site usa
+// hoje (neutro, feliz, triste: os avatares do Nível de desafio no mapa), volta ao neutro e ao logo, e o loop fecha.
+// Carmim sobre fundo transparente, 1920 × 1080 (1/4 de uma página 16:9 da apresentação), como o GIF dos níveis de detalhe.
+// O GIF sai desta mesma página: com ?render, o relógio do motor é controlado quadro a quadro (window.irPara) e o
+// sorteio das olhadelas usa uma semente fixa, para o GIF sair sempre igual. Gerador: entrega/gerar-avatar-estados-gif.mjs.
+const dev = import.meta.env.DEV;
+if (!dev) return Astro.redirect("/");
+---
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<title>GIF do avatar · prévia</title>
+<link rel="stylesheet" href="/brand/cores.css">
+<style>
+  html, body { margin: 0; height: 100%; }
+  body { background: var(--neutro-200); display: grid; place-items: center; font: 14px/1.4 Inter, system-ui, sans-serif; color: var(--texto-700); }
+  /* o quadro do GIF (1920 × 1080) reduzido para caber na janela; o fundo off-white é o slide, não faz parte do GIF */
+  .quadro { width: 1920px; height: 1080px; position: relative; background: #FFFBFB; transform-origin: 0 0; }
+  .moldura { position: fixed; left: 50%; top: 50%; }
+  /* 1080 px de altura com 180 unidades de caixa: o símbolo sai do mesmo tamanho (6 px por unidade) e sobra espaço para o
+     olho olhar para baixo sem ser cortado */
+  .olho { position: absolute; left: calc(50% - 540px); top: 0; width: 1080px; height: 1080px; display: block; }
+  .info { position: fixed; left: 16px; bottom: 12px; display: flex; gap: 12px; align-items: center; }
+  .info button { font: inherit; padding: 6px 10px; border: 1px solid var(--neutro-300); border-radius: 4px; background: var(--neutro-50); cursor: pointer; }
+  .render body { background: transparent; display: block; }
+  .render .quadro { background: transparent; }
+  .render .info, .render astro-dev-toolbar { display: none !important; }
+</style>
+<script is:inline>
+  // modo render: relógio e sorteio controlados (antes de carregar o motor)
+  window.RENDER = new URLSearchParams(location.search).has("render");
+  if (window.RENDER) {
+    document.documentElement.classList.add("render");
+    let cb = null;
+    window.requestAnimationFrame = (f) => { cb = f; return 1; };
+    window.__quadro = (ms) => { const f = cb; cb = null; if (f) f(ms); };
+    let s = 7; Math.random = () => ((s = (s * 16807) % 2147483647) - 1) / 2147483646;
+  }
+</script>
+<script is:inline src="/brand/musa-geometry.js"></script>
+<script is:inline src="/brand/musa-eye.js"></script>
+</head>
+<body>
+<div class="moldura"><div class="quadro"><svg class="olho" aria-hidden="true"></svg></div></div>
+<div class="info"><button type="button" id="recomecar">Recomeçar</button><span id="rotulo"></span></div>
+<script is:inline>
+  const C = MusaEye.CONFIG;
+  C.follow = false;             // sem cursor: o olhar fica no repouso, com olhadelas
+  C.blinkEvery = 0;
+  // o símbolo se reduz ao avatar: o olho termina menor que o símbolo (no site ele cresce até 80% da caixa)
+  MusaEye.FRAMES.symbol.zoomEnd = 1.25;
+  // roteiro [segundo, ação, rótulo]; o loop fecha no logo parado
+  const ROTEIRO = [
+    [0.0, (o) => { o.setMood("neutral"); o.setState(0); }, "logo"],
+    [1.2, (o) => o.setState(1), "logo → avatar"],
+    [3.3, (o) => o.setMood("happy"), "feliz"],
+    [5.2, (o) => o.setMood("neutral"), "neutro"],
+    [6.3, (o) => o.setMood("sad"), "triste"],
+    [8.2, (o) => o.setMood("neutral"), "neutro"],
+    [9.4, (o) => o.setState(0), "avatar → logo"]
+  ];
+  const DURACAO = 10.8;
+  window.DURACAO = DURACAO;
+
+  const svg = document.querySelector(".olho");
+  let olho = null;
+  const novo = () => {
+    if (olho) olho.destroy();
+    svg.innerHTML = "";
+    olho = MusaEye.create(svg, { frame: "symbol", logo: MUSA.RING_PRESETS.lockup, ink: "#930031", paper: "transparent", invert: "transparent", quality: 3, state: 0, viewBox: "-90 -90 180 180" });
+  };
+
+  // encaixa o quadro de 1920 × 1080 na janela
+  const quadro = document.querySelector(".quadro"), moldura = document.querySelector(".moldura");
+  const encaixar = () => {
+    if (window.RENDER) { moldura.style.cssText = "position:static"; quadro.style.transform = ""; return; }
+    const k = Math.min((innerWidth - 32) / 1920, (innerHeight - 80) / 1080);
+    quadro.style.transform = `scale(${k})`;
+    moldura.style.marginLeft = `${-960 * k}px`; moldura.style.marginTop = `${-540 * k - 20}px`;
+  };
+  addEventListener("resize", encaixar); encaixar();
+
+  let feitos = 0;
+  const aplicar = (t) => { while (feitos < ROTEIRO.length && ROTEIRO[feitos][0] <= t) { ROTEIRO[feitos][1](olho); document.getElementById("rotulo").textContent = ROTEIRO[feitos][2]; feitos++; } };
+
+  if (window.RENDER) {
+    // irPara(i, fps): avança o motor até o quadro i (chamado em ordem, a partir do 0)
+    novo();
+    let ms = 1000; window.__quadro(ms);
+    window.irPara = (i, fps) => { const t = i / fps; aplicar(t); ms = 1000 + t * 1000; window.__quadro(ms); };
+  } else {
+    let inicio = 0;
+    const recomecar = () => { novo(); feitos = 0; inicio = performance.now(); };
+    const laco = () => {
+      const t = (performance.now() - inicio) / 1000;
+      if (t >= DURACAO) recomecar(); else aplicar(t);
+      setTimeout(laco, 16);
+    };
+    document.getElementById("recomecar").addEventListener("click", recomecar);
+    recomecar(); laco();
+  }
+</script>
+</body>
+</html>
