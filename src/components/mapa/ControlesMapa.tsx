@@ -153,7 +153,8 @@ export default function ControlesMapa({ funcoes, etapas, totalEtapas, filtroInic
     <>
       <div className="controles-mapa flex items-center gap-2 min-w-0 flex-1">
         {/* barra lateral da introdução (o guia) */}
-        <Drawer.Root open={guia} onOpenChange={setGuia} modal={false} disablePointerDismissal swipeDirection="left">
+        {/* Esc não fecha a Introdução (T04, 04/12/2026): fecha só pelo botão, pelo × ou pelo Entendi; o Esc fica para a grade */}
+        <Drawer.Root open={guia} onOpenChange={(aberta, d) => { if (!aberta && (d.reason === "escape-key" || d.reason === "close-watcher")) return; setGuia(aberta); }} modal={false} disablePointerDismissal swipeDirection="left">
           <Drawer.Trigger className={`${botaoQueAbre} data-popup-open:bg-neutro-200`} aria-label="Introdução"
             onClick={(ev) => { if (guia) { ev.preventDefault(); setGuia(false); } }}>
             {guia ? <SidebarCollapse {...ic} /> : <SidebarExpand {...ic} />}
