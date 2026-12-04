@@ -191,6 +191,13 @@
       "source": "jakubkrehel/skills",
       "sourceType": "github"
     },
+    "userinterface-wiki": {
+      "commit": "256a954080c8bcf1b1ceb1e2a4079d1f24cf593a",
+      "computedHash": "b0101af16d186e0775415bf1d95800f3622630c090ba11d383dc9fdb4be06695",
+      "skillPath": "skills/SKILL.md",
+      "source": "raphaelsalaja/userinterface-wiki",
+      "sourceType": "github"
+    },
     "variant": {
       "commit": "6c2120103600407a1a9986afd834e73144ef8998",
       "computedHash": "3f761b70ef27b2c7e19451c00f5d70877ac9d296967b1363c97254f747ac23dc",
