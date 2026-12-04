@@ -139,13 +139,6 @@
       "source": "emilkowalski/skills",
       "sourceType": "github"
     },
-    "impeccable": {
-      "commit": "683700b54d32e424aaa9f4474efac11e499d20c7",
-      "computedHash": "aa961604eb0ff06cbb77a93957b8cdf3d250a9effcd76ef034f8504ef668a340",
-      "skillPath": ".agents/skills/impeccable/SKILL.md",
-      "source": "pbakaus/impeccable",
-      "sourceType": "github"
-    },
     "improve-animations": {
       "computedHash": "",
       "skillPath": "skills/improve-animations/SKILL.md",
