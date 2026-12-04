@@ -50,8 +50,9 @@ const descricaoGrafico = "Nível de desafio de cada etapa: " + pontos.map((p) =>
 // por scripts/pdfs.mjs junto com os PDFs; as definitivas vêm depois). Paradas, uma quase em cima da outra; com o bloco
 // ativo, abrem em leque e um rótulo em giz aponta cada uma. A A4 fica na frente, à esquerda, e um pouco menor.
 const FOLHAS = [
-  { formato: "A4", previa: "/arquivos/previa-a4.png", l: 1403, a: 992 },
-  { formato: "A2", previa: "/arquivos/previa-a2.png", l: 2041, a: 1443 }
+  // versões finais impressas (Figma, seção "impressos", 03/12/2026): a capa da A4 (em pé) e o mapa da A2
+  { formato: "A4", previa: "/arquivos/impressos/a4-1.webp", l: 1400, a: 1980 },
+  { formato: "A2", previa: "/arquivos/impressos/a2-mapa.webp", l: 3000, a: 2121 }
 ];
 // Em ajuste, um bloco por vez: enquanto for true, só o primeiro (o mapa) aparece; os outros continuam no código.
 const SO_O_PRIMEIRO = false;
@@ -900,7 +901,8 @@ const pensamentos = etapas.flatMap(frasesDe); // uma frase por cartão, como no 
     border-radius: 3px; background: var(--neutro-50); box-shadow: 0 0 0 1px var(--neutro-300), 0 10px 28px -12px rgb(0 0 0 / 0.28);
     overflow: hidden; transition: translate var(--fecha-ms) var(--ease-out), rotate var(--fecha-ms) var(--ease-out); }
   .folha img { display: block; width: 100%; height: 100%; object-fit: cover; }
-  .folha[data-formato="a4"] { --tam: 0.8; --x: -14px; --y: 14px; --r: -3deg; z-index: 2; }
+  /* A4 em pé (a capa): mesma altura que tinha deitada (0,8 L × 210/297), largura 210/297 disso */
+  .folha[data-formato="a4"] { --tam: 0.4; aspect-ratio: 210 / 297; --x: -14px; --y: 14px; --r: -3deg; z-index: 2; }
   .folha[data-formato="a2"] { --x: 10px; --r: 2deg; z-index: 1; }
   /* aberto */
   .b-imprimir[data-ativo] .folha, .bento:not([data-regendo]) .b-imprimir .folha, .bento[data-unico] .b-imprimir .folha {
