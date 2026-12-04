@@ -78,9 +78,18 @@ const ARQUIVOS = [
   document.querySelectorAll<HTMLElement>(".bx-ajuda").forEach((ajuda) => {
     const botao = ajuda.querySelector<HTMLButtonElement>(".bx-ajuda-botao")!;
     const marcar = (sim: boolean) => { ajuda.toggleAttribute("data-aberto", sim); botao.setAttribute("aria-expanded", String(sim)); };
-    botao.addEventListener("click", () => marcar(!ajuda.hasAttribute("data-aberto")));
+    // T19 (04/12/2026): o popover também abre com o mouse em cima ou o foco; fechar (2º clique ou Esc) marca data-fechado,
+    // que vence os dois até o cursor sair ou o foco sair da ajuda
+    const popover = ajuda.querySelector<HTMLElement>(".bx-popover")!;
+    const fechar = () => { marcar(false); ajuda.setAttribute("data-fechado", ""); };
+    botao.addEventListener("click", () => {
+      if (getComputedStyle(popover).visibility === "visible") fechar();
+      else { ajuda.removeAttribute("data-fechado"); marcar(true); }
+    });
+    ajuda.addEventListener("pointerleave", () => { if (!ajuda.contains(document.activeElement)) ajuda.removeAttribute("data-fechado"); });
+    ajuda.addEventListener("focusout", (e) => { if (!ajuda.contains(e.relatedTarget as Node)) ajuda.removeAttribute("data-fechado"); });
     document.addEventListener("pointerdown", (e) => { if (!ajuda.contains(e.target as Node)) marcar(false); });
-    document.addEventListener("keydown", (e) => { if (e.key === "Escape") { marcar(false); if (ajuda.contains(document.activeElement)) botao.blur(); } });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") fechar(); });
   });
 </script>
 </Base>
@@ -186,6 +195,8 @@ const ARQUIVOS = [
   .bx-medidas { display: flex; gap: 24px; font-family: var(--fonte-inter-tight); font-size: var(--tamanho-sm); color: var(--texto-700); }
   .bx-medidas b { margin-right: 4px; font-family: var(--fonte-dm-sans); font-weight: 600; color: var(--texto-900); }
   @media (prefers-reduced-motion: reduce) { .bx-popover, .bx-ajuda:hover .bx-popover, .bx-ajuda:focus-within .bx-popover { translate: 0 0; scale: 1; } }
+  /* fechado pelo 2º clique ou pelo Esc: vence o mouse em cima e o foco (T19) */
+  .bx-ajuda[data-fechado] .bx-popover { opacity: 0; visibility: hidden; pointer-events: none; }
   .bx-titulo { font-family: var(--fonte-dm-sans); font-size: var(--tamanho-lg); font-weight: 600; letter-spacing: -0.01em; color: var(--cor-titulo); }
   .bx-medida { margin-left: 4px; font-family: var(--fonte-inter-tight); font-size: var(--tamanho-sm); font-weight: 400; letter-spacing: 0; color: var(--cor-descricao); }
   .bx-descricao { max-width: 26rem; margin-bottom: 14px; font-size: var(--tamanho-sm); line-height: 1.5; color: var(--cor-descricao); text-wrap: pretty; flex: 1; }
