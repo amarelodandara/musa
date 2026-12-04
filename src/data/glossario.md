@@ -32,19 +32,21 @@ Ações e iniciativas do museu que podem ajudar ou atrapalhar a experiência tot
 
 ## A visita
 
-O musá acompanha a visita como uma jornada, que começa muito antes de a turma chegar ao museu e continua depois que ela vai embora. Os termos abaixo explicam que tipo de visita o mapa cobre e como ela se divide no tempo.
+A maior ambição do musá é ampliar a visão dos times sobre a jornada de visitação. A visita costuma ser compreendida como algo que acontece apenas dentro do museu; aqui, ela se expande para tudo o que leva uma pessoa até o museu e o que a leva a retornar ou a impede de voltar.
+
+Outra distinção importante para o uso da ferramenta é entre a visita espontânea e a visita agendada.
 
 ### Visita agendada
-A visita marcada com antecedência por uma instituição, como uma escola, que traz um grupo em dia e horário combinados com o museu. Envolve contato prévio, preparação e, quase sempre, mediação. É sobre ela que o musá fala: a visita escolar é a visita agendada mais comum e a que os museus mais conhecem.
+A visita agendada é marcada com antecedência e tem a expectativa de uma mediação por parte do time educativo do museu. Envolve contato prévio e preparação tanto do museu quanto dos visitantes.
+
+É sobre ela que o musá fala: a visita escolar é a visita agendada mais comum nos museus brasileiros.
 
 ### Visita espontânea
-A visita de quem chega ao museu por conta própria, sozinho, com a família ou com amigos, sem agendamento. É uma experiência tão importante quanto a outra, mas tem uma jornada e necessidades diferentes, e não faz parte deste mapa.
+A visita espontânea acontece quando o visitante se dirige ao museu por conta própria, com a família ou com amigos, sem agendamento prévio. É uma experiência tão importante quanto a visitação escolar, mas não é contemplada nesta versão da jornada.
 
-### Visita
-A jornada inteira da escola com o museu. Começa quando a escola descobre o museu e termina depois que a turma volta para a sala de aula, às vezes com uma nova visita. Não é só o tempo dentro do museu.
+## As fases {#fase}
 
-### Fase
-Um dos três grandes momentos da visita: antes, durante e depois.
+A jornada de visitação se divide em três fases: antes, durante e depois da visita. Cada fase reúne uma ou mais etapas do mapa.
 
 ### Antes da visita
 A primeira fase: tudo o que acontece antes de a turma chegar ao museu. Reúne três etapas: *Descoberta do museu*, quando a escola procura um passeio e encontra o museu; *Agendamento da visita*, quando tenta marcar data, horário e tamanho do grupo; e *Preparação para visita*, quando organiza transporte e autorizações e conversa com a turma. É onde muitas visitas se perdem sem que o museu fique sabendo.

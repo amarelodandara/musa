@@ -13,6 +13,7 @@ const italico = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").re
 export const ICONES_GRUPO: Record<string, string> = {
   "o-mapa": "ViewColumns3",
   "a-visita": "Calendar",
+  "fase": "Calendar",
   "as-funcoes": "Community",
   "de-onde-vem-o-conteudo": "DocMagnifyingGlass"
 };
@@ -22,7 +23,7 @@ const paragrafosDe = (corpo: string) => corpo.trim().split(/\n\s*\n/).map((p) =>
 // Cada grupo tem poucos termos principais ("### "), os que aparecem no cartão da entrada do Guia; cada um pode ter
 // subtermos ("#### "), que só aparecem na página do glossário, embaixo dele.
 export const gruposGlossario = texto.replace(/<!--[\s\S]*?-->/g, "").split(/^## /m).slice(1).map((bloco) => {
-  const [titulo, ...resto] = bloco.split("\n");
+  let [titulo, ...resto] = bloco.split("\n");
   const [abertura, ...blocosTermos] = resto.join("\n").split(/^### /m);
   const termos = blocosTermos.map((t) => {
     const [nome, ...corpo] = t.split("\n");
@@ -37,7 +38,10 @@ export const gruposGlossario = texto.replace(/<!--[\s\S]*?-->/g, "").split(/^## 
     const nomeLimpo = fixa ? nome.slice(0, fixa.index) : nome;
     return { nome: nomeLimpo.trim(), id: fixa ? fixa[1] : ancora(nome), paragrafos: paragrafosDe(proprio), subtermos, texto: corpo.join("\n").trim() };
   });
-  const id = ancora(titulo);
+  // "## Título {#ancora}": âncora fixa da seção (As fases segue em #fase, a âncora do antigo termo Fase)
+  const fixaSecao = titulo.match(/\s*\{#([a-z0-9-]+)\}\s*$/);
+  if (fixaSecao) titulo = titulo.slice(0, fixaSecao.index);
+  const id = fixaSecao ? fixaSecao[1] : ancora(titulo);
   // As funções (03/12/2026): os termos vêm da aba Funções da planilha (conteudo.json), com a descrição de lá, na ordem de lá
   if (id === "as-funcoes") termos.push(...conteudo.funcoes.filter((f) => f.descricao).map((f) => ({
     nome: f.nome, id: f.id, paragrafos: paragrafosDe(f.descricao!), subtermos: [], texto: f.descricao!
