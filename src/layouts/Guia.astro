@@ -12,8 +12,8 @@ import { gruposGlossario } from "../lib/glossario";
 // aberta (secoes, os títulos com id do texto), as migalhas e se o "Leia mais" do Guia aparece.
 interface ItemMenu { slug: string; titulo: string; icone: string; href: string }
 interface Subitem { titulo: string; href: string; icone?: string }
-interface Props { titulo: string; atual?: string; paginas?: ItemMenu[]; secoes?: Subitem[]; migalhasProprias?: { rotulo: string; href: string }[]; leiaMais?: boolean; rotuloMenu?: string }
-const { titulo, atual, paginas, secoes, migalhasProprias, leiaMais = true, rotuloMenu = "Páginas do Guia" } = Astro.props;
+interface Props { titulo: string; descricao?: string; atual?: string; paginas?: ItemMenu[]; secoes?: Subitem[]; migalhasProprias?: { rotulo: string; href: string }[]; leiaMais?: boolean; rotuloMenu?: string }
+const { titulo, descricao, atual, paginas, secoes, migalhasProprias, leiaMais = true, rotuloMenu = "Páginas do Guia" } = Astro.props;
 const menu: ItemMenu[] = paginas ?? paginasGuia.map((p) => ({ slug: p.slug, titulo: p.titulo, icone: p.icone, href: `/guia/${p.slug}` }));
 const IconeLeiaMais = icone("BookmarkBook");
 // migalhas: musá › guia › página (na entrada do Guia, só musá › guia), em minúscula como musá
@@ -24,7 +24,7 @@ const subitens = (slug: string): Subitem[] => secoes && slug === atual ? secoes 
   : (guias.find((g) => g.slug === slug)?.secoes ?? []).map((s) => ({ titulo: s.titulo, href: `/guia/${slug}#${s.id}`, icone: undefined as string | undefined }));
 const migalhas = migalhasProprias ?? [{ rotulo: "musá", href: "/" }, { rotulo: "guia", href: "/guia" }, ...(atual ? [{ rotulo: titulo, href: `/guia/${atual}` }] : [])];
 ---
-<Base titulo={titulo}>
+<Base titulo={titulo} descricao={descricao}>
 <div class="guia">
   <aside class="guia-lado">
     {/* migalhasProprias={[]} esconde as migalhas (o glossário, no lançamento, 03/12/2026) */}

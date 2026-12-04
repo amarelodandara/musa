@@ -13,7 +13,7 @@ import DesafioNoMapa from "../../components/guia/DesafioNoMapa.astro";
 const partes = (nome: string) => { const [a, ...b] = nome.split(" / "); return { a, b: b.join(" / ") }; };
 const soGlossario = [{ slug: GLOSSARIO.slug, titulo: GLOSSARIO.titulo, icone: GLOSSARIO.icone, href: "/guia/glossario" }];
 ---
-<Guia titulo="Glossário" atual="glossario" paginas={soGlossario} migalhasProprias={[]} leiaMais={false} rotuloMenu="Seções do glossário">
+<Guia titulo="Glossário" descricao="As palavras do Mapa da Visita explicadas: etapas, nível de desafio, ponto de contato, práticas, funções e fases da visita escolar no museu." atual="glossario" paginas={soGlossario} migalhasProprias={[]} leiaMais={false} rotuloMenu="Seções do glossário">
 <div class="glossario">
   <h1>As palavras do mapa, explicadas</h1>
   {/* abertura (03/12/2026): o mesmo convite do bloco do glossário na página inicial ("Entenda o que é um mapa de serviço") */}

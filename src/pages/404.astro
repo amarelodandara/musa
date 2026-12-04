@@ -1,0 +1,22 @@
+---
+// Página para endereços que não existem (o Vercel serve o 404.html do build). Fora dos buscadores e do sitemap.
+import Base from "../layouts/Base.astro";
+---
+<Base titulo="Página não encontrada" descricao="Esta página não existe no musá.">
+<meta slot="head" name="robots" content="noindex">
+<main class="nao-achou" id="conteudo">
+  <h1>Esta página não existe</h1>
+  <p>Confira o endereço ou volte para o mapa.</p>
+  <div class="nao-achou-botoes">
+    <a class="botao" href="/mapa">Usar mapa</a>
+    <a class="botao secundario" href="/">Voltar ao início</a>
+  </div>
+</main>
+</Base>
+
+<style>
+  .nao-achou { min-height: 60vh; box-sizing: border-box; padding: 120px 24px 96px; display: grid; place-content: center; justify-items: center; gap: 16px; text-align: center; }
+  .nao-achou h1 { margin: 0; font: 500 var(--tamanho-3xl)/1.15 var(--fonte-dm-sans); color: var(--texto-900); text-wrap: balance; }
+  .nao-achou p { margin: 0; font-size: var(--tamanho-md); color: var(--texto-700); }
+  .nao-achou-botoes { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 8px; }
+</style>

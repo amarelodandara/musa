@@ -7,7 +7,15 @@ import Funcionalidades from "../components/inicio/Funcionalidades.astro";
 import ChamadaFinal from "../components/inicio/ChamadaFinal.astro";
 
 ---
-<Base classeCorpo="inicio">
+<Base classeCorpo="inicio" tituloCompleto="musá · Mapa da Visita escolar para museus"
+  descricao="Veja a visita escolar do ponto de vista do professor, antes, durante e depois do dia no museu, e cuide de cada etapa da jornada com a sua equipe.">
+<script type="application/ld+json" slot="head" set:html={JSON.stringify({
+  "@context": "https://schema.org",
+  "@graph": [
+    { "@type": "WebSite", "@id": "https://usemusa.app/#site", name: "musà", url: "https://usemusa.app/", inLanguage: "pt-BR", publisher: { "@id": "https://usemusa.app/#musa" } },
+    { "@type": "Organization", "@id": "https://usemusa.app/#musa", name: "musà", url: "https://usemusa.app/", logo: "https://usemusa.app/icone-512.png" }
+  ]
+})} />
 <main id="conteudo">
 <AberturaMapa />
 

@@ -1,0 +1,6 @@
+# musà: o site todo pode ser indexado, menos os playgrounds e as folhas de impressão
+User-agent: *
+Disallow: /dev/
+Disallow: /imprimir/
+
+Sitemap: https://usemusa.app/sitemap-index.xml

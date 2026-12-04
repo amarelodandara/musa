@@ -7,8 +7,13 @@ import "../../styles/guia-texto.css";
 export function getStaticPaths() { return guias.map((g) => ({ params: { guia: g.slug }, props: { g } })); }
 const { g } = Astro.props;
 const { Content } = g;
+// descrição para buscadores e prévias de link (o resumo do frontmatter é curto, feito para os cartões do /guia)
+const DESCRICOES: Record<string, string> = {
+  "como-comecar": "Comece pelo ponto de vista de quem vem: como ler o Mapa da Visita, onde o professor encontra mais desafio e por onde a equipe do museu pode começar.",
+  "como-imprimir": "Imprima o Mapa da Visita e use-o numa reunião de uma hora com a equipe: escolham uma etapa, anotem ideias e saiam com um plano para a visita escolar."
+};
 ---
-<Guia titulo={g.titulo} atual={g.slug}>
+<Guia titulo={g.titulo} atual={g.slug} descricao={DESCRICOES[g.slug] ?? g.resumo}>
   <article class="guia-texto">
     <h1>{g.titulo}</h1>
     <Content />

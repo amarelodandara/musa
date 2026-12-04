@@ -3,11 +3,14 @@ import { defineConfig } from "astro/config";
 import tailwindcss from "@tailwindcss/vite";
 import react from "@astrojs/react";
 
+import sitemap from "@astrojs/sitemap";
+
 export default defineConfig({
   site: "https://usemusa.app",
   output: "static",
   // React só para as ilhas que usam Base UI (controles do mapa, ADR 0006)
-  integrations: [react()],
+  // sitemap: só as páginas públicas (sem os playgrounds de /dev e as folhas de /imprimir)
+  integrations: [react(), sitemap({ filter: (url) => !/\/(dev|imprimir|404)(\/|\.|$)/.test(new URL(url).pathname) })],
   build: { format: "file" },
   server: { port: 4321, host: "127.0.0.1" },
   vite: {

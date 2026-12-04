@@ -7,13 +7,20 @@ import Rodape from "../components/Rodape.astro";
 
 interface Props {
   titulo?: string;
+  tituloCompleto?: string; // título inteiro, sem o " · musá" (a página inicial)
+  descricao?: string; // resumo para buscadores e prévias de link (~150 caracteres)
   classeCorpo?: string;
   cabecalho?: boolean; // o mapa tem cabeçalho próprio
   rodape?: boolean;
   textura?: boolean; // papel no fundo; o mapa não usa
 }
-const { titulo, classeCorpo, cabecalho = true, rodape = true, textura = true } = Astro.props;
-const tituloFinal = titulo ? `${titulo} · musá` : "musá";
+const { titulo, tituloCompleto, descricao = DESCRICAO_PADRAO, classeCorpo, cabecalho = true, rodape = true, textura = true } = Astro.props;
+const tituloFinal = tituloCompleto ?? (titulo ? `${titulo} · musá` : "musá");
+// endereço canônico: o limpo, sem .html, /index nem barra no fim (o Vercel serve /baixar e /baixar/)
+const caminho = Astro.url.pathname.replace(/\.html$/, "").replace(/\/index$/, "/").replace(/(.)\/$/, "$1");
+const canonico = new URL(caminho, Astro.site).href;
+const imagemPrevia = new URL("/previa-link.png", Astro.site).href;
+const DESCRICAO_PADRAO = "Mapa da Visita escolar para museus: a jornada do professor antes, durante e depois do dia no museu, para cuidar de cada etapa com a equipe.";
 const dev = import.meta.env.DEV;
 // playgrounds (/dev) ficam fora dos buscadores; o resto do site é indexado (03/12/2026)
 const interna = Astro.url.pathname.startsWith("/dev");
@@ -26,6 +33,21 @@ const interna = Astro.url.pathname.startsWith("/dev");
 <meta name="theme-color" content="#FDF9F9"> {/* neutro-50, o fundo das páginas */}
 {interna && <meta name="robots" content="noindex, nofollow">}
 <title>{tituloFinal}</title>
+{!interna && caminho !== "/404" && <link rel="canonical" href={canonico}>}
+<meta name="description" content={descricao}>
+{/* prévia ao compartilhar o link (WhatsApp, LinkedIn, apresentações…) */}
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="musá">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content={tituloFinal}>
+<meta property="og:description" content={descricao}>
+<meta property="og:url" content={canonico}>
+<meta property="og:image" content={imagemPrevia}>
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="musá, a musa da sua visita escolar">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="icon" href="/brand/assets/musa-tile-crimson-pequeno.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

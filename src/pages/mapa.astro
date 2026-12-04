@@ -36,7 +36,7 @@ const CAMADAS = [
 ];
 const grupos = FASES.map((f) => ({ ...f, n: etapas.filter((e) => e.fase === f.nome).length }));
 ---
-<Base titulo="Mapa da Visita" classeCorpo="pagina-mapa-v2" cabecalho={false} rodape={false} textura={false}>
+<Base titulo="Mapa da Visita" descricao="A visita escolar do ponto de vista da escola: etapas, nível de desafio, pontos de contato e práticas do museu, antes, durante e depois da visita." classeCorpo="pagina-mapa-v2" cabecalho={false} rodape={false} textura={false}>
 <div class="mapa" data-modo="etapa" id="mapa">
   <header class="mapa-topo">
     {/* A marca, na ponta esquerda (24/11/2026; antes na direita, com 28px), maior para ser vista. Duas versões em teste (só uma aparece):
