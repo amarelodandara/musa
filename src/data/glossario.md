@@ -32,11 +32,16 @@ Ações e iniciativas do museu que podem ajudar ou atrapalhar a experiência tot
 
 ## A visita
 
+O musá acompanha a visita como uma jornada, que começa muito antes de a turma chegar ao museu e continua depois que ela vai embora. Os termos abaixo explicam que tipo de visita o mapa cobre e como ela se divide no tempo.
+
+### Visita agendada
+A visita marcada com antecedência por uma instituição, como uma escola, que traz um grupo em dia e horário combinados com o museu. Envolve contato prévio, preparação e, quase sempre, mediação. É sobre ela que o musá fala: a visita escolar é a visita agendada mais comum e a que os museus mais conhecem.
+
+### Visita espontânea
+A visita de quem chega ao museu por conta própria, sozinho, com a família ou com amigos, sem agendamento. É uma experiência tão importante quanto a outra, mas tem uma jornada e necessidades diferentes, e não faz parte deste mapa.
+
 ### Visita
 A jornada inteira da escola com o museu. Começa quando a escola descobre o museu e termina depois que a turma volta para a sala de aula, às vezes com uma nova visita. Não é só o tempo dentro do museu.
-
-### Visita escolar
-A visita feita por uma turma, com professores e estudantes. É a que o musá cobre hoje: a mais comum e a que os museus mais conhecem.
 
 ### Fase
 Um dos três grandes momentos da visita: antes, durante e depois.
