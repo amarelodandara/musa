@@ -266,9 +266,18 @@ raiz.addEventListener("click", (ev) => {
 new ResizeObserver(() => document.documentElement.style.setProperty("--altura-topo", topo.offsetHeight + "px")).observe(topo);
 document.addEventListener("keydown", (ev) => {
   // com foco num controle, as setas são do controle
-  if ((ev.target as HTMLElement).closest("select, input, textarea, [contenteditable], [role='listbox'], [role='option'], [role='group'], [role='dialog']")) return;
-  if (ev.key === "ArrowRight") passo(1);
-  if (ev.key === "ArrowLeft") passo(-1);
+  if ((ev.target as HTMLElement).closest("select, input, textarea, [contenteditable], [role='listbox'], [role='option'], [role='group'], [role='dialog'], [role='menu'], [role='menuitem'], [role='menuitemcheckbox']")) return;
+  // T15 (04/12/2026): nada com Alt/Ctrl/⌘/Shift (Alt+← é voltar de página) nem com o menu do filtro aberto (aberto pelo mouse, o foco fica fora dele)
+  if (ev.altKey || ev.ctrlKey || ev.metaKey || ev.shiftKey) return;
+  if (document.querySelector("[aria-haspopup='menu'][aria-expanded='true']")) return;
+  if (ev.key !== "ArrowRight" && ev.key !== "ArrowLeft") return;
+  const sobreSeta = (document.activeElement as HTMLElement | null)?.closest<HTMLElement>(".etapa [data-passo]");
+  passo(ev.key === "ArrowRight" ? 1 : -1);
+  // com o foco numa seta da Etapa, ele segue para a mesma seta na nova Etapa (ou a outra, nas pontas), como no clique
+  if (sobreSeta) {
+    const nova = etapas[atual];
+    (nova.querySelector<HTMLElement>(`[data-passo="${sobreSeta.dataset.passo}"]`) ?? nova.querySelector<HTMLElement>("[data-passo]"))?.focus({ preventScroll: true });
+  }
 });
 // sem deslizar para trocar de Etapa (T03, 04/12/2026): no celular confundia com a rolagem; troca-se só pelas setas
 new ResizeObserver(() => requestAnimationFrame(desenharLinha)).observe(grade);
