@@ -96,7 +96,7 @@ const PESSOAS = [
     <div>
       <ul class="pessoas">
         {PESSOAS.map((p) => (
-          <li><img class="pessoa-foto" src={p.foto} alt={p.nome} width="640" height="640" loading="lazy" decoding="async" /><span class="pessoa-nome">{p.nome}</span><span class="pessoa-papel">{p.papel}</span>{p.linkedin && <a class="pessoa-link" href={p.linkedin} target="_blank" rel="noopener noreferrer" aria-label={`LinkedIn de ${p.nome} (abre em outra aba)`}>LinkedIn<span aria-hidden="true"> ↗</span></a>}</li>
+          <li><img class="pessoa-foto" src={p.foto} alt="" width="640" height="640" loading="lazy" decoding="async" /><span class="pessoa-nome">{p.nome}</span><span class="pessoa-papel">{p.papel}</span>{p.linkedin && <a class="pessoa-link" href={p.linkedin} target="_blank" rel="noopener noreferrer" aria-label={`LinkedIn de ${p.nome} (abre em outra aba)`}>LinkedIn<span aria-hidden="true"> ↗</span></a>}</li>
         ))}
       </ul>
       <p class="agradecimento">Agradecemos aos profissionais de museu e da educação que dividiram com a gente como a visita escolar acontece na prática.</p>

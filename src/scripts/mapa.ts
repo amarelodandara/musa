@@ -246,14 +246,15 @@ raiz.addEventListener("click", (ev) => {
   if (passo && !passo.hidden) {
     window.musaMapa!.passo(Number(passo.dataset.passo));
     // o foco segue para a mesma seta na Etapa que abriu (ou a outra, se não houver), para dar para seguir clicando
+    // só em clique de verdade: os cliques simulados da demonstração do bento não mexem no foco (T26, 04/12/2026)
     const nova = etapas[atual];
-    (nova.querySelector<HTMLElement>(`[data-passo="${passo.dataset.passo}"]`) ?? nova.querySelector<HTMLElement>("[data-passo]"))?.focus({ preventScroll: true });
+    if (ev.isTrusted) (nova.querySelector<HTMLElement>(`[data-passo="${passo.dataset.passo}"]`) ?? nova.querySelector<HTMLElement>("[data-passo]"))?.focus({ preventScroll: true });
     return;
   }
   if (alvo.closest("[data-fechar]")) {
     fecharEtapa();
     // o foco volta para o nome da Etapa que fechou
-    etapas[atual].querySelector<HTMLElement>("[data-ir]")?.focus({ preventScroll: true });
+    if (ev.isTrusted) etapas[atual].querySelector<HTMLElement>("[data-ir]")?.focus({ preventScroll: true });
     return;
   }
   const ir = alvo.closest<HTMLElement>("[data-ir]");

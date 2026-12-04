@@ -57,7 +57,9 @@ const FOLHAS = [
 // Em ajuste, um bloco por vez: enquanto for true, só o primeiro (o mapa) aparece; os outros continuam no código.
 const SO_O_PRIMEIRO = false;
 // bloco 4 (glossário): as três palavras circuladas na célula do mapa (provisórias; escolher em /dev/bento-glossario-celula)
-const DESTAQUES = ["antes da visita", "professor", "mediação"];
+// T27 (04/12/2026): as três tiradas do que a célula mostra de fato (antes, só "professor" existia ali, e fora da vista);
+// "mediação" é o rótulo de Função da segunda Prática, que agora também pode ser circulado
+const DESTAQUES = ["visita", "mediação", "exposição"];
 // desafio: como o bloco 2 mostra o nível de desafio. "cartoes" (o da página, de /dev/bento-desafio-cartoes) = os
 // pensamentos do mapa num rolo de cartões; "linha" (de /dev/bento-desafio) = a linha de giz com os avatares.
 // contato: como o bloco 3 mostra os pontos de contato (os três em /dev/bento-contato). "marquee" (o da página, 19/11/2026)
@@ -94,7 +96,8 @@ function destacar(texto: string): Trecho[] {
 const celula = {
   // o rótulo de função é sempre um verbete (subtermos de "As funções")
   praticas: emOrdem(conteudo.praticas.filter((p) => p.etapa === celulaEtapa && (!celulaTipo || p.tipo === celulaTipo))).map((p) =>
-    ({ tipo: p.tipo, titulo: destacar(p.titulo), funcao: nomesFuncoes(p) }))
+    // a Função primeiro: na tela ela vem acima do título, e cada palavra é circulada só na primeira vez
+    { const funcao = destacar(nomesFuncoes(p)); return { tipo: p.tipo, funcao, titulo: destacar(p.titulo) }; })
 };
 
 // marquee: todas as pills de src/lib/pontos-contato.ts (as do mapa e as sugestões), na ordem da jornada,
@@ -138,7 +141,7 @@ const pensamentos = etapas.flatMap(frasesDe); // uma frase por cartão, como no 
                 <li class="pratica" data-tipo={p.tipo}>
                   <span class="marcador" aria-hidden="true"></span>
                   <span class="pratica-titulo">{p.titulo.map((t) => t.termo ? <mark data-termo={t.termo}>{t.texto}<svg class="circulo"><path pathLength="1" /></svg></mark> : <span>{t.texto}</span>)}</span>
-                  <span class="pratica-funcao"><span>{p.funcao}</span></span>
+                  <span class="pratica-funcao"><span>{p.funcao.map((t) => t.termo ? <mark data-termo={t.termo}>{t.texto}<svg class="circulo"><path pathLength="1" /></svg></mark> : t.texto)}</span></span>
                 </li>
               ))}
             </ul>
@@ -713,7 +716,9 @@ const pensamentos = etapas.flatMap(frasesDe); // uma frase por cartão, como no 
   @keyframes progresso { to { transform: scaleX(1); } }
 
   /* entrada em cascata, uma vez */
-  [data-revelar] { opacity: 0; transform: translateY(16px); transition: opacity 600ms var(--ease-out), transform 600ms var(--ease-out); transition-delay: calc(var(--ordem, 0) * 80ms); }
+  /* só com script (T26, 04/12/2026): sem ele, nada revelaria os blocos e o bento ficaria invisível */
+  @media (scripting: enabled) { [data-revelar] { opacity: 0; transform: translateY(16px); } }
+  [data-revelar] { transition: opacity 600ms var(--ease-out), transform 600ms var(--ease-out); transition-delay: calc(var(--ordem, 0) * 80ms); }
   [data-revelar][data-visivel] { opacity: 1; transform: none; }
 
   /* 1. O mapa num quadro: encostado na direita e embaixo do bloco, sumindo num degradê */
