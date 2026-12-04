@@ -102,6 +102,31 @@
       return [q.x, q.y];
     });
   }
+  // recorte do caminho (T16, 04/12/2026): enquanto ele vira a linha de desafio, o recorte fecha do palco inteiro até a
+  // janela do quadro, junto com a transformação. Antes o trecho que mirava as Etapas fora do quadro sumia de uma vez no fim.
+  const NSV = "http://www.w3.org/2000/svg";
+  const recorte = document.createElementNS(NSV, "clipPath"); recorte.id = "caminho-recorte"; recorte.setAttribute("clipPathUnits", "userSpaceOnUse");
+  const recorteRet = document.createElementNS(NSV, "rect"); recorte.appendChild(recorteRet);
+  (svg.querySelector("defs") || svg).appendChild(recorte);
+  function retanguloDoQuadro() {
+    const r = (quadroMapa.querySelector(".palco-quadro-janela") || quadroMapa).getBoundingClientRect();
+    const inv = svg.getScreenCTM()?.inverse(); if (!inv) return null;
+    const pt = svg.createSVGPoint();
+    pt.x = r.left; pt.y = r.top; const a = pt.matrixTransform(inv);
+    pt.x = r.right; pt.y = r.bottom; const b = pt.matrixTransform(inv);
+    return { x0: a.x, y0: a.y, x1: b.x, y1: b.y };
+  }
+  function recortar(t) {
+    const q = t > 0 && retanguloDoQuadro();
+    if (!q) { caminho.removeAttribute("clip-path"); return; }
+    const M = 600; // folga: no começo o recorte não corta nada
+    const lerp = (de, para) => de + (para - de) * t;
+    const x0 = lerp(Math.min(0, q.x0) - M, q.x0), y0 = lerp(Math.min(0, q.y0) - M, q.y0);
+    const x1 = lerp(Math.max(1080, q.x1) + M, q.x1), y1 = lerp(Math.max(600, q.y1) + M, q.y1);
+    recorteRet.setAttribute("x", x0); recorteRet.setAttribute("y", y0);
+    recorteRet.setAttribute("width", x1 - x0); recorteRet.setAttribute("height", y1 - y0);
+    caminho.setAttribute("clip-path", "url(#caminho-recorte)");
+  }
   // a linha do mapa fica escondida até a de giz pousar nela; depois as duas trocam de lugar
   let opacidadeMapa = -1;
   function linhaDoMapa(o) {
@@ -256,9 +281,12 @@
     if (T < R.reta) {
       if (caminho.getAttribute("d") !== caminhoOriginal) caminho.setAttribute("d", caminhoOriginal);
       caminho.style.strokeDasharray = comprimento;
+      recortar(0);
     } else {
       caminho.style.strokeDasharray = "none";
-      caminho.setAttribute("d", linhaD(emInOut(Math.min(1, (T - R.reta) / R.retaDur))));
+      const t = emInOut(Math.min(1, (T - R.reta) / R.retaDur));
+      caminho.setAttribute("d", linhaD(t));
+      recortar(t);
     }
     // pousou: a linha do mapa aparece e a de giz some (0.4 s); sem o mapa pronto, a de giz fica
     const u = alvo ? Math.max(0, Math.min(1, (T - R.revela) / 0.4)) : 0;
