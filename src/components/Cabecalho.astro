@@ -36,13 +36,13 @@ const camadas = [
           {PAGINAS.map((p) => (
             <li data-pagina={p.chave}><a
               class:list={["nav-pagina inline-block no-underline transition-[color,scale] duration-150 active:scale-[0.97] font-dm-sans text-sm font-normal tracking-wide",
-                c.invertida ? "text-neutro-50" : "text-texto-600 hover:text-carmim-800 aria-[current=page]:text-carmim-800 aria-[current=page]:font-semibold"]}
+                c.invertida ? ["text-neutro-50", { "font-semibold": p.atual }] : "text-texto-600 hover:text-carmim-800 aria-[current=page]:text-carmim-800 aria-[current=page]:font-semibold"]}
               href={p.href} tabindex={c.invertida ? -1 : undefined}
               aria-current={!c.invertida && p.atual ? "page" : undefined}>{p.rotulo}</a></li>
           ))}
         </ul>
         <a class="botao secundario botao-pequeno" href="/baixar" tabindex={c.invertida ? -1 : undefined}
-          aria-current={!c.invertida && atual === "/baixar" ? "page" : undefined}>Baixar mapa</a>
+          aria-current={!c.invertida && atual === "/baixar" ? "page" : undefined} data-atual={atual === "/baixar" ? "" : undefined}>Baixar mapa</a>
         <a class="botao botao-pequeno" href="/mapa" tabindex={c.invertida ? -1 : undefined}>Usar mapa</a>
       </nav>
     </div>

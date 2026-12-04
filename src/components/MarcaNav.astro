@@ -13,6 +13,10 @@ const revelar = sempreNome
 ---
 <a class:list={["nav-marca group inline-flex items-center rounded-sm no-underline", sempreNome ? "gap-2" : "gap-1", { "nav-marca-invertida": invertida }]}
   href="/" aria-label={invertida ? undefined : "musá, página inicial"} tabindex={invertida ? -1 : undefined}>
-  <svg class={`nav-olho block shrink-0 ${tamanho}`} aria-hidden="true"></svg>
+  {/* sem JavaScript (ou sem o motor do olho) o svg fica vazio: o ícone parado aparece por trás (T20, 04/12/2026) */}
+  <svg class={`nav-olho block shrink-0 ${tamanho}`} aria-hidden="true" style={`--olho-reserva: url(/brand/assets/musa-tile-${invertida ? "offwhite" : "crimson"}-pequeno.svg)`}></svg>
   {!soIcone && <span class={`nav-nome block leading-none ${revelar}`} aria-hidden="true"><img class={`block w-auto ${alturaNome} -translate-y-2/13`} src={invertida ? "/brand/assets/musa-logotype-offwhite.svg" : "/brand/assets/musa-logotype-crimson.svg"} alt="" width="83" height="28"></span>}
 </a>
+<style>
+  .nav-olho:empty { background: var(--olho-reserva) center / contain no-repeat; }
+</style>

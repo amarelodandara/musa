@@ -111,6 +111,9 @@ h2 { font-size: var(--tamanho-xl); font-weight: 700; margin: 0 0 12px; }
 .botao:hover { color: var(--b-texto-passar); }
 .botao:hover::after { opacity: 1; }
 .botao:active { scale: 0.97; }
+/* página atual (Baixar mapa em /baixar, T20 04/12/2026): fica com o aspecto do mouse em cima, nas duas camadas do cabeçalho */
+.botao[data-atual] { color: var(--b-texto-passar); }
+.botao[data-atual]::after { opacity: 1; }
 .botao.botao-pequeno { height: 2.25rem; padding: 0 0.875rem; font-size: var(--tamanho-sm); }
 .botao.secundario {
   --b-fundo: transparent; --b-fundo-baixo: transparent;

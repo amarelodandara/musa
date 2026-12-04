@@ -98,13 +98,16 @@ const COLUNAS: Grupo[][] = [
       olho.setMood("happy");
       volta = window.setTimeout(() => olho.setMood("neutral"), 1600);
     };
+    let ida = 0;
     document.querySelectorAll<HTMLElement>(".rodape-link, .rodape-pendente").forEach((item) => {
       item.addEventListener("click", (ev) => {
         sorrir();
         if (!(item instanceof HTMLAnchorElement) || reduzir) return;
         if (ev.button !== 0 || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey || ev.defaultPrevented) return;
         ev.preventDefault();
-        window.setTimeout(() => { location.href = item.href; }, SORRISO_MS);
+        // vale o último clique: um novo clique cancela a ida anterior (T20, 04/12/2026)
+        window.clearTimeout(ida);
+        ida = window.setTimeout(() => { location.href = item.href; }, SORRISO_MS);
       });
     });
 
