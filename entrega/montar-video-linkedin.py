@@ -28,8 +28,8 @@ def cartao(q):
     f.paste(q, (X0, Y0), mascara)
     return f
 
-def cena(nome):  # capturas a 30 quadros/s → 60
-    return [c for f in sorted(glob.glob(f"{TMP}/{nome}/*.png")) for c in [cartao(Image.open(f).convert("RGB"))] * 2]
+def cena(nome):  # gravações já a 60 quadros/s
+    return [cartao(Image.open(f).convert("RGB")) for f in sorted(glob.glob(f"{TMP}/{nome}/*.png"))]
 
 def suave(u):
     return 4 * u ** 3 if u < 0.5 else 1 - (-2 * u + 2) ** 3 / 2
@@ -50,7 +50,7 @@ def foto(arquivo, dur, cx, cy, z0, z1):
 
 cenas = [
     cena("1-rodape"),
-    cena("2-abertura"),
+    cena("2-traco"),
     cena("3-mapa"),
     foto("DSC_0317.jpg", 3.0, 0.5, 0.5, 1.0, 1.05),
     foto("DSC_0345.jpg", 3.4, 0.5, 0.36, 1.05, 1.0),
